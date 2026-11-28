@@ -28,8 +28,7 @@
   <link rel="apple-touch-icon" href="icon.jpg" />
 
   <link rel="preload" href="/assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin />
-  <!-- 首屏背景图占位：把服务器实景截图放到 /assets/images/backgrounds/hero/hero.jpg 即自动生效 -->
-  <link rel="preload" href="/assets/images/backgrounds/hero/hero.jpg" as="image" />
+  <!-- 随机 Hero：图片与配套文字统一在 /js/hero.js 配置 -->
   <link rel="stylesheet" href="/css/style.css" />
 
   <!-- 提前标记 JS 可用：避免禁用 JS 时内容被 reveal 动画隐藏 -->
@@ -102,7 +101,8 @@
             <span>JAVA EDITION · 1.21.11</span>
           </div>
 
-          <h1>LongerMC<br /><span class="hl">生存服务器</span></h1>
+          <h1><span id="heroTitle">LongerMC</span><br /><span class="hl" id="heroSubtitle">生存服务器</span></h1>
+          <script src="/js/hero.js"></script>
 
           <p class="hero-lede">
             <span>LongerMC —— <a class="blue-link" href="https://www.longer.xin/" target="_blank" rel="noopener" title="龙ger_longer 主站 · www.longer.xin">龙ger_longer</a> の神奇 Minecraft 1.21.11 生存服务器</span>
