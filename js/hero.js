@@ -1,21 +1,12 @@
 /* ============================================================
-   LongerMC · 随机 Hero
-   每次打开页面从 HEROES 里随机抽一项，包含：
-     landscape 横屏图 / portrait 竖屏图 / title + subtitle 两行配套文字
-   加图：把图片放进 assets/images/backgrounds/hero/，再往数组里加一项；
-        目前只有横屏图，portrait 填和 landscape 一样的路径即可。
+   LongerMC · 首页随机 Hero 渲染
+   配置在 /js/heroes.js（与 /embed/ 推荐卡共用一份）
    ============================================================ */
 (function () {
   'use strict';
 
-  var HEROES = [
-    {
-      landscape: '/assets/images/backgrounds/hero/hero.jpg',
-      portrait:  '/assets/images/backgrounds/hero/hero.jpg',
-      title:     'LongerMC',
-      subtitle:  '生存服务器'
-    }
-  ];
+  var HEROES = window.LMC_HEROES || [];
+  if (!HEROES.length) return;
 
   var item = HEROES[Math.floor(Math.random() * HEROES.length)];
   var root = document.documentElement;

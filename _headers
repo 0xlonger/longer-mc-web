@@ -23,3 +23,8 @@
 /partials/*
   X-Robots-Tag: noindex
 
+
+# 推荐卡嵌入页：允许任何网站用 iframe 引入（覆盖上面 /* 的 SAMEORIGIN）
+/embed*
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors *

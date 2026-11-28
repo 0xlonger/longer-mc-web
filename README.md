@@ -26,6 +26,26 @@ Longer MC 的官方网站源码，用于展示服务器信息与玩家引导。
   - 审核通过只代表系统记录通过，原版白名单由管理员手动执行，另有「已人工加入原版白名单」标记
   - 详见 [DEPLOY.md](DEPLOY.md)
 
+## 随机 Hero 与可嵌入推荐卡
+
+- 首页 Hero 与可嵌入推荐卡 `/embed/` 每次打开都会随机抽一张，**共用同一份配置**
+  `js/heroes.js` 的 `window.LMC_HEROES` 数组：
+  `landscape`（横屏图）、`portrait`（竖屏图）、`title` / `subtitle`（与图配套的两行文字）。
+  加图时把图片放进 `assets/images/backgrounds/hero/`，再往数组里加一项，两处同时生效；
+  目前只有横屏图，`portrait` 填和 `landscape` 相同的路径即可。
+  横竖屏切换由各自页面里的 `@media (orientation: portrait)` 按方向自动完成。
+- 服务器推荐卡是独立页面 `https://mc.longer.xin/embed/`，任何网站都能直接 iframe 嵌入，
+  样式、复制按钮、实时状态都自带，嵌入方不用写 CSS：
+
+  ```html
+  <iframe src="https://mc.longer.xin/embed/" title="LongerMC 服务器推荐"
+          width="100%" height="820" style="border:0" loading="lazy"></iframe>
+  ```
+
+  嵌入页会通过 `postMessage` 上报自身高度（消息 `{type:'lmc-embed-height', height:数字}`），
+  父页面监听后设置 iframe 高度即可做到完全自适应。
+
+
 ## 目录结构
 
 ```
