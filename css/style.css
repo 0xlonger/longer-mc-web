@@ -356,10 +356,10 @@ code{font-family:var(--mono)}
   min-height:clamp(560px,92vh,900px);
   padding:150px 0 215px;
   scroll-margin-top:0;
-  /* 全幅背景图占位：放入 /assets/img/hero.jpg 即自动生效，缺失时降级为渐变 */
+  /* 全幅背景图占位：放入 /assets/images/backgrounds/hero/hero.jpg 即自动生效，缺失时降级为渐变 */
   background:
     linear-gradient(180deg,rgba(10,13,10,.5) 0%,rgba(10,13,10,.18) 42%,rgba(13,12,11,.86) 82%,var(--bg) 100%),
-    url('/assets/img/hero.jpg') center 32%/cover no-repeat,
+    url('/assets/images/backgrounds/hero/hero.jpg') center 32%/cover no-repeat,
     radial-gradient(1100px 560px at 72% 12%,rgba(108,195,73,.16),transparent 62%),
     linear-gradient(180deg,#141a12 0%,#101310 100%);
 }
@@ -1097,7 +1097,7 @@ code{font-family:var(--mono)}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 
 /* ------------------------------------------------------------
-   10.5 全宽加入横幅（背景图占位：/assets/img/banner-join.jpg）
+   10.5 全宽加入横幅（背景图占位：/assets/images/backgrounds/banner/banner-join.jpg）
    ------------------------------------------------------------ */
 .banner{
   position:relative;overflow:hidden;
@@ -1105,7 +1105,7 @@ code{font-family:var(--mono)}
   padding:104px 28px;
   background:
     linear-gradient(180deg,rgba(10,13,10,.74) 0%,rgba(10,13,10,.42) 50%,rgba(10,13,10,.82) 100%),
-    url('/assets/img/banner-join.jpg') center 40%/cover no-repeat,
+    url('/assets/images/backgrounds/banner/banner-join.jpg') center 40%/cover no-repeat,
     radial-gradient(1100px 480px at 50% 110%,rgba(108,195,73,.18),transparent 62%),
     linear-gradient(180deg,#15200f 0%,#0f150c 100%);
 }
@@ -1803,7 +1803,7 @@ html[data-theme="light"] .nav-links a.active{
 html[data-theme="light"] .hero{
   background:
     linear-gradient(180deg,rgba(247,242,236,.6) 0%,rgba(247,242,236,.4) 40%,rgba(244,239,233,.92) 80%,var(--bg) 100%),
-    url('/assets/img/hero.jpg') center 32%/cover no-repeat,
+    url('/assets/images/backgrounds/hero/hero.jpg') center 32%/cover no-repeat,
     linear-gradient(180deg,#f7f2ec 0%,#eae3da 100%);
 }
 html[data-theme="light"] .hero h1{text-shadow:0 1px 0 rgba(255,255,255,.6),0 2px 18px rgba(255,255,255,.35)}
@@ -1962,7 +1962,7 @@ html[data-theme="light"] .prio-bars i.off{background:#cfc4ba}
 html[data-theme="light"] .banner{
   background:
     linear-gradient(180deg,rgba(247,242,236,.62) 0%,rgba(247,242,236,.38) 45%,rgba(244,239,233,.88) 100%),
-    url('/assets/img/banner-join.jpg') center 40%/cover no-repeat,
+    url('/assets/images/backgrounds/banner/banner-join.jpg') center 40%/cover no-repeat,
     linear-gradient(180deg,#f7f2ec 0%,#eee7dd 100%);
 }
 html[data-theme="light"] .banner h2{text-shadow:0 1px 0 rgba(255,255,255,.7)}

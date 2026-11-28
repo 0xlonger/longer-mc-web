@@ -28,8 +28,8 @@
   <link rel="apple-touch-icon" href="icon.jpg" />
 
   <link rel="preload" href="/assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin />
-  <!-- 首屏背景图占位：把服务器实景截图放到 /assets/img/hero.jpg 即自动生效 -->
-  <link rel="preload" href="/assets/img/hero.jpg" as="image" />
+  <!-- 首屏背景图占位：把服务器实景截图放到 /assets/images/backgrounds/hero/hero.jpg 即自动生效 -->
+  <link rel="preload" href="/assets/images/backgrounds/hero/hero.jpg" as="image" />
   <link rel="stylesheet" href="/css/style.css" />
 
   <!-- 提前标记 JS 可用：避免禁用 JS 时内容被 reveal 动画隐藏 -->
@@ -110,7 +110,7 @@
 
           <div class="ip-card">
             <span class="ip-icon" aria-hidden="true">
-              <svg class="icon"><use href="/assets/svg/icons.svg#i-signal"/></svg>
+              <svg class="icon"><use href="/assets/images/icons/icons.svg#i-signal"/></svg>
             </span>
             <span class="ip-body">
               <span class="ip-label">SERVER ADDRESS</span>
@@ -121,7 +121,7 @@
                     data-copy-done="已复制"
                     data-copy-fail="请手动复制"
                     aria-label="复制服务器地址 play.mc.longer.xin">
-              <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-copy"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
               <span data-copy-label>复制</span>
             </button>
           </div>
@@ -129,7 +129,7 @@
           <div class="hero-actions">
             <a class="btn btn-lg" href="/whitelist/">
               立即加入
-              <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-arrow"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-arrow"/></svg>
             </a>
             <a class="btn btn-ghost btn-lg" href="#features">了解玩法</a>
             <a class="hero-quiet-link" href="#status">服务器状态</a>
@@ -149,15 +149,15 @@
       </div>
 
       <div class="terrain" aria-hidden="true">
-        <img class="terra-hills" src="/assets/svg/terrain-hills.svg" alt="" aria-hidden="true">
+        <img class="terra-hills" src="/assets/images/decorations/terrain-hills.svg" alt="" aria-hidden="true">
         <!-- 山丘上的像素树与火把（剪影装饰） -->
-        <img class="terra-prop terra-prop--tree1" src="/assets/svg/pixel-tree.svg" alt="" aria-hidden="true">
-        <img class="terra-prop terra-prop--tree2" src="/assets/svg/pixel-tree.svg" alt="" aria-hidden="true">
-        <img class="terra-prop terra-prop--tree3" src="/assets/svg/pixel-tree.svg" alt="" aria-hidden="true">
+        <img class="terra-prop terra-prop--tree1" src="/assets/images/decorations/pixel-tree.svg" alt="" aria-hidden="true">
+        <img class="terra-prop terra-prop--tree2" src="/assets/images/decorations/pixel-tree.svg" alt="" aria-hidden="true">
+        <img class="terra-prop terra-prop--tree3" src="/assets/images/decorations/pixel-tree.svg" alt="" aria-hidden="true">
         <span class="terra-glow terra-glow--t1" aria-hidden="true"></span>
-        <img class="terra-prop terra-prop--t1" src="/assets/svg/pixel-torch.svg" alt="" aria-hidden="true">
+        <img class="terra-prop terra-prop--t1" src="/assets/images/decorations/pixel-torch.svg" alt="" aria-hidden="true">
         <span class="terra-glow terra-glow--t2" aria-hidden="true"></span>
-        <img class="terra-prop terra-prop--t2" src="/assets/svg/pixel-torch.svg" alt="" aria-hidden="true">
+        <img class="terra-prop terra-prop--t2" src="/assets/images/decorations/pixel-torch.svg" alt="" aria-hidden="true">
       </div>
     </section>
 
@@ -182,7 +182,7 @@
             </div>
             <p class="server-motd" id="statMotd">原版生存服务器</p>
             <div class="server-addr">
-              <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-signal"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-signal"/></svg>
               <code>play.mc.longer.xin</code>
             </div>
           </div>
@@ -197,7 +197,7 @@
             <div class="server-tools">
               <span class="console-updated" id="statUpdated">等待首次同步…</span>
               <button class="icon-btn" id="refreshStatus" type="button" aria-label="立即刷新服务器状态" title="立即刷新">
-                <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-refresh"/></svg>
+                <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-refresh"/></svg>
               </button>
             </div>
           </div>
@@ -261,13 +261,13 @@
       <div class="bento">
         <article class="feature feature--wide">
           <div class="feature-body">
-            <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/assets/svg/icons.svg#i-grass"/></svg></div>
+            <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-grass"/></svg></div>
             <h3>原版生存</h3>
             <p>没有魔改与付费特权。合成表、红石逻辑、刷怪机制皆保持原样。</p>
             <ul class="ticks">
-              <li><svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-check"/></svg>1.21.11 原版核心</li>
-              <li><svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-check"/></svg>长期存档</li>
-              <li><svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-check"/></svg>公平规则</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-check"/></svg>1.21.11 原版核心</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-check"/></svg>长期存档</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-check"/></svg>公平规则</li>
             </ul>
           </div>
         </article>
@@ -282,7 +282,7 @@
                   data-copy="play.mc.longer.xin"
                   data-copy-done="已复制，去启动器粘贴吧"
                   data-copy-fail="请手动复制">
-            <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-copy"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
             <span data-copy-label>复制服务器地址</span>
           </button>
           <span class="feature-meta">启动器 → 添加服务器 → 粘贴</span>
@@ -308,7 +308,7 @@
       <div class="plugin-grid">
         <article class="plugin">
           <div class="plugin-top">
-            <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/assets/svg/icons.svg#i-hoe"/></svg></div>
+            <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-hoe"/></svg></div>
             <span class="plugin-num" aria-hidden="true">01</span>
           </div>
           <h3>领地保护</h3>
@@ -318,7 +318,7 @@
 
         <article class="plugin">
           <div class="plugin-top">
-            <div class="icon-tile icon-tile--diamond" aria-hidden="true"><svg class="icon"><use href="/assets/svg/icons.svg#i-worlds"/></svg></div>
+            <div class="icon-tile icon-tile--diamond" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-worlds"/></svg></div>
             <span class="plugin-num" aria-hidden="true">02</span>
           </div>
           <h3>多世界管理</h3>
@@ -328,7 +328,7 @@
 
         <article class="plugin">
           <div class="plugin-top">
-            <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/assets/svg/icons.svg#i-swap"/></svg></div>
+            <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-swap"/></svg></div>
             <span class="plugin-num" aria-hidden="true">03</span>
           </div>
           <h3>跨版本进入</h3>
@@ -338,7 +338,7 @@
 
         <article class="plugin">
           <div class="plugin-top">
-            <div class="icon-tile icon-tile--diamond" aria-hidden="true"><svg class="icon"><use href="/assets/svg/icons.svg#i-lock"/></svg></div>
+            <div class="icon-tile icon-tile--diamond" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-lock"/></svg></div>
             <span class="plugin-num" aria-hidden="true">04</span>
           </div>
           <h3>账号保护</h3>
@@ -348,7 +348,7 @@
 
         <article class="plugin">
           <div class="plugin-top">
-            <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/assets/svg/icons.svg#i-terminal"/></svg></div>
+            <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-terminal"/></svg></div>
             <span class="plugin-num" aria-hidden="true">05</span>
           </div>
           <h3>实用指令</h3>
@@ -358,7 +358,7 @@
 
         <article class="plugin">
           <div class="plugin-top">
-            <div class="icon-tile icon-tile--gold" aria-hidden="true"><svg class="icon"><use href="/assets/svg/icons.svg#i-coin"/></svg></div>
+            <div class="icon-tile icon-tile--gold" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-coin"/></svg></div>
             <span class="plugin-num" aria-hidden="true">06</span>
           </div>
           <h3>权限与经济</h3>
@@ -368,7 +368,7 @@
 
         <article class="plugin">
           <div class="plugin-top">
-            <div class="icon-tile icon-tile--gold" aria-hidden="true"><svg class="icon"><use href="/assets/svg/icons.svg#i-chest"/></svg></div>
+            <div class="icon-tile icon-tile--gold" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-chest"/></svg></div>
             <span class="plugin-num" aria-hidden="true">07</span>
           </div>
           <h3>箱子商店</h3>
@@ -378,7 +378,7 @@
 
         <article class="plugin">
           <div class="plugin-top">
-            <div class="icon-tile icon-tile--torch" aria-hidden="true"><svg class="icon"><use href="/assets/svg/icons.svg#i-shirt"/></svg></div>
+            <div class="icon-tile icon-tile--torch" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-shirt"/></svg></div>
             <span class="plugin-num" aria-hidden="true">08</span>
           </div>
           <h3>自定义皮肤</h3>
@@ -398,7 +398,7 @@
       <div class="rules">
         <div class="rules-bar">
           <span class="rules-title">
-            <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-shield"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-shield"/></svg>
             SERVER RULES
           </span>
           <span class="rules-count">共 5 条 · 请自觉遵守</span>
@@ -408,7 +408,7 @@
             <span class="rule-num" aria-hidden="true">01</span>
             <div class="rule-main">
               <div class="rule-head">
-                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-tree"/></svg>
+                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-tree"/></svg>
                 <span class="rule-cat">出生点</span>
               </div>
               <p>禁止在出生点附近大兴土木，影响玩家出生。</p>
@@ -418,7 +418,7 @@
             <span class="rule-num" aria-hidden="true">02</span>
             <div class="rule-main">
               <div class="rule-head">
-                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-hoe"/></svg>
+                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-hoe"/></svg>
                 <span class="rule-cat">领地使用</span>
               </div>
               <p>禁止圈大片领地而不使用，请勿圈领地围堵他人。</p>
@@ -428,7 +428,7 @@
             <span class="rule-num" aria-hidden="true">03</span>
             <div class="rule-main">
               <div class="rule-head">
-                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-sword"/></svg>
+                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-sword"/></svg>
                 <span class="rule-cat">作弊与模组</span>
               </div>
               <p>严禁外挂。服务器未启用飞行（创造、权限允许除外），禁止透视类模组、材质包（允许灵魂出窍）。</p>
@@ -438,7 +438,7 @@
             <span class="rule-num" aria-hidden="true">04</span>
             <div class="rule-main">
               <div class="rule-head">
-                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-chat"/></svg>
+                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-chat"/></svg>
                 <span class="rule-cat">聊天与内容</span>
               </div>
               <p>请勿用语过激，禁止发布违法违规与政治敏感内容。</p>
@@ -448,7 +448,7 @@
             <span class="rule-num" aria-hidden="true">05</span>
             <div class="rule-main">
               <div class="rule-head">
-                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-tnt"/></svg>
+                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-tnt"/></svg>
                 <span class="rule-cat">服务器性能</span>
               </div>
               <p>禁止建造卡服建筑。</p>
@@ -493,13 +493,13 @@
             </div>
             <p>守住自己的床，拆掉对手的床，将敌人全部淘汰。</p>
             <ul class="game-specs">
-              <li><span>模式</span><b><svg class="icon spec-ico" aria-hidden="true"><use href="/assets/svg/icons.svg#i-sword"/></svg>团队 PVP</b></li>
-              <li><span>核心</span><b><svg class="icon spec-ico" aria-hidden="true"><use href="/assets/svg/icons.svg#i-chest"/></svg>资源争夺</b></li>
-              <li><span>节奏</span><b><svg class="icon spec-ico" aria-hidden="true"><use href="/assets/svg/icons.svg#i-bolt"/></svg>快速对局</b></li>
+              <li><span>模式</span><b><svg class="icon spec-ico" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-sword"/></svg>团队 PVP</b></li>
+              <li><span>核心</span><b><svg class="icon spec-ico" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-chest"/></svg>资源争夺</b></li>
+              <li><span>节奏</span><b><svg class="icon spec-ico" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-bolt"/></svg>快速对局</b></li>
             </ul>
             <div class="game-foot">
               <span class="game-status"><i aria-hidden="true"></i>仍在考虑</span>
-              <a class="game-link" href="#join">先玩生存服 <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-arrow"/></svg></a>
+              <a class="game-link" href="#join">先玩生存服 <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
@@ -531,7 +531,7 @@
               <p>欢迎提供建议。</p>
               <div class="game-row-foot">
                 <span class="game-status game-status--purple"><i aria-hidden="true"></i>提案收集中</span>
-                <a class="game-link game-link--purple" href="#join">游戏内提议新玩法 <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-arrow"/></svg></a>
+                <a class="game-link game-link--purple" href="#join">游戏内提议新玩法 <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-arrow"/></svg></a>
               </div>
             </div>
           </article>
@@ -549,7 +549,7 @@
 
       <div class="pledge">
         <div class="pledge-art" aria-hidden="true">
-          <img src="/assets/svg/pledge-cube.svg" alt="" aria-hidden="true">
+          <img src="/assets/images/decorations/pledge-cube.svg" alt="" aria-hidden="true">
           <span class="pledge-spark" style="top:8%;left:18%"></span>
           <span class="pledge-spark pledge-spark--b" style="top:34%;left:86%"></span>
           <span class="pledge-spark pledge-spark--c" style="top:72%;left:74%"></span>
@@ -595,7 +595,7 @@
           <div class="step-top">
             <span class="step-num" aria-hidden="true">01</span>
             <span class="step-line" aria-hidden="true"></span>
-            <span class="step-ico" aria-hidden="true"><svg class="icon"><use href="/assets/svg/icons.svg#i-grass"/></svg></span>
+            <span class="step-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-grass"/></svg></span>
           </div>
           <h3>启动 Minecraft Java 版</h3>
           <p>启动 <code>1.21.11</code> 版本。</p>
@@ -605,7 +605,7 @@
           <div class="step-top">
             <span class="step-num" aria-hidden="true">02</span>
             <span class="step-line" aria-hidden="true"></span>
-            <span class="step-ico" aria-hidden="true"><svg class="icon"><use href="/assets/svg/icons.svg#i-door"/></svg></span>
+            <span class="step-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-door"/></svg></span>
           </div>
           <h3>多人游戏 → 添加服务器</h3>
           <p>主菜单点击「多人游戏」，然后点击「添加服务器」。</p>
@@ -615,7 +615,7 @@
           <div class="step-top">
             <span class="step-num" aria-hidden="true">03</span>
             <span class="step-line" aria-hidden="true"></span>
-            <span class="step-ico" aria-hidden="true"><svg class="icon"><use href="/assets/svg/icons.svg#i-terminal"/></svg></span>
+            <span class="step-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-terminal"/></svg></span>
           </div>
           <h3>填写服务器地址</h3>
           <p>
@@ -627,7 +627,7 @@
                       data-copy-done="已复制"
                       data-copy-fail="请手动复制"
                       aria-label="复制服务器地址">
-                <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-copy"/></svg>
+                <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
               </button>
             </span>
             ，名称可自定义。
@@ -638,7 +638,7 @@
           <div class="step-top">
             <span class="step-num" aria-hidden="true">04</span>
             <span class="step-line" aria-hidden="true"></span>
-            <span class="step-ico" aria-hidden="true"><svg class="icon"><use href="/assets/svg/icons.svg#i-lock"/></svg></span>
+            <span class="step-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-lock"/></svg></span>
           </div>
           <h3>首次进服需要注册</h3>
           <p>AuthMe 会要求您注册一个密码，此后您将使用该密码登录，请牢记密码。若忘记密码，请在 <a class="blue-link" href="#community">QQ 交流群</a>向管理员提供充足证据以重置。</p>
@@ -653,7 +653,7 @@
         </div>
         <div class="join-cta-actions">
           <a class="btn" href="/whitelist/">
-            <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-shield"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-shield"/></svg>
             <span>申请 / 查询白名单</span>
           </a>
         </div>
@@ -661,7 +661,7 @@
 
       <!-- 交流群：LongerMC 服务器专属 QQ 群（不是主站的群） -->
       <div class="community" id="community">
-        <span class="community-ico" aria-hidden="true"><svg class="icon"><use href="/assets/svg/icons.svg#i-chat"/></svg></span>
+        <span class="community-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-chat"/></svg></span>
         <div class="community-text">
           <h3>遇到问题？来交流群找我们</h3>
           <p>本群专注 LongerMC 服务器：忘记密码、领地纠纷、想提议新玩法，都可以在这里联系管理员和服主。（主站 www.longer.xin 另有其群，本群只聊服务器）</p>
@@ -676,18 +676,18 @@
                   data-copy-done="已复制"
                   data-copy-fail="请手动复制"
                   aria-label="复制服务器 QQ 群号 1130448476">
-            <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-copy"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
             <span data-copy-label>复制群号</span>
           </button>
           <a class="community-join" href="https://qm.qq.com/cgi-bin/qm/qr?k=7uWmEcsvjU61zbH_lQV5NHn1FgCGu4-p&jump_from=webapi&authKey=6m5vfwgN1axSJ7N7C4mhjQ/WxzSkATbDAlqb0M2LRTxvWwmhnW4H1MmSM1GvHJtP"
              target="_blank" rel="noopener">
             加群
-            <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-external"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-external"/></svg>
           </a>
           <a class="community-join community-discord" href="https://discord.gg/Ab4Gw2vBK"
              target="_blank" rel="noopener" title="LongerMC Discord 服务器">
             Discord
-            <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-external"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-external"/></svg>
           </a>
         </div>
       </div>
@@ -705,7 +705,7 @@
                   data-copy="play.mc.longer.xin"
                   data-copy-done="已复制，去启动器粘贴吧"
                   data-copy-fail="请手动复制">
-            <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-copy"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
             <span data-copy-label>复制服务器地址</span>
           </button>
           <a class="btn btn-ghost btn-lg" href="/whitelist/">申请白名单</a>
@@ -722,30 +722,30 @@
   <!-- 移动端快捷导航（MC 物品栏风格） -->
   <nav class="hotbar" aria-label="快捷导航">
     <a href="#status" data-nav="status">
-      <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-signal"/></svg>
+      <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-signal"/></svg>
       <span>状态</span>
     </a>
     <a href="#features" data-nav="features">
-      <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-grass"/></svg>
+      <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-grass"/></svg>
       <span>生存服</span>
     </a>
     <a href="#coming" data-nav="coming">
-      <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-sword"/></svg>
+      <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-sword"/></svg>
       <span>小游戏</span>
     </a>
     <a href="#join" data-nav="join">
-      <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-door"/></svg>
+      <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-door"/></svg>
       <span>加入</span>
     </a>
     <a href="/whitelist/" data-nav="whitelist">
-      <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-shield"/></svg>
+      <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-shield"/></svg>
       <span>白名单</span>
     </a>
   </nav>
 
   <!-- 回到顶部 -->
   <button class="to-top" type="button" aria-label="回到顶部" title="回到顶部">
-    <svg class="icon" aria-hidden="true"><use href="/assets/svg/icons.svg#i-arrow"/></svg>
+    <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-arrow"/></svg>
   </button>
 
   <div class="sr-only" id="copyAnnouncer" aria-live="polite"></div>

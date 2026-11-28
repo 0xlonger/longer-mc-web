@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-  <!-- 全站图标 sprite；页面通过 <use href="/assets/svg/icons.svg#i-xxx"/> 引用 -->
+  <!-- 全站图标 sprite；页面通过 <use href="/assets/images/icons/icons.svg#i-xxx"/> 引用 -->
   <symbol id="i-copy" viewBox="0 0 24 24">
       <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter">
         <path d="M9 3h11v14h-4"/>
