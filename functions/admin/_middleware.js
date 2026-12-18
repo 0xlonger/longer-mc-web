@@ -12,7 +12,7 @@
       别人拿到的也只是一个不含任何数据的测试页，看不到申请记录。
    2) /admin/test 「自检页」
       任何模式下都可直接访问，显示当前开关状态，用来确认
-      「WAF 是否放行了你现在这个 IP」。
+      「WAF 是否放行了您现在这个 IP」。
 
    安全默认：两个开关都严格只认字符串 '1'。
    写成 'true' / 'yes' / '0' / 空 都算关闭，避免手滑打开无条件入口。
@@ -58,10 +58,10 @@ function testPage(env, request) {
     ? '<p>接下来的验证：</p><ol><li>用<b>允许的 IP</b>打开本页 → 应看到这个页面</li>'
       + '<li>换一个不在白名单的网络（或手机热点）打开本页 → 应被 Cloudflare WAF 拦截</li>'
       + '<li>用 <code>curl -H "cf-access-authenticated-user-email: hacker@example.com" '
-      + 'https://你的域名/admin/api/whitelist/me</code> → 应被 WAF 拦截或返回 403，绝不能返回 JSON</li>'
+      + 'https://您的域名/admin/api/whitelist/me</code> → 应被 WAF 拦截或返回 403，绝不能返回 JSON</li>'
       + '<li>三项都符合后，才把 <code>ADMIN_ALLOW_ACCESS_FALLBACK</code> 设为 1，并把 '
       + '<code>ADMIN_LOCKDOWN_TEST</code> 设为 0</li></ol>'
-    : '<p>本页不含任何申请数据，也不调用后台接口。能看到它，说明 WAF 已放行你当前的来源 IP。</p>';
+    : '<p>本页不含任何申请数据，也不调用后台接口。能看到它，说明 WAF 已放行您当前的来源 IP。</p>';
 
   const body = rows
     .map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`)

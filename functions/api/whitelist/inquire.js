@@ -10,27 +10,30 @@
 import { fail, ok, readJson, sameOriginStrict, str } from '../../_lib/http.js';
 import { consumeTicket, readTicket } from '../../_lib/codes.js';
 import { dbAll, dbOne, maskDiscord, maskEmail, maskQq } from '../../_lib/db.js';
+import { msg, requestLocale } from '../../_lib/messages.js';
 
-export const STATUS_TEXT = {
-  pending_review: '待人工审核',
-  approved: '审核已通过（待管理员加入原版白名单）',
-  rejected: '未通过审核',
+/** 状态 → 查询结果文案（中英双份在 _lib/messages.js） */
+const STATUS_KEY = {
+  pending_review: 'status_pending',
+  approved: 'status_approved',
+  rejected: 'status_rejected',
 };
 
-export const STATUS_HINT = {
-  pending_review: '你的申请正在等待管理员人工审核，请耐心等待。',
-  approved: '审核已通过。管理员会手动把你的游戏 ID 加入 Minecraft 原版白名单，加入后即可进服。',
-  rejected: '该申请未通过审核，可参考拒绝原因修正后重新提交。',
+const HINT_KEY = {
+  pending_review: 'hint_pending',
+  approved: 'hint_approved',
+  rejected: 'hint_rejected',
 };
 
 export async function onRequestPost(context) {
   const { request, env } = context;
 
   // 改为 POST 后用严格模式：fetch 一定会带 Origin
-  if (!sameOriginStrict(request)) return fail('bad_origin', '来源校验失败', 403);
+  if (!sameOriginStrict(request)) return fail('bad_origin', msg(requestLocale(request, null), 'bad_origin'), 403);
 
   const body = await readJson(request);
-  if (!body) return fail('bad_request', '请求格式错误');
+  const locale = requestLocale(request, body);
+  if (!body) return fail('bad_request', msg(locale, 'bad_request'));
 
   /**
    * 票据「查一次即作废」。
@@ -41,7 +44,7 @@ export async function onRequestPost(context) {
    * 按产品决定改为一次性：查完即废，再查需重新做一次邮箱验证。
    */
   const ticket = await readTicket(env, str(body.ticket, 64), 'inquire', false);
-  if (!ticket) return fail('ticket_invalid', '邮箱验证已失效，请重新完成邮箱验证后再查询', 401);
+  if (!ticket) return fail('ticket_invalid', msg(locale, 'ticket_invalid_query'), 401);
 
   /**
    * 直接用票据里绑定的 application_id，而不是再用 IGN + 邮箱查一遍。
@@ -56,7 +59,7 @@ export async function onRequestPost(context) {
         `SELECT * FROM applications WHERE email_norm = ? ORDER BY id DESC LIMIT 20`,
         [ticket.email_norm]
       );
-  if (!app) return fail('not_found', '未找到与该邮箱匹配的申请记录', 404);
+  if (!app) return fail('not_found', msg(locale, 'not_found_app'), 404);
 
   const pending = await dbAll(
     env,
@@ -89,8 +92,8 @@ export async function onRequestPost(context) {
       hasQq: !!app.qq,
       hasDiscord: !!app.discord,
       status: app.status,
-      statusText: STATUS_TEXT[app.status] || app.status,
-      statusHint: STATUS_HINT[app.status] || '',
+      statusText: msg(locale, STATUS_KEY[app.status]) || app.status,
+      statusHint: HINT_KEY[app.status] ? msg(locale, HINT_KEY[app.status]) : '',
       rejectReason: app.status === 'rejected' ? app.reject_reason || '' : '',
       emailVerified: !!app.email_verified_at,
       submittedAt: app.created_at,
@@ -101,15 +104,15 @@ export async function onRequestPost(context) {
       manualWhitelistedAt: app.manual_whitelisted_at || '',
       vanillaNote: app.status === 'approved'
         ? (app.manual_whitelisted_at
-            ? '管理员已记录：该 ID 已加入 Minecraft 原版白名单。'
-            : '审核已通过，但管理员尚未记录「已加入原版白名单」。若长时间无法进服，请到 QQ 群 / Discord 联系管理员。')
+            ? msg(locale, 'vanilla_manual_yes')
+            : msg(locale, 'vanilla_manual_pending'))
         : '',
     },
     pendingModification: pending.length
       ? {
           reference: pending[0].reference,
           status: pending[0].status,
-          statusText: '待人工审核',
+          statusText: msg(locale, 'status_pending'),
           newIgn: pending[0].new_ign || '',
           hasNewQq: !!pending[0].new_qq,
           hasNewDiscord: !!pending[0].new_discord,
@@ -124,6 +127,6 @@ export async function onRequestPost(context) {
           reviewedAt: latestMod.reviewed_at || '',
         }
       : null,
-    notice: '本页面只展示本系统的申请记录状态，不代表 QQ 群 / Discord 加入情况，也不代表 Minecraft 原版白名单是否已生效。',
+    notice: msg(locale, 'query_notice'),
   });
 }

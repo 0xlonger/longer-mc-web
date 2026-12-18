@@ -10,10 +10,13 @@
 (function () {
   'use strict';
 
+  /* 界面文案统一走语言包（构建时把当前语言词条内联进页面） */
+  function T(key, vars) { return window.LMC_T ? window.LMC_T(key, vars) : key; }
+
   var KEY = 'lmc-theme';
   var VALID = { light: 1, system: 1, dark: 1 };
   var CYCLE = { light: 'system', system: 'dark', dark: 'light' };
-  var LABEL = { light: '浅色', system: '跟随系统', dark: '深色' };
+  var LABEL_KEY = { light: 'theme.light', system: 'theme.system', dark: 'theme.dark' };
   var COLORS = { light: '#f4efe9', dark: '#171615' };
 
   var root = document.documentElement;
@@ -37,7 +40,7 @@
     root.setAttribute('data-theme-pref', p);
     if (meta) meta.setAttribute('content', COLORS[theme]);
 
-    var label = '主题：' + LABEL[p] + '（点击切换为' + LABEL[next] + '）';
+    var label = T('theme.toggle', { state: T(LABEL_KEY[p]), next: T(LABEL_KEY[next]) });
     var buttons = document.querySelectorAll('[data-theme-toggle]');
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].setAttribute('aria-label', label);

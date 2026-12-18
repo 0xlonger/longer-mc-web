@@ -1,0 +1,75 @@
+  <!-- ================= 页脚 ================= -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="{{a11y.home}}">
+          <img class="brand-logo" src="/icon.jpg" alt="" width="38" height="38" />
+          <span class="brand-text">
+            <span class="brand-name">LONGER<em>MC</em></span>
+            <span class="brand-sub" lang="en">MINECRAFT SERVER</span>
+          </span>
+        </a>
+        <p>{{footer.tagline}}</p>
+        <div class="footer-status">
+          <span class="dot" aria-hidden="true"></span>
+          <span>{{site.ip}} · Java {{site.version}}</span>
+        </div>
+        <div class="footer-status footer-status--gold">
+          <i aria-hidden="true"></i>
+          <span>{{footer.nonprofitBadge}}</span>
+        </div>
+
+        <!-- 主站入口：龙ger_longer 个人主页（www.longer.xin） -->
+        <a class="footer-site" href="https://www.longer.xin/" target="_blank" rel="noopener">
+          <i class="footer-site-ico" aria-hidden="true"></i>
+          <span class="footer-site-text">
+            {{footer.mainSiteName}}<code>www.longer.xin</code>
+          </span>
+          <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-arrow"/></svg>
+        </a>
+
+        <!-- QQ 群：LongerMC 服务器专属群，只聊服务器（主站 www.longer.xin 另有其群） -->
+        <p class="footer-qq">
+          <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-qq"/></svg>
+          <span>{{footer.qqLabel}}<a href="https://qm.qq.com/cgi-bin/qm/qr?k=7uWmEcsvjU61zbH_lQV5NHn1FgCGu4-p&jump_from=webapi&authKey=6m5vfwgN1axSJ7N7C4mhjQ/WxzSkATbDAlqb0M2LRTxvWwmhnW4H1MmSM1GvHJtP" target="_blank" rel="noopener">{{site.qq}}</a>
+          </span>
+        </p>
+
+        <!-- Discord 服务器 -->
+        <p class="footer-discord">
+          <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-discord"/></svg>
+          <span>Discord
+            <a href="https://discord.gg/Ab4Gw2vBK" target="_blank" rel="noopener">discord.gg/Ab4Gw2vBK</a>
+          </span>
+        </p>
+      </div>
+
+      <nav class="footer-col" aria-label="{{a11y.footerNav}}">
+        <h4 lang="en">EXPLORE</h4>
+        <a href="/#status">{{nav.status}}</a>
+        <a href="/#features">{{nav.survival}}</a>
+        <a href="/#plugins">{{footer.serversIntro}}</a>
+        <a href="/#rules">{{footer.serversRules}}</a>
+        <a href="/#coming">{{nav.games}}</a>
+        <a href="/#nonprofit">{{footer.nonprofitLink}}</a>
+        <a href="/#join">{{nav.join}}</a>
+        <a href="/#community">{{footer.qqDiscordLink}}</a>
+        <a href="/whitelist/">{{footer.whitelistApply}}</a>
+      </nav>
+
+      <div class="footer-col">
+        <h4 lang="en">SERVER</h4>
+        <span class="footer-kv"><b>{{footer.kvAddress}}</b> {{site.ip}}</span>
+        <span class="footer-kv"><b>{{footer.kvVersion}}</b> Java {{site.version}}</span>
+        <span class="footer-kv"><b>{{footer.kvMode}}</b> {{footer.kvModeValue}}</span>
+        <span class="footer-kv"><b>{{footer.kvDonate}}</b> {{footer.kvDonateValue}}</span>
+        <a class="footer-top-link" href="#top">{{footer.toTop}}</a>
+      </div>
+    </div>
+
+    <div class="footer-lang">{{langSwitch}}</div>
+
+    <div class="footer-bottom"><span>© <span id="year">2026</span> {{footer.copyright}}</span>
+      <span>{{footer.disclaimer}}</span>
+    </div>
+  </footer>

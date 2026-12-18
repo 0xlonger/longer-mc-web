@@ -1,46 +1,50 @@
   <!-- ================= 导航 ================= -->
   <header class="nav" id="nav">
     <div class="nav-inner">
-      <a class="brand" href="/" aria-label="LongerMC 首页">
+      <a class="brand" href="/" aria-label="LongerMC home">
         <img class="brand-logo" src="/icon.jpg" alt="" width="38" height="38" />
         <span class="brand-text">
           <span class="brand-name">LONGER<em>MC</em></span>
-          <span class="brand-sub">MINECRAFT SERVER</span>
+          <span class="brand-sub" lang="en">MINECRAFT SERVER</span>
         </span>
       </a>
 
-      <nav class="nav-links" aria-label="主导航">
-        <a href="/#status" data-nav="status">服务器状态</a>
-        <a href="/#features" data-nav="features">生存服</a>
-        <a href="/#plugins" data-nav="plugins">介绍</a>
-        <a href="/#rules" data-nav="rules">规则</a>
-        <a href="/#coming" data-nav="coming">小游戏</a>
-        <a href="/#join" data-nav="join">如何进服</a>
-        <a href="/whitelist/" data-nav="whitelist">白名单</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/#status" data-nav="status">Status</a>
+        <a href="/#features" data-nav="features">Survival</a>
+        <a href="/#plugins" data-nav="plugins">Features</a>
+        <a href="/#rules" data-nav="rules">Rules</a>
+        <a href="/#coming" data-nav="coming">Minigames</a>
+        <a href="/#join" data-nav="join">Join</a>
+        <a href="/whitelist/" data-nav="whitelist">Whitelist</a>
       </nav>
 
       <div class="nav-actions">
-        <a class="nav-home" href="https://www.longer.xin/" target="_blank" rel="noopener"
-           title="龙ger_longer 主站 · www.longer.xin">
+        <div class="lang-switch-wrap"><nav class="lang-switch" data-lang-switch aria-label="Language switch">
+        <a class="lang-opt is-active" href="/" hreflang="en" lang="en" data-lang="en" aria-current="page">EN</a>
+        <a class="lang-opt" href="/zh-CN/" hreflang="zh-CN" lang="zh-CN" data-lang="zh-CN">中文</a>
+      </nav></div><a class="nav-home" href="https://www.longer.xin/" target="_blank" rel="noopener"
+           title="龙ger_longer main site · www.longer.xin">
           <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-home"/></svg>
-          <span>主站</span>
+          <span>Main Site</span>
         </a>
-        <span class="nav-live" title="服务器实时状态">
+        <span class="nav-live" title="Live server status">
           <span class="dot" id="navDot" aria-hidden="true"></span>
-          <span id="navState">检测中</span>
+          <span id="navState">Checking</span>
         </span>
         <button class="icon-btn theme-toggle" type="button" data-theme-toggle
-                aria-label="主题：深色（点击切换为浅色）" title="主题：深色（点击切换为浅色）">
+                aria-label="Toggle theme" title="Toggle theme">
           <svg class="icon theme-ico theme-ico--sun" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-sun"/></svg>
           <svg class="icon theme-ico theme-ico--monitor" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-monitor"/></svg>
           <svg class="icon theme-ico theme-ico--moon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-moon"/></svg>
         </button>
         <button class="btn btn-sm" type="button"
+                aria-label="Copy server address" title="Copy server address"
                 data-copy="play.mc.longer.xin"
-                data-copy-done="已复制"
-                data-copy-fail="请手动复制">
+                data-copy-done="Copied"
+                data-copy-fail="Copy manually">
           <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
-          <span data-copy-label>复制 IP</span>
+          <span data-copy-label>Copy</span>
         </button>
       </div>
     </div>

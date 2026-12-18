@@ -8,6 +8,7 @@
 import { dbOne, dbRun, nowIso } from './db.js';
 import { hmacHex, randomDigits, randomHex, safeEqual } from './crypto.js';
 import { pepper } from './env.js';
+import { msg } from './messages.js';
 
 export const CODE_TTL_SEC = 600;      // 验证码有效期 10 分钟
 export const CODE_MAX_ATTEMPTS = 5;   // 单个验证码最多尝试 5 次
@@ -47,7 +48,7 @@ export async function issueCode(env, { emailNorm, purpose, ipHash, ttlSec = CODE
  * 校验验证码
  * 无论成功失败都不回显验证码本身；失败累计到上限后该验证码作废
  */
-export async function consumeCode(env, { emailNorm, purpose, code }) {
+export async function consumeCode(env, { emailNorm, purpose, code, locale }) {
   const row = await dbOne(
     env,
     `SELECT * FROM email_verifications
@@ -56,16 +57,16 @@ export async function consumeCode(env, { emailNorm, purpose, code }) {
     [emailNorm, purpose]
   );
 
-  if (!row) return { ok: false, code: 'code_invalid', message: '验证码不正确或已失效' };
+  if (!row) return { ok: false, code: 'code_invalid', message: msg(locale, 'code_invalid') };
 
   if (new Date(row.expires_at).getTime() < Date.now()) {
     await dbRun(env, `UPDATE email_verifications SET consumed_at = ? WHERE id = ?`, [nowIso(), row.id]);
-    return { ok: false, code: 'code_expired', message: '验证码已过期，请重新发送' };
+    return { ok: false, code: 'code_expired', message: msg(locale, 'code_expired') };
   }
 
   if (row.attempts >= row.max_attempts) {
     await dbRun(env, `UPDATE email_verifications SET consumed_at = ? WHERE id = ?`, [nowIso(), row.id]);
-    return { ok: false, code: 'code_locked', message: '验证码失败次数过多，请重新发送' };
+    return { ok: false, code: 'code_locked', message: msg(locale, 'code_locked') };
   }
 
   const candidate = await codeHash(env, emailNorm, purpose, code);
@@ -75,7 +76,7 @@ export async function consumeCode(env, { emailNorm, purpose, code }) {
     return {
       ok: false,
       code: 'code_invalid',
-      message: left > 0 ? `验证码不正确，还可尝试 ${left} 次` : '验证码失败次数过多，请重新发送',
+      message: left > 0 ? msg(locale, 'code_invalid_left', { left }) : msg(locale, 'code_locked'),
       remaining: left,
     };
   }

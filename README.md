@@ -35,11 +35,14 @@ Longer MC 的官方网站源码，用于展示服务器信息与玩家引导。
   目前只有横屏图，`portrait` 填和 `landscape` 相同的路径即可。
   横竖屏切换由各自页面里的 `@media (orientation: portrait)` 按方向自动完成。
 - 服务器推荐卡是独立页面 `https://mc.longer.xin/embed/`，任何网站都能直接 iframe 嵌入，
-  样式、复制按钮、实时状态都自带，嵌入方不用写 CSS：
+  样式、复制按钮、实时状态都自带，嵌入方不用写 CSS。
+  **卡片直接复用站点自己的 `css/style.css` 与 `js/hero.js` / `js/status.js` / `js/main.js`**，
+  不再维护第二套设计：站点改样式，卡片跟着变；卡片里只有「iframe 场景收敛」（紧凑留白、超宽自适应）
+  和高度上报这两段专属代码。中文版同样有 `/zh-CN/embed/`：
 
   ```html
   <iframe src="https://mc.longer.xin/embed/" title="LongerMC 服务器推荐"
-          width="100%" height="820" style="border:0" loading="lazy"></iframe>
+          width="100%" height="720" style="border:0" loading="lazy"></iframe>
   ```
 
   嵌入页会通过 `postMessage` 上报自身高度（消息 `{type:'lmc-embed-height', height:数字}`），
@@ -49,10 +52,20 @@ Longer MC 的官方网站源码，用于展示服务器信息与玩家引导。
 ## 目录结构
 
 ```
-index.html            首页（含全部 SVG 图标 symbol）
-404.html              404 页（自带精简版图标 symbol）
-partials/nav.html     导航栏片段，由 js/nav.js 注入
-partials/footer.html  页脚片段，由 js/footer.js 注入
+src/templates/        页面模板（唯一可手改的 HTML；根目录 HTML 都是生成产物）
+i18n/en.json          英文文案（默认语言，占站点根路径）
+i18n/zh-CN.json       简体中文文案（/zh-CN/ 前缀）
+tools/i18n-build.mjs  零依赖生成器：模板 + 语言包 → 全部静态页面 / feed / sitemap
+index.html            首页（生成产物；含全部 SVG 图标 symbol）
+404.html              404 页（生成产物；自带精简版图标 symbol）
+feed.xml              RSS 订阅（英文，生成产物；中文在 zh-CN/feed.xml）
+sitemap.xml           站点地图（生成产物）
+partials/nav.html     导航栏片段，由 js/nav.js 注入（生成产物）
+partials/footer.html  页脚片段，由 js/footer.js 注入（生成产物）
+partials/zh-CN/       中文版导航 / 页脚片段
+zh-CN/                中文版全部页面（与根目录一一对应）
+js/i18n.js            语言切换、系统语言提示横幅、选择记忆
+js/heroes.js          随机 Hero 图片配置（文案在语言包里）
 css/style.css         全站样式
 js/nav.js             载入导航栏片段
 js/footer.js          载入页脚片段
@@ -75,6 +88,87 @@ DEPLOY.md             部署与配置说明（含需要手动执行的 D1 迁移
 ```
 
 导航与页脚是公共片段，改一次即在首页与 404 页同时生效（本地直接双击打开时因 `fetch` 限制不会注入，需用静态服务器预览）。
+
+## 多语言（i18n）与 SEO
+
+站点提供 **英文（默认，占根路径）** 与 **简体中文（`/zh-CN/`）** 两套静态页面，
+所有文案集中在 `i18n/*.json`，页面由 `tools/i18n-build.mjs` 生成。
+
+**为什么不是「一份 HTML + JS 切文案」**：那样搜索引擎只能看到一种语言。
+现在每个语言都是独立 URL、独立 HTML，`<html lang>`、canonical、hreflang 全部静态可读。
+
+```bash
+# 改了文案 / 模板后重新生成全部页面（零依赖，Node 18+ 即可，不需要 npm install）
+node tools/i18n-build.mjs
+
+# 只校验（键集 / 占位符 / 前端 T() 字面量 / 模板渲染），CI 友好，不写文件
+node tools/i18n-build.mjs --check
+```
+
+| 语言 | 代码 | 路径 | 语言包 |
+| --- | --- | --- | --- |
+| 英文（默认） | `en` | `/`、`/whitelist/`… | `i18n/en.json` |
+| 简体中文 | `zh-CN` | `/zh-CN/`、`/zh-CN/whitelist/`… | `i18n/zh-CN.json` |
+
+**哪些文件能改、哪些不能改**
+
+- ✅ 能改：`src/templates/**`（结构与占位符）、`i18n/*.json`（文案）、`css/`、`js/`
+- ❌ 别改：根目录 `index.html` / `404.html` / `partials/*.html` / `feed.xml` / `zh-CN/**` / `sitemap.xml`
+  —— 它们都是生成产物，下次构建会被覆盖。要改文案请改 `i18n/*.json`；RSS 条目在生成器的 `FEED_ITEMS`。
+
+**文案怎么取**
+
+- 模板里写占位符：`{{index.meta.title}}`、`{{home.hero.ctaJoin}}`
+- 生成器还会替换内建变量：`{{lang}}`、`{{prefix}}`（英文是空串、中文是 `/zh-CN`）、
+  `{{canonical}}`、`{{hreflang}}`、`{{ogLocale}}`、`{{langSwitch}}`
+- 服务器地址 / 版本号 / QQ 群号只在生成器顶部的 `SITE_VARS` 写一次：模板用 `{{site.ip}}`、
+  `{{site.version}}`、`{{site.qq}}`，语言包里写 `{ip}` / `{version}` / `{qq}`（构建期替换）
+- 值里可以包含 HTML（例如整句带 `<b>` / `<a>`），中英文语序不同时这样最省事
+- 前端脚本取词统一走 `window.LMC_T('键')`；构建时会把该页需要的那部分词条内联成
+  `window.LMC_I18N`，不发额外请求
+
+**页面内生成的内容**
+
+每页自动生成：`<html lang>`、自指 canonical、所有语言 + `x-default` 的 hreflang、
+`og:locale` / `og:locale:alternate`、`sitemap.xml` 里带 `xhtml:link` 的条目。
+`noindex` 的页面（404、白名单申请/查询/修改、embed）**不进 sitemap**，这是有意的。
+
+RSS 每种语言一份（`/feed.xml`、`/zh-CN/feed.xml`），语言页里的
+`<link rel="alternate" type="application/rss+xml">` 指向各自那一份。
+`sitemap.xml` 的 `lastmod` 自动取 git 里 `src/templates` / `i18n` 最近一次提交日期，
+没有 `.git` 时退回内置常量，也可用 `I18N_LASTMOD=YYYY-MM-DD` 固定。
+
+**中文 404 页**：Cloudflare Pages 对未匹配的路径只会返回**根目录**的 `404.html`，
+`zh-CN/404.html` 不会被自动选中。`src/templates/404.html` 里有一小段内联脚本，
+按 `location.pathname` 把 `/zh-CN/*` 交给 `zh-CN/404.html`（只看 URL 前缀、不看系统语言）。
+之所以不用 `functions/zh-CN/_middleware.js`：Cloudflare 文档明确「Pages Functions 命中的
+请求不应用 `_redirects` / `_headers`」，那样 `/zh-CN/...` 的目录 301 与安全响应头都会失效。
+
+**系统语言提示横幅**
+
+- 只有「系统首选语言在支持列表内、且与当前页面语言不同」时才显示
+- 「切换」跳到同一页面的目标语言版本；「不再提示」写 `localStorage`；「×」只写
+  `sessionStorage`（下次会话还会提示）
+- 用户手动点过语言切换后写入 `localStorage('lmc-lang')`，之后不再出现横幅
+- **不做任何基于系统语言的自动跳转**，根路径永远是英文
+
+**加一种新语言**
+
+1. 在 `tools/i18n-build.mjs` 顶部的 `LANGS` 里加一项（`code` / `prefix` / `label` / `short` / `ogLocale`）
+2. 复制 `i18n/en.json` 为 `i18n/<code>.json` 并翻译；`js/i18n.js` 的 `normalize()` 里补该语言的前缀匹配
+3. 跑 `node tools/i18n-build.mjs`
+4. 在 `_redirects` 里给新目录加上与 `/zh-CN/` 同形的规范化 301 规则；
+   若新语言也要独立 404 页，照 `404.html` 模板里那段按 pathname 的跳转再补一个前缀
+
+**Cloudflare Pages 配置不变**
+
+产物就是纯静态文件，放在仓库根目录，**不需要** Build command、**不需要** Output directory，
+Git Push 即部署。也**不要**把 `tools/i18n-build.mjs` 配成 Build command——
+构建产物已经提交在仓库里，Pages 上再跑一次只会重复劳动并增加出错面。
+
+**白名单邮件跟随页面语言**：前端提交时带 `lang`，记录写入 `applications.locale` /
+`modification_requests.locale`，验证码、审核结果等邮件按该语言发送（见 `functions/_lib/templates.js`）。
+新增迁移 `migrations/0006_i18n_locale.sql`，部署时必须手动执行 `--remote`（见 DEPLOY.md）。
 
 ## 技术栈
 
@@ -104,7 +198,8 @@ DEPLOY.md             部署与配置说明（含需要手动执行的 D1 迁移
 ```bash
 git clone https://github.com/你的用户名/仓库名.git
 cd 仓库名
-# 直接双击 index.html 即可，或用任意静态服务器：
+# 改文案后（可选）先重新生成页面，再起静态服务器：
+node tools/i18n-build.mjs
 python3 -m http.server 8080
 ```
 

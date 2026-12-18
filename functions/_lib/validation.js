@@ -1,7 +1,11 @@
 /* ============================================================
    输入校验
    所有外部输入都必须先过这里，再做业务处理
+   - 用户可见的校验提示走 _lib/messages.js（中英双份）；
+     需要英文时由调用方把 locale 传进来，后台内部页不传（默认中文）
    ============================================================ */
+
+import { msg } from './messages.js';
 
 export const LIMITS = {
   emailMax: 254,
@@ -29,43 +33,45 @@ export const RE = {
   ticket: /^[a-f0-9]{16,64}$/,
 };
 
-function bad(message) {
-  return { ok: false, value: '', message };
+const DEFAULT_LOCALE = 'zh-CN';
+
+function bad(locale, key, vars) {
+  return { ok: false, value: '', message: msg(locale, key, vars) };
 }
 function good(value) {
   return { ok: true, value, message: '' };
 }
 
-export function normEmail(v) {
+export function normEmail(v, locale = DEFAULT_LOCALE) {
   const s = String(v === undefined || v === null ? '' : v).trim().toLowerCase();
-  if (s.length > LIMITS.emailMax) return bad('邮箱过长');
-  if (!RE.email.test(s)) return bad('邮箱格式不正确');
+  if (s.length > LIMITS.emailMax) return bad(locale, 'v_email_too_long');
+  if (!RE.email.test(s)) return bad(locale, 'v_email_format');
   return good(s);
 }
 
-export function normIgn(v) {
+export function normIgn(v, locale = DEFAULT_LOCALE) {
   const s = String(v === undefined || v === null ? '' : v).trim();
-  if (!s) return bad('请填写 Minecraft 游戏 ID');
-  if (s.length > LIMITS.ignMax) return bad('游戏 ID 最长 16 位');
-  if (!RE.ign.test(s)) return bad('游戏 ID 只能包含字母、数字和下划线，长度 3-16 位');
+  if (!s) return bad(locale, 'v_ign_required');
+  if (s.length > LIMITS.ignMax) return bad(locale, 'v_ign_too_long');
+  if (!RE.ign.test(s)) return bad(locale, 'v_ign_format');
   return good(s);
 }
 
-export function normQq(v) {
+export function normQq(v, locale = DEFAULT_LOCALE) {
   const raw = String(v === undefined || v === null ? '' : v).trim();
   if (!raw) return good(''); // QQ 可空（但 QQ 与 Discord 至少填一个，业务层判断）
-  if (raw.length > LIMITS.qqMax) return bad('QQ 号最长 11 位数字');
-  if (!RE.qq.test(raw)) return bad('QQ 号格式不正确（5-11 位数字）');
+  if (raw.length > LIMITS.qqMax) return bad(locale, 'v_qq_too_long');
+  if (!RE.qq.test(raw)) return bad(locale, 'v_qq_format');
   return good(raw);
 }
 
-export function normDiscord(v) {
+export function normDiscord(v, locale = DEFAULT_LOCALE) {
   const raw = String(v === undefined || v === null ? '' : v).trim();
   if (!raw) return good('');
-  if (raw.length > LIMITS.discordMax) return bad('Discord 标识过长');
+  if (raw.length > LIMITS.discordMax) return bad(locale, 'v_discord_too_long');
   const lower = raw.toLowerCase();
   if (RE.discordNew.test(lower) || RE.discordOld.test(lower)) return good(raw);
-  return bad('Discord 格式不正确（新版用户名或旧版 name#1234）');
+  return bad(locale, 'v_discord_format');
 }
 
 /* ---------------- 修改流程的「辅助验证因子」 ----------------
@@ -75,20 +81,14 @@ export function normDiscord(v) {
      系统比对「该邮箱绑定的记录里这一项是否与填写值一致」
    - 用哪一项验证，本次就不能改哪一项；要改它就得换另一项来验证
    - 三项都对不上（或没有其它可选项）时，只能走全人工通道
----------------------------------------------------------------- */
+--------------------------------------------------------------- */
 
 export const MODIFY_FACTORS = ['ign', 'qq', 'discord'];
 
-export const FACTOR_LABEL = {
-  ign: '游戏 ID',
-  qq: 'QQ 号',
-  discord: 'Discord',
-};
-
-export function normFactor(v) {
+export function normFactor(v, locale = DEFAULT_LOCALE) {
   const s = String(v === undefined || v === null ? '' : v).trim().toLowerCase();
-  if (!s) return bad('请选择辅助验证方式（QQ / Discord / 游戏 ID 任选其一）');
-  if (!MODIFY_FACTORS.includes(s)) return bad('辅助验证方式不正确');
+  if (!s) return bad(locale, 'v_factor_required');
+  if (!MODIFY_FACTORS.includes(s)) return bad(locale, 'v_factor_invalid');
   return good(s);
 }
 
@@ -96,21 +96,21 @@ export function normFactor(v) {
  * 按因子类型校验并规范化「辅助验证值」。
  * 只做格式校验与归一化，不判断该值是否真的绑在某个记录上（那是业务层的事）。
  */
-export function normFactorValue(factor, v) {
-  if (factor === 'ign') return normIgn(v);
+export function normFactorValue(factor, v, locale = DEFAULT_LOCALE) {
+  if (factor === 'ign') return normIgn(v, locale);
   if (factor === 'qq') {
-    const r = normQq(v);
+    const r = normQq(v, locale);
     if (!r.ok) return r;
-    if (!r.value) return bad('请填写当前绑定的 QQ 号');
+    if (!r.value) return bad(locale, 'v_factor_qq_required');
     return r;
   }
   if (factor === 'discord') {
-    const r = normDiscord(v);
+    const r = normDiscord(v, locale);
     if (!r.ok) return r;
-    if (!r.value) return bad('请填写当前绑定的 Discord');
+    if (!r.value) return bad(locale, 'v_factor_discord_required');
     return r;
   }
-  return bad('辅助验证方式不正确');
+  return bad(locale, 'v_factor_invalid');
 }
 
 /** 归一化后的比较键：与库里 *_norm 列的存法保持一致 */
@@ -121,36 +121,46 @@ export function factorNormKey(factor, value) {
   return '';
 }
 
-export function normCode(v) {
+export function normCode(v, locale = DEFAULT_LOCALE) {
   const s = String(v === undefined || v === null ? '' : v).trim();
-  if (!RE.code.test(s)) return bad('验证码为 6 位数字');
+  if (!RE.code.test(s)) return bad(locale, 'v_code_format');
   return good(s);
 }
 
-export function normReason(v, label = '理由') {
+/**
+ * 理由 / 备注类文本。
+ * label 是文案键（默认 label_reason），由 messages.js 出中文或英文，
+ * 这样「修改理由至少 5 个字」「Reason for change must be at least 5 characters」同源。
+ */
+export function normReason(v, labelKey = 'label_reason', locale = DEFAULT_LOCALE) {
   const s = String(v === undefined || v === null ? '' : v).trim();
-  if (s.length < LIMITS.reasonMin) return bad(`${label}至少 ${LIMITS.reasonMin} 个字`);
-  if (s.length > LIMITS.reasonMax) return bad(`${label}最长 ${LIMITS.reasonMax} 个字`);
+  const label = msg(locale, labelKey);
+  if (s.length < LIMITS.reasonMin) return bad(locale, 'v_reason_min', { label, min: LIMITS.reasonMin });
+  if (s.length > LIMITS.reasonMax) return bad(locale, 'v_reason_max', { label, max: LIMITS.reasonMax });
   return good(s);
 }
 
-export function normNote(v) {
+export function normNote(v, locale = DEFAULT_LOCALE) {
   const s = String(v === undefined || v === null ? '' : v).trim();
-  if (s.length > LIMITS.noteMax) return bad(`备注最长 ${LIMITS.noteMax} 个字`);
+  if (s.length > LIMITS.noteMax) return bad(locale, 'v_note_max', { max: LIMITS.noteMax });
   return good(s);
 }
 
-export function normRule(v) {
+export function normRule(v, locale = DEFAULT_LOCALE) {
   const s = String(v === undefined || v === null ? '' : v).trim();
-  if (!s) return bad('规则内容不能为空');
-  if (s.length > LIMITS.ruleMax) return bad(`规则最长 ${LIMITS.ruleMax} 个字符`);
+  if (!s) return bad(locale, 'v_rule_empty');
+  if (s.length > LIMITS.ruleMax) return bad(locale, 'v_rule_max', { max: LIMITS.ruleMax });
   return good(s);
 }
 
 export const PURPOSES = ['apply', 'inquire', 'modify', 'change_email'];
 
-export function normPurpose(v) {
+/* ---------------- 界面语言 ----------------
+   请求/页面语言由 _lib/messages.js 的 requestLocale() 统一判定（含 Accept-Language 兜底），
+   这里只保留用途白名单校验。 */
+
+export function normPurpose(v, locale = DEFAULT_LOCALE) {
   const s = String(v === undefined || v === null ? '' : v).trim();
-  if (!PURPOSES.includes(s)) return bad('未知的用途');
+  if (!PURPOSES.includes(s)) return bad(locale, 'bad_purpose');
   return good(s);
 }

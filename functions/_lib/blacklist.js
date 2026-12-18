@@ -63,8 +63,18 @@ export function validateRule(rule, ruleType) {
 }
 
 /**
+ * 规则原因：后台可以不填。
+ * 这里必须原样返回（没填就是空串），由 API 层用 msg(locale, 'blacklisted') 按页面语言兜底；
+ * 如果在这里塞中文默认值，英文页面就永远看不到本地化的兜底文案。
+ */
+function ruleReason(reason) {
+  return reason === undefined || reason === null ? '' : String(reason).trim();
+}
+
+/**
  * 校验邮箱是否命中黑名单
  * @returns {Promise<{blocked:boolean, ruleId?:number, ruleType?:string, reason?:string}>}
+ *   reason 为后台填写的自由文本，可能为空字符串（没填原因）
  */
 export async function checkBlacklist(env, emailNorm) {
   const email = String(emailNorm || '').toLowerCase().slice(0, MAX_INPUT_LEN);
@@ -78,7 +88,7 @@ export async function checkBlacklist(env, emailNorm) {
     [email]
   );
   if (exact) {
-    return { blocked: true, ruleId: exact.id, ruleType: 'exact', reason: exact.reason || '该邮箱已被列入黑名单' };
+    return { blocked: true, ruleId: exact.id, ruleType: 'exact', reason: ruleReason(exact.reason) };
   }
 
   // 2) 正则匹配（限量 + 单条失败不影响整体）
@@ -95,7 +105,7 @@ export async function checkBlacklist(env, emailNorm) {
     if (!re) continue;
     try {
       if (re.test(email)) {
-        return { blocked: true, ruleId: r.id, ruleType: 'regex', reason: r.reason || '该邮箱已被列入黑名单' };
+        return { blocked: true, ruleId: r.id, ruleType: 'regex', reason: ruleReason(r.reason) };
       }
     } catch {
       // 单条规则异常直接跳过

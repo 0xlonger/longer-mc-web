@@ -378,6 +378,8 @@ npx wrangler pages dev .
 
 1. 提交代码并推送到 GitHub（Pages 已绑定仓库，Push 即触发部署）
 2. **手动执行数据库迁移**（见 2.1，Pages 不会自动执行）
+   - 多语言版本新增 `migrations/0006_i18n_locale.sql`（`applications.locale` / `modification_requests.locale`），
+     **必须**执行 `npx wrangler d1 migrations apply longer-mc-db --remote`，否则提交接口会因缺列报 500
 3. 确认 Pages → Settings → Functions 里 D1 绑定名为 `DB`
 4. 确认生产环境变量已配置（见 2.6）
 5. **按 2.5.1 的顺序配好后台保护**（先 `ADMIN_LOCKDOWN_TEST=1` → 配 WAF → 自检 →
@@ -388,6 +390,11 @@ npx wrangler pages dev .
    并用未放行的网络 / 伪造头验证后台确实被挡（见 2.5.1 第 3 步）
 
 本项目**零构建**：不需要 Build command、不需要 output directory、不需要 `package.json`。
+
+多语言页面（英文在根路径、中文在 `/zh-CN/`）是**本地生成好、连同代码一起提交**的静态文件，
+由 `node tools/i18n-build.mjs` 产出（零依赖）。Cloudflare Pages 上**不要**把这条命令配成 Build command：
+产物已在仓库里，Pages 再跑一次只会重复劳动。改了 `i18n/*.json` 或 `src/templates/` 时，
+先在本地跑一次生成器，把生成出来的页面一起 push。
 
 ---
 

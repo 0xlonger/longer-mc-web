@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-theme-pref="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>LongerMC · 龙ger_longer の神奇 Minecraft 1.21.11 生存服务器</title>
+  <meta name="description" content="LongerMC —— Minecraft Java 版 1.21.11 原版生存服务器，服务器地址 play.mc.longer.xin。领地保护、箱子商店、跨版本进入、自定义皮肤，长期运营，非营利无充值。未来将考虑加入起床战争、空岛战争等小游戏。" />
+  <meta name="keywords" content="Minecraft,我的世界,服务器,1.21.11,生存服,LongerMC,龙ger_longer,领地保护,箱子商店,起床战争,空岛战争" />
+  <meta name="author" content="LongerMC" />
+  <meta name="theme-color" content="#171615" />
+  <link rel="canonical" href="https://mc.longer.xin/zh-CN/" />
+  <link rel="alternate" hreflang="en" href="https://mc.longer.xin/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://mc.longer.xin/zh-CN/" />
+  <link rel="alternate" hreflang="x-default" href="https://mc.longer.xin/" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+
+  <!-- Open Graph / 社交分享 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LongerMC" />
+  <meta property="og:title" content="LongerMC · 龙ger_longer の神奇 Minecraft 1.21.11 生存服务器" />
+  <meta property="og:description" content="服务器地址：play.mc.longer.xin · 原版生存 · 长期存档" />
+  <meta property="og:url" content="https://mc.longer.xin/zh-CN/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:image" content="https://mc.longer.xin/icon.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://mc.longer.xin/icon.jpg" />
+
+  <link rel="alternate" type="application/rss+xml" title="LongerMC 站点订阅" href="https://mc.longer.xin/zh-CN/feed.xml" />
+
+  <link rel="icon" href="/icon.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="/icon.jpg" />
+
+  <link rel="preload" href="/assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- 随机 Hero：配置统一在 /js/heroes.js，首页与 /embed/ 共用 -->
+  <script src="/js/heroes.js"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <!-- 提前标记 JS 可用：避免禁用 JS 时内容被 reveal 动画隐藏 -->
+  <!-- 主题：首次访问默认深色；浅色 / 跟随系统 / 深色 三态，首屏前恢复用户偏好 -->
+  <script>
+    /* 主题初始化：首次访问默认深色；可选 浅色 / 跟随系统 / 深色
+       在首次绘制前完成，避免闪屏；实际外观写入 data-theme，用户偏好写入 data-theme-pref */
+    document.documentElement.classList.add('js');
+    (function () {
+      var root = document.documentElement, pref = 'dark';
+      try {
+        var saved = localStorage.getItem('lmc-theme');
+        if (saved === 'light' || saved === 'system' || saved === 'dark') pref = saved;
+      } catch (e) {}
+      var dark = pref === 'dark' || (pref === 'system' &&
+        window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      root.setAttribute('data-theme-pref', pref);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#171615' : '#f4efe9');
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "LongerMC",
+    "alternateName": "LongerMC 生存服务器",
+    "url": "https://mc.longer.xin/zh-CN/",
+    "author": {
+      "@type": "Person",
+      "name": "龙ger_longer",
+      "url": "https://www.longer.xin/"
+    }
+  }
+  </script>
+<script>
+    window.LMC_LANG = "zh-CN";
+    window.LMC_I18N = {"js.copy.doneLauncher":"已复制，去启动器粘贴吧","js.copy.done":"已复制","js.copy.fail":"请手动复制","js.copyLabel":"复制","home.hero.subtitle":"生存服务器","home.hero.lede":"LongerMC ——<a class=\"blue-link\" href=\"https://www.longer.xin/\" target=\"_blank\" rel=\"noopener\" title=\"龙ger_longer 主站 · www.longer.xin\">龙ger_longer<\/a> の神奇 Minecraft 1.21.11 生存服务器","home.hero.ctaJoin":"立即加入","home.hero.ctaFeatures":"了解玩法","home.hero.quietNonprofit":"充值与赞助说明","status.connecting":"正在连接服务器…","home.hero.playersOnline":"位玩家在线","home.hero.qqLabel":"服务器 QQ 交流群：","status.checking":"检测中","js.copyIpLabel":"复制服务器地址","js.state.online":"在线","js.state.offline":"离线","js.state.serverOnline":"服务器在线","js.announce.copied":"已复制：{text}","js.announce.failed":"复制失败，请手动选择地址复制","theme.light":"浅色","theme.system":"跟随系统","theme.dark":"深色","theme.toggle":"主题：{state}（点击切换为{next}）","js.state.serverOffline":"服务器离线","js.state.syncFailed":"同步失败，稍后重试","js.state.updatedAt":"更新于 {time}","js.state.syncing":"正在同步…","js.state.showing":"显示前 {shown} / 共 {n} 人","js.state.total":"共 {n} 人","hero.h1.title":"LongerMC","hero.h1.subtitle":"生存服务器","hero.h2.title":"LongerMC","hero.h2.subtitle":"生存服务器","hero.h3.title":"LongerMC","hero.h3.subtitle":"生存服务器","hero.h4.title":"Iris Primordia","hero.h4.subtitle":"車回瑟鼓"};
+    window.LMC_ALTS = {"en":"/","zh-CN":"/zh-CN/"};
+    window.LMC_LANGS = [{"code":"en","prefix":"","label":"English","short":"EN"},{"code":"zh-CN","prefix":"/zh-CN","label":"中文","short":"中文"}];
+    window.LMC_BANNER = {"en":{"aria":"Language suggestion","text":"This site is also available in English.","switch":"Switch","never":"Don't show again","close":"Close"},"zh-CN":{"aria":"语言提示","text":"本站提供简体中文版本。","switch":"切换","never":"不再提示","close":"关闭"}};
+    /* 取词：LMC_T('key') / LMC_T('key', {n: 3}) —— 占位符写 {n} */
+    window.LMC_T = function (key, vars) {
+      var s = (window.LMC_I18N && window.LMC_I18N[key]) || '';
+      if (vars) s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] === undefined ? m : vars[k]; });
+      return s;
+    };
+  </script>
+</head>
+<body class="page-home">
+
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 滚动进度 -->
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <!-- ================= 顶部声明公告条 ================= -->
+  <div class="announce" role="note" aria-label="非营利声明摘要">
+    <div class="announce-inner">
+      <span class="announce-badge">声明</span>
+      <p>
+        本服务器<b>非营利</b>：承诺<b>至少到 2027 年 10 月</b>都不会开设任何充值入口，也请勿赞助。<a href="#nonprofit">查看完整说明</a></p>
+    </div>
+  </div>
+
+  <!-- 导航栏：由 js/nav.js 从 /partials/nav.html 统一载入 -->
+  <div id="nav-root"></div>
+
+
+  <main id="main">
+
+    <!-- ================= Hero ================= -->
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-brand" lang="en">LONGERMC</span>
+            <span class="eyebrow-div" aria-hidden="true"></span>
+            <span lang="en">JAVA EDITION · 1.21.11</span>
+          </div>
+
+          <h1><span id="heroTitle">LongerMC</span><br /><span class="hl" id="heroSubtitle">生存服务器</span></h1>
+          <script src="/js/hero.js"></script>
+
+          <p class="hero-lede">
+            <span>LongerMC ——<a class="blue-link" href="https://www.longer.xin/" target="_blank" rel="noopener" title="龙ger_longer 主站 · www.longer.xin">龙ger_longer</a> の神奇 Minecraft 1.21.11 生存服务器</span>
+          </p>
+
+          <div class="ip-card">
+            <span class="ip-icon" aria-hidden="true">
+              <svg class="icon"><use href="/assets/images/icons/icons.svg#i-signal"/></svg>
+            </span>
+            <span class="ip-body">
+              <span class="ip-label" lang="en">SERVER ADDRESS</span>
+              <code class="ip-value" data-copy-text>play.mc.longer.xin</code>
+            </span>
+            <button class="ip-copy" type="button"
+                    data-copy="play.mc.longer.xin"
+                    data-copy-done="已复制"
+                    data-copy-fail="请手动复制"
+                    aria-label="复制服务器地址 play.mc.longer.xin">
+              <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
+              <span data-copy-label>复制</span>
+            </button>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-lg" href="/zh-CN/whitelist/">立即加入<svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-arrow"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#features">了解玩法</a>
+            <a class="hero-quiet-link" href="#status">服务器状态</a>
+            <a class="hero-quiet-link" href="#nonprofit">充值与赞助说明</a>
+          </div>
+
+          <div class="hero-live" aria-live="polite">
+            <span class="dot" id="heroDot" aria-hidden="true"></span>
+            <span id="heroState">正在连接服务器…</span>
+            <span class="live-sep" aria-hidden="true"></span>
+            <span class="live-count"><b id="heroOnline">--</b> 位玩家在线</span>
+            <span class="live-sep" aria-hidden="true"></span>
+            <a class="live-qq" href="#community">服务器 QQ 交流群：<code>1130448476</code></a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="terrain" aria-hidden="true">
+        <img class="terra-hills" src="/assets/images/decorations/terrain-hills.svg" alt="" aria-hidden="true">
+        <!-- 山丘上的像素树与火把（剪影装饰） -->
+        <img class="terra-prop terra-prop--tree1" src="/assets/images/decorations/pixel-tree.svg" alt="" aria-hidden="true">
+        <img class="terra-prop terra-prop--tree2" src="/assets/images/decorations/pixel-tree.svg" alt="" aria-hidden="true">
+        <img class="terra-prop terra-prop--tree3" src="/assets/images/decorations/pixel-tree.svg" alt="" aria-hidden="true">
+        <span class="terra-glow terra-glow--t1" aria-hidden="true"></span>
+        <img class="terra-prop terra-prop--t1" src="/assets/images/decorations/pixel-torch.svg" alt="" aria-hidden="true">
+        <span class="terra-glow terra-glow--t2" aria-hidden="true"></span>
+        <img class="terra-prop terra-prop--t2" src="/assets/images/decorations/pixel-torch.svg" alt="" aria-hidden="true">
+      </div>
+    </section>
+
+    <!-- ================= 服务器状态 ================= -->
+    <section class="section reveal" id="status">
+      <div class="section-head">
+        <div class="kicker" lang="en">SERVER STATUS</div>
+        <h2>服务器<span class="hl">状态</span></h2>
+        <p>每 60 秒自动同步一次，数据来自 mcsrvstat.us。页面切回前台立即刷新。</p>
+      </div>
+
+      <div class="console">
+        <div class="server-entry">
+          <div class="server-icon">
+            <img src="/icon.jpg" alt="" width="64" height="64" />
+          </div>
+          <div class="server-meta">
+            <div class="server-name">
+              LongerMC
+              <span class="version-pill">1.21.11</span>
+              <span class="edition-pill" lang="en">JAVA</span>
+            </div>
+            <p class="server-motd" id="statMotd">原版生存服务器</p>
+            <div class="server-addr">
+              <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-signal"/></svg>
+              <code>play.mc.longer.xin</code>
+            </div>
+          </div>
+          <div class="server-side">
+            <div class="server-state" aria-live="polite">
+              <span class="dot" id="statusDot" aria-hidden="true"></span>
+              <span id="statState">检测中</span>
+            </div>
+            <div class="ping-bars" id="pingBars" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="server-tools">
+              <span class="console-updated" id="statUpdated">等待首次同步…</span>
+              <button class="icon-btn" id="refreshStatus" type="button" aria-label="立即刷新服务器状态" title="立即刷新">
+                <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-refresh"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="stat-top">
+              <span class="stat-label">在线玩家</span>
+              <span class="stat-index">01</span>
+            </div>
+            <div class="stat-value" id="statPlayer" aria-live="polite">--</div>
+            <div class="stat-note">实时同步</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-top">
+              <span class="stat-label">游戏版本</span>
+              <span class="stat-index">02</span>
+            </div>
+            <div class="stat-value" id="statVersion">Java 1.21.11</div>
+            <div class="stat-note">原版核心</div>
+          </div>
+
+          <button class="stat stat-copy" type="button"
+                  data-copy="play.mc.longer.xin"
+                  data-copy-done="已复制"
+                  data-copy-fail="请手动复制"
+                  aria-label="复制服务器地址 play.mc.longer.xin">
+            <span class="stat-top">
+              <span class="stat-label">服务器地址</span>
+              <span class="stat-index">03</span>
+            </span>
+            <span class="stat-value stat-value--ip"><code>play.mc.longer.xin</code></span>
+            <span class="stat-note" data-copy-label>点击复制</span>
+          </button>
+        </div>
+
+        <div class="players-panel" id="playersPanel" hidden>
+          <div class="panel-title">当前在线玩家<span class="panel-count" id="playerCount"></span>
+          </div>
+          <div class="player-list" id="playerList"></div>
+        </div>
+      </div>
+
+      <noscript>
+        <p class="notice">您的浏览器禁用了 JavaScript，服务器状态无法自动刷新。服务器地址：<code>play.mc.longer.xin</code></p>
+      </noscript>
+    </section>
+
+    <!-- ================= 生存服特色 ================= -->
+    <section class="section reveal" id="features">
+      <div class="section-head">
+        <div class="kicker" lang="en">SURVIVAL</div>
+        <h2><span class="hl">原版</span>之上，<span class="hl">插件</span>之趣</h2>
+        <p>在原版 1.21.11 的基础上加装了玩法插件，乐趣更多。</p>
+      </div>
+
+      <div class="bento">
+        <article class="feature feature--wide">
+          <div class="feature-body">
+            <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-grass"/></svg></div>
+            <h3>原版生存</h3>
+            <p>没有魔改与付费特权。合成表、红石逻辑、刷怪机制皆保持原样。</p>
+            <ul class="ticks">
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-check"/></svg>1.21.11 原版核心</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-check"/></svg>长期存档</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-check"/></svg>公平规则</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature feature--sm feature--copy">
+          <div class="feature-copy-head">
+            <span class="kicker kicker--plain" lang="en">QUICK JOIN</span>
+            <h3>复制地址</h3>
+          </div>
+          <code class="feature-ip">play.mc.longer.xin</code>
+          <button class="btn btn-sm btn-block" type="button"
+                  data-copy="play.mc.longer.xin"
+                  data-copy-done="已复制，去启动器粘贴吧"
+                  data-copy-fail="请手动复制">
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
+            <span data-copy-label>复制服务器地址</span>
+          </button>
+          <span class="feature-meta">启动器 → 添加服务器 → 粘贴</span>
+        </article>
+      </div>
+
+      <!-- 三条特色速览：一行纯文本 -->
+      <p class="feature-line">
+        <span>自由建造 · 任意选址，建了就永久保留</span>
+        <span>友善社区 · 反破坏规则明确</span>
+        <span>稳定流畅 · 长期开服，实时可查</span>
+      </p>
+    </section>
+
+    <!-- ================= 服务器介绍（插件） ================= -->
+    <section class="section reveal" id="plugins">
+      <div class="section-head">
+        <div class="kicker" lang="en">WHAT'S INSTALLED</div>
+        <h2>服务器<span class="hl">介绍</span></h2>
+        <p>在原版生存的基础上安装了 8 个插件。</p>
+      </div>
+
+      <div class="plugin-grid">
+        <article class="plugin">
+          <div class="plugin-top">
+            <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-hoe"/></svg></div>
+            <span class="plugin-num" aria-hidden="true">01</span>
+          </div>
+          <h3>领地保护</h3>
+          <p>使用木锄，左 / 右键选择起点和终点，支付所需金币（0.01 金币/格）即可圈定领地，保护您的建筑与箱子。</p>
+          <span class="plugin-meta" lang="en">Residence</span>
+        </article>
+
+        <article class="plugin">
+          <div class="plugin-top">
+            <div class="icon-tile icon-tile--diamond" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-worlds"/></svg></div>
+            <span class="plugin-num" aria-hidden="true">02</span>
+          </div>
+          <h3>多世界管理</h3>
+          <p>出生点、生存 · 主世界、生存 · Iris Primordia（由 Iris - Dimension Engine 插件生成的更真实的世界）。</p>
+          <span class="plugin-meta" lang="en">Multiverse-Core · Iris - Dimension Engine</span>
+        </article>
+
+        <article class="plugin">
+          <div class="plugin-top">
+            <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-swap"/></svg></div>
+            <span class="plugin-num" aria-hidden="true">03</span>
+          </div>
+          <h3>跨版本进入</h3>
+          <p>推荐 1.21.11，其它版本也可进入。</p>
+          <span class="plugin-meta" lang="en">ViaVersion · ViaBackwards · ViaRewind</span>
+        </article>
+
+        <article class="plugin">
+          <div class="plugin-top">
+            <div class="icon-tile icon-tile--diamond" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-lock"/></svg></div>
+            <span class="plugin-num" aria-hidden="true">04</span>
+          </div>
+          <h3>账号保护</h3>
+          <p>第一次进入需要注册密码，请牢记您的密码。忘记密码请在 <a class="blue-link" href="#community">QQ 交流群</a>联系管理员，并提供充足证据以证明账号归您所有。</p>
+          <span class="plugin-meta" lang="en">AuthMe</span>
+        </article>
+
+        <article class="plugin">
+          <div class="plugin-top">
+            <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-terminal"/></svg></div>
+            <span class="plugin-num" aria-hidden="true">05</span>
+          </div>
+          <h3>实用指令</h3>
+          <p>可用回家、传送、传送点、私信等基础指令，具体可在游戏中输入<code>/help</code> 查看。</p>
+          <span class="plugin-meta" lang="en">EssentialsX</span>
+        </article>
+
+        <article class="plugin">
+          <div class="plugin-top">
+            <div class="icon-tile icon-tile--gold" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-coin"/></svg></div>
+            <span class="plugin-num" aria-hidden="true">06</span>
+          </div>
+          <h3>权限与经济</h3>
+          <p>LuckPerms 统一管理分组和权限，Vault 提供经济接口，支撑领地与商店体系稳定运转。</p>
+          <span class="plugin-meta" lang="en">LuckPerms · Vault</span>
+        </article>
+
+        <article class="plugin">
+          <div class="plugin-top">
+            <div class="icon-tile icon-tile--gold" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-chest"/></svg></div>
+            <span class="plugin-num" aria-hidden="true">07</span>
+          </div>
+          <h3>箱子商店</h3>
+          <p>左键箱子为手中的物品创建商店，右键已创建的商店即可修改商店设置。</p>
+          <span class="plugin-meta" lang="en">QuickShop-Hikari</span>
+        </article>
+
+        <article class="plugin">
+          <div class="plugin-top">
+            <div class="icon-tile icon-tile--torch" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-shirt"/></svg></div>
+            <span class="plugin-num" aria-hidden="true">08</span>
+          </div>
+          <h3>自定义皮肤</h3>
+          <p>使用<code>/skin</code> 指令设置皮肤，可套用正版玩家皮肤，也可从链接加载。</p>
+          <span class="plugin-meta" lang="en">NovaSkin</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= 服务器基本规则 ================= -->
+    <section class="section section--rules reveal" id="rules">
+      <div class="section-head">
+        <div class="kicker" lang="en">RULES</div>
+        <h2>服务器<span class="hl">基本规则</span></h2>
+      </div>
+
+      <div class="rules">
+        <div class="rules-bar">
+          <span class="rules-title" lang="en">
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-shield"/></svg>
+            SERVER RULES
+          </span>
+          <span class="rules-count">共 5 条 · 请自觉遵守</span>
+        </div>
+        <ol class="rule-list">
+          <li class="rule">
+            <span class="rule-num" aria-hidden="true">01</span>
+            <div class="rule-main">
+              <div class="rule-head">
+                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-tree"/></svg>
+                <span class="rule-cat">出生点</span>
+              </div>
+              <p>禁止在出生点附近大兴土木，影响玩家出生。</p>
+            </div>
+          </li>
+          <li class="rule">
+            <span class="rule-num" aria-hidden="true">02</span>
+            <div class="rule-main">
+              <div class="rule-head">
+                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-hoe"/></svg>
+                <span class="rule-cat">领地使用</span>
+              </div>
+              <p>禁止圈占大片领地却不使用，也请勿用领地围堵他人。</p>
+            </div>
+          </li>
+          <li class="rule">
+            <span class="rule-num" aria-hidden="true">03</span>
+            <div class="rule-main">
+              <div class="rule-head">
+                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-sword"/></svg>
+                <span class="rule-cat">作弊与模组</span>
+              </div>
+              <p>严禁外挂。服务器未启用飞行（创造模式、拥有相应权限的玩家除外），禁止透视类模组与材质包（允许灵魂出窍）。</p>
+            </div>
+          </li>
+          <li class="rule">
+            <span class="rule-num" aria-hidden="true">04</span>
+            <div class="rule-main">
+              <div class="rule-head">
+                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-chat"/></svg>
+                <span class="rule-cat">聊天与内容</span>
+              </div>
+              <p>请勿用语过激，禁止发布违法违规与政治敏感内容。</p>
+            </div>
+          </li>
+          <li class="rule">
+            <span class="rule-num" aria-hidden="true">05</span>
+            <div class="rule-main">
+              <div class="rule-head">
+                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-tnt"/></svg>
+                <span class="rule-cat">服务器性能</span>
+              </div>
+              <p>禁止建造卡服建筑。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= 小游戏（规划中） ================= -->
+    <section class="section section--coming reveal" id="coming">
+      <span class="coming-pixel coming-pixel--a" aria-hidden="true"></span>
+      <span class="coming-pixel coming-pixel--b" aria-hidden="true"></span>
+      <span class="coming-pixel coming-pixel--c" aria-hidden="true"></span>
+      <div class="section-head">
+        <div class="kicker" lang="en">PLANNED · NOT OPEN</div>
+        <h2>小游戏正在<span class="hl">考虑之中</span></h2>
+        <p>以后将会考虑加入如起床战争、空岛战争等小游戏，也欢迎<a class="blue-link" href="#community">联系管理员及服主</a>提供建议。</p>
+
+        <div class="road-progress">
+          <div class="road-head">
+            <span class="road-title" lang="en">ROADMAP PROGRESS</span>
+            <span class="road-note">1 已上线 · 2 评估中 · 1 提案收集中</span>
+          </div>
+          <div class="road-bar"><i class="is-live"></i><i></i><i></i><i></i></div>
+          <div class="road-legend">
+            <span><i></i>生存服 · 已上线</span>
+            <span><i></i>起床战争 · 评估中</span>
+            <span><i></i>空岛战争 · 评估中</span>
+            <span><i></i>更多玩法 · 提案收集中</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="games">
+        <article class="game game--featured game--bed">
+          <div class="game-body">
+            <div class="game-title-row">
+              <h3>起床战争</h3>
+              <span class="game-sub" lang="en">BED WARS</span>
+              <span class="game-tag game-tag--inline"><i aria-hidden="true"></i>未开放</span>
+            </div>
+            <p>守住自己的床，拆掉对手的床，将敌人全部淘汰。</p>
+            <ul class="game-specs">
+              <li><span>模式</span><b><svg class="icon spec-ico" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-sword"/></svg>团队 PvP</b></li>
+              <li><span>核心</span><b><svg class="icon spec-ico" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-chest"/></svg>资源争夺</b></li>
+              <li><span>节奏</span><b><svg class="icon spec-ico" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-bolt"/></svg>快速对局</b></li>
+            </ul>
+            <div class="game-foot">
+              <span class="game-status"><i aria-hidden="true"></i>仍在考虑</span>
+              <a class="game-link" href="#join">先玩生存服<svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <div class="games-side">
+          <article class="game game--row game--sky">
+            <div class="game-body">
+              <div class="game-title-row">
+                <h3>空岛战争</h3>
+                <span class="game-sub" lang="en">SKY WARS</span>
+                <span class="game-tag game-tag--inline"><i aria-hidden="true"></i>未开放</span>
+              </div>
+              <p>孤岛开局，抢资源、搭桥、偷袭，成为最后存活的玩家。</p>
+              <div class="game-tags"><span>生存 PvP</span><span>快速对局</span></div>
+              <div class="game-row-foot">
+                <span class="game-status"><i aria-hidden="true"></i>设计评估中</span>
+                <span class="game-prio" aria-label="优先级：高"><span class="prio-bars" aria-hidden="true"><i></i><i></i><i></i><i class="off"></i></span>优先级高</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game game--row game--portal">
+            <div class="game-body">
+              <div class="game-title-row">
+                <h3>更多玩法</h3>
+                <span class="game-sub" lang="en">ROADMAP</span>
+                <span class="game-tag game-tag--later game-tag--inline"><i aria-hidden="true"></i>待定</span>
+              </div>
+              <p>欢迎提供建议。</p>
+              <div class="game-row-foot">
+                <span class="game-status game-status--purple"><i aria-hidden="true"></i>提案收集中</span>
+                <a class="game-link game-link--purple" href="#join">游戏内提议新玩法<svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-arrow"/></svg></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 非营利声明 ================= -->
+    <section class="section section--gold reveal" id="nonprofit">
+      <div class="section-head">
+        <div class="kicker kicker--gold" lang="en">NON-PROFIT</div>
+        <h2>暂不提供任何充值入口，<span class="hl hl--gold">也请勿赞助</span></h2>
+        <p>服务器由 SimpFun（简幻欢）提供，由于其公益性质，故暂不开放充值入口，同时也请勿赞助服务器。</p>
+      </div>
+
+      <div class="pledge">
+        <div class="pledge-art" aria-hidden="true">
+          <img src="/assets/images/decorations/pledge-cube.svg" alt="" aria-hidden="true">
+          <span class="pledge-spark" style="top:8%;left:18%"></span>
+          <span class="pledge-spark pledge-spark--b" style="top:34%;left:86%"></span>
+          <span class="pledge-spark pledge-spark--c" style="top:72%;left:74%"></span>
+        </div>
+
+        <div class="pledge-body">
+          <div class="pledge-item">
+            <span class="pledge-cube" aria-hidden="true">01</span>
+            <p><b>承诺期限：</b>至少到 <b class="gold">2027 年 10 月</b>，服务器不会开设任何形式的充值、氪金、付费特权或内购通道。</p>
+          </div>
+          <div class="pledge-item">
+            <span class="pledge-cube" aria-hidden="true">02</span>
+            <p><b>请不要赞助该服务器。</b>无需转账、请勿打赏。若您想支持该服务器，来玩就好。</p>
+          </div>
+          <div class="pledge-item">
+            <span class="pledge-cube" aria-hidden="true">03</span>
+            <p><b>人人平等。</b>服务器中没有任何需要花费现金购买的等级、道具、头衔或权限，管理员的权限也不例外。</p>
+          </div>
+          <div class="pledge-item">
+            <span class="pledge-cube" aria-hidden="true">04</span>
+            <p><b>如有变动，会提前通知。</b>届时服务器将从 SimpFun（简幻欢）迁移，我们会说明具体安排。</p>
+          </div>
+
+          <div class="pledge-meta">
+            <p>本条声明发布于 2026 年 10 月 · 有效期至少到 2027 年 10 月</p>
+            <p>到期后如继续以非营利方式运营，本页会更新新的期限。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 如何加入 ================= -->
+    <section class="section reveal" id="join">
+      <div class="section-head">
+        <div class="kicker" lang="en">HOW TO JOIN</div>
+        <h2>四步，<span class="hl">进入世界</span></h2>
+        <p>Minecraft Java 版，可离线进入，无需正版。</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-ghost" aria-hidden="true">01</span>
+          <div class="step-top">
+            <span class="step-num" aria-hidden="true">01</span>
+            <span class="step-line" aria-hidden="true"></span>
+            <span class="step-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-grass"/></svg></span>
+          </div>
+          <h3>启动 Minecraft Java 版</h3>
+          <p>启动 <code>1.21.11</code> 版本。</p>
+        </li>
+        <li class="step">
+          <span class="step-ghost" aria-hidden="true">02</span>
+          <div class="step-top">
+            <span class="step-num" aria-hidden="true">02</span>
+            <span class="step-line" aria-hidden="true"></span>
+            <span class="step-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-door"/></svg></span>
+          </div>
+          <h3>多人游戏 → 添加服务器</h3>
+          <p>主菜单点击「多人游戏」，然后点击「添加服务器」。</p>
+        </li>
+        <li class="step">
+          <span class="step-ghost" aria-hidden="true">03</span>
+          <div class="step-top">
+            <span class="step-num" aria-hidden="true">03</span>
+            <span class="step-line" aria-hidden="true"></span>
+            <span class="step-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-terminal"/></svg></span>
+          </div>
+          <h3>填写服务器地址</h3>
+          <p>地址填入<span class="inline-ip">
+              <code>play.mc.longer.xin</code>
+              <button class="copy-mini" type="button"
+                      data-copy="play.mc.longer.xin"
+                      data-copy-done="已复制"
+                      data-copy-fail="请手动复制"
+                      aria-label="复制服务器地址">
+                <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
+              </button>
+            </span>，名称可自定义。</p>
+        </li>
+        <li class="step">
+          <span class="step-ghost" aria-hidden="true">04</span>
+          <div class="step-top">
+            <span class="step-num" aria-hidden="true">04</span>
+            <span class="step-line" aria-hidden="true"></span>
+            <span class="step-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-lock"/></svg></span>
+          </div>
+          <h3>首次进服需要注册</h3>
+          <p>AuthMe 会要求您注册一个密码，此后您将使用该密码登录，请牢记密码。若忘记密码，请在 <a class="blue-link" href="#community">QQ 交流群</a>向管理员提供充足证据以重置。</p>
+        </li>
+      </ol>
+
+      <div class="join-cta" id="whitelist-cta">
+        <div class="join-cta-text">
+          <div class="kicker kicker--plain" lang="en">WHITELIST</div>
+          <h3>还没有白名单？先来申请</h3>
+          <p>LongerMC 使用 Minecraft 原版白名单。可在线提交申请、自助查询审核进度、申请修改信息（QQ 等级需满 15 级才可进群）。</p>
+        </div>
+        <div class="join-cta-actions">
+          <a class="btn" href="/zh-CN/whitelist/">
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-shield"/></svg>
+            <span>申请 / 查询白名单</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 交流群：LongerMC 服务器专属 QQ 群（不是主站的群） -->
+      <div class="community" id="community">
+        <span class="community-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-chat"/></svg></span>
+        <div class="community-text">
+          <h3>遇到问题？来交流群找我们</h3>
+          <p>本群专注 LongerMC 服务器：忘记密码、领地纠纷、想提议新玩法，都可以在这里联系管理员和服主。（主站 www.longer.xin 另有其群，本群只聊服务器）</p>
+        </div>
+        <div class="community-actions">
+          <span class="community-num">
+            <span class="ip-label" lang="en">QQ GROUP</span>
+            <code>1130448476</code>
+          </span>
+          <button class="ip-copy" type="button"
+                  data-copy="1130448476"
+                  data-copy-done="已复制"
+                  data-copy-fail="请手动复制"
+                  aria-label="复制服务器 QQ 群号 1130448476">
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
+            <span data-copy-label>复制群号</span>
+          </button>
+          <a class="community-join" href="https://qm.qq.com/cgi-bin/qm/qr?k=7uWmEcsvjU61zbH_lQV5NHn1FgCGu4-p&jump_from=webapi&authKey=6m5vfwgN1axSJ7N7C4mhjQ/WxzSkATbDAlqb0M2LRTxvWwmhnW4H1MmSM1GvHJtP"
+             target="_blank" rel="noopener">加群<svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-external"/></svg>
+          </a>
+          <a class="community-join community-discord" href="https://discord.gg/Ab4Gw2vBK"
+             target="_blank" rel="noopener" title="LongerMC Discord 服务器">
+            Discord
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-external"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 全宽加入横幅 ================= -->
+    <section class="banner reveal" aria-labelledby="banner-title">
+      <div class="banner-inner">
+        <div class="kicker" lang="en">READY TO PLAY</div>
+        <h2 id="banner-title">准备好方块了吗？<span class="hl">现在就进服</span></h2>
+        <p>Java 版 1.21.11 · 支持跨版本进入 · 原版白名单</p>
+        <div class="banner-actions">
+          <code class="banner-ip">play.mc.longer.xin</code>
+          <button class="btn btn-lg" type="button"
+                  data-copy="play.mc.longer.xin"
+                  data-copy-done="已复制，去启动器粘贴吧"
+                  data-copy-fail="请手动复制">
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
+            <span data-copy-label>复制服务器地址</span>
+          </button>
+          <a class="btn btn-ghost btn-lg" href="/zh-CN/whitelist/">申请白名单</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 页脚：由 js/footer.js 从 /partials/footer.html 统一载入 -->
+  <div id="footer-root"></div>
+
+
+  <!-- 移动端快捷导航（MC 物品栏风格） -->
+  <nav class="hotbar" aria-label="快捷导航">
+    <a href="#status" data-nav="status">
+      <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-signal"/></svg>
+      <span>状态</span>
+    </a>
+    <a href="#features" data-nav="features">
+      <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-grass"/></svg>
+      <span>生存服</span>
+    </a>
+    <a href="#coming" data-nav="coming">
+      <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-sword"/></svg>
+      <span>小游戏</span>
+    </a>
+    <a href="#join" data-nav="join">
+      <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-door"/></svg>
+      <span>加入</span>
+    </a>
+    <a href="/zh-CN/whitelist/" data-nav="whitelist">
+      <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-shield"/></svg>
+      <span>白名单</span>
+    </a>
+  </nav>
+
+  <!-- 回到顶部 -->
+  <button class="to-top" type="button" aria-label="回到顶部" title="回到顶部">
+    <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-arrow"/></svg>
+  </button>
+
+  <div class="sr-only" id="copyAnnouncer" aria-live="polite"></div>
+
+  <!-- 脚本：defer 不阻塞渲染 -->
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/nav.js" defer></script>
+  <script src="/js/footer.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/status.js" defer></script>
+  </body>
+</html>

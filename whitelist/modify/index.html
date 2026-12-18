@@ -1,21 +1,25 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-theme-pref="dark">
+<html lang="en" data-theme="dark" data-theme-pref="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>修改白名单信息 · LongerMC</title>
-  <meta name="description" content="申请修改 LongerMC 白名单信息：QQ / Discord / 游戏 ID，需邮箱验证码与修改理由，提交后人工审核。" />
+  <title>Modify Whitelist Info · LongerMC</title>
+  <meta name="description" content="Request changes to your LongerMC whitelist info: QQ / Discord / in-game name, with an email code and a reason. Goes to manual review." />
   <meta name="author" content="LongerMC" />
   <meta name="theme-color" content="#171615" />
   <link rel="canonical" href="https://mc.longer.xin/whitelist/modify/" />
+  <link rel="alternate" hreflang="en" href="https://mc.longer.xin/whitelist/modify/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://mc.longer.xin/zh-CN/whitelist/modify/" />
+  <link rel="alternate" hreflang="x-default" href="https://mc.longer.xin/whitelist/modify/" />
   <meta name="robots" content="noindex, follow" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LongerMC" />
-  <meta property="og:title" content="修改白名单信息 · LongerMC" />
+  <meta property="og:title" content="Modify Whitelist Info · LongerMC" />
   <meta property="og:url" content="https://mc.longer.xin/whitelist/modify/" />
-
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
   <link rel="icon" href="/icon.jpg" type="image/jpeg" />
   <link rel="apple-touch-icon" href="/icon.jpg" />
 
@@ -49,6 +53,19 @@
     };
   </script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=lmcTurnstileReady&render=explicit" async defer></script>
+<script>
+    window.LMC_LANG = "en";
+    window.LMC_I18N = {"js.copy.doneLauncher":"Copied — go paste it in your launcher","js.copy.done":"Copied","js.copy.fail":"Copy manually","js.copyLabel":"Copy","status.connecting":"Connecting to the server…","status.checking":"Checking","js.copyIpLabel":"Copy server address","wl.common.backHome":"← Back to LongerMC home","wl.form.step1":"1 · Email verification","wl.form.codeHint":"The code is 6 digits, valid for 10 minutes, single use. One code per email every 60 seconds.","wl.field.email":"Email","wl.btn.sendCode":"Send code","wl.field.code":"Email code","wl.ph.code":"6-digit code","wl.btn.verifyEmail":"Verify email","wl.field.ign":"Minecraft in-game name (IGN)","wl.ph.ignExample":"e.g. Longer_Player","wl.field.ignNote":"Letters, numbers and underscores only, 3–16 characters. It must match the ID you log in with on the server exactly.","wl.field.qq":"QQ number","wl.field.atLeastOne":"(at least one)","wl.ph.qq":"5–11 digits","wl.ph.discord":"username or name#1234","wl.btn.submit":"Submit application","wl.btn.backToWl":"Back to whitelist home","wl.common.backToWlHome":"← Back to whitelist home","wl.btn.query":"Check status","js.state.online":"Online","js.state.offline":"Offline","js.state.serverOnline":"Server online","js.announce.copied":"Copied: {text}","js.announce.failed":"Copy failed — select the address and copy it manually","theme.light":"Light","theme.system":"System","theme.dark":"Dark","theme.toggle":"Theme: {state} (switch to {next})","js.state.serverOffline":"Server offline","js.state.syncFailed":"Sync failed, retrying soon","js.state.updatedAt":"Updated at {time}","js.state.syncing":"Syncing…","js.state.showing":"Showing first {shown} of {n}","js.state.total":"{n} in total","wl.js.processing":"Working…","wl.js.requestFailed":"Request failed, please try again later","wl.js.badResponse":"Unexpected server response (HTTP {status})","wl.js.devMock":"Local dev mock mode: no Turnstile key configured, a mock token will be used.","wl.js.noTurnstile":"No Turnstile site key configured — human verification is unavailable, so submission is blocked.","wl.js.resend":"{n}s until you can resend","wl.js.sending":"Sending…","wl.js.sendCodeFailed":"Failed to send the code","wl.js.codeSent":"Code sent.","wl.js.devCode":" Dev mock code: {code}","wl.js.turnstileRequired":"Please complete the human verification first.","wl.js.verifying":"Verifying…","wl.js.verifyFailed":"Code verification failed","wl.js.fillEmailFirst":"Please enter your email first.","wl.js.fillEmail":"Please enter your email.","wl.js.fillCode":"Please enter the 6-digit code sent to your email.","wl.js.emailOkApply":"Email verified — now fill in your application details and submit.","wl.js.emailFirst":"Please verify your email first.","wl.js.fillIgn":"Please enter your Minecraft in-game name.","wl.js.ignFormat":"The in-game name may only contain letters, digits and underscores, 3–16 characters.","wl.js.contactRequired":"Please fill in either QQ or Discord.","wl.js.qqFormat":"Invalid QQ number (5–11 digits).","wl.js.submitting":"Submitting…","wl.js.submitFailed":"Submission failed","wl.js.submitOk":"Submitted! Application number: {ref} (also sent to your email) — please wait for manual review.","wl.js.querying":"Checking…","wl.js.queryFailed":"Lookup failed","wl.js.queryOk":"Verified. Here is your application status (personal data masked).","wl.js.codeInvalid":"The code is incorrect, or this email has no matching application. Double-check the address (use your new email if you changed it).","wl.js.codeInvalidManual":"The code is incorrect, or this email has no matching application. Double-check the address (use your new email if you changed it). If the email is no longer usable, contact an admin in the QQ group / Discord for a manual lookup.","wl.js.rowRef":"Application number","wl.js.rowIgn":"In-game name","wl.js.rowEmail":"Email","wl.js.empty":"Not set","wl.js.rowSubmitted":"Submitted","wl.js.rowUpdated":"Updated","wl.js.rowRejectReason":"Rejection reason","wl.js.rowEmailVerified":"Email verified","wl.js.yes":"Yes","wl.js.no":"No","wl.js.rowManualWl":"Added to vanilla whitelist","wl.js.manualYes":"Yes ({time})","wl.js.manualNo":"No (system record only)","wl.js.pendingMod":"You have a change request pending review ({ref}). Your current details stay unchanged until it is approved.","wl.js.factorIgn":"Current in-game name","wl.js.tipIgn":"Enter your current in-game name.","wl.js.phIgn":"Current in-game name","wl.js.factorQq":"Current QQ number","wl.js.tipQq":"Enter the QQ number currently linked to your record (5–11 digits).","wl.js.phQq":"Linked QQ number","wl.js.factorDiscord":"Current Discord","wl.js.tipDiscord":"Enter the Discord currently linked to your record (new username or legacy name#1234).","wl.js.phDiscord":"Linked Discord","wl.js.factorLockedNote":"You verified with this field, so it cannot be changed now. To change it, go back and verify with a different one.","wl.js.manualTitle":"Cannot verify online to make changes?","wl.js.manualReasonNoOthers":"Your record has no other contact method to verify with, so you can't change this field yourself online.","wl.js.manualReasonMismatch":"If neither the email nor the chosen secondary verification method matches (for example you cannot recall the QQ / Discord you entered), the online flow cannot confirm your identity.","wl.js.qqGroupLabel":"QQ group: ","wl.js.discordLabel":"Discord: ","wl.js.evidence":"Tell them you can't complete the change on the website, and give enough evidence for a manual check: your Minecraft in-game name, the email used in the application, and anything that proves you own the account (screenshots of the linked QQ / Discord, past notification emails, in-game history, or a friend who can vouch for you). The more evidence you give, the faster the manual review goes.","wl.js.fillNewEmail":"Please enter the new email address.","wl.js.chooseFactor":"Please choose a secondary verification method.","wl.js.fillField":"{field} is required.","wl.js.factorUsed":"Secondary verification method: {name} (this field cannot be changed this time — to change it, verify with one of the other two).","wl.js.rowCurQq":"Current QQ","wl.js.modVerified":"Verified — now fill in what you want to change and why.","wl.js.newIgnFormat":"The new in-game name may only contain letters, digits and underscores, 3–16 characters.","wl.js.atLeastOne":"Change at least one field (in-game name / QQ / Discord / email), or tick \"clear\".","wl.js.keepOneContact":"QQ and Discord cannot both be empty — keep at least one contact method.","wl.js.noQqClear":"No QQ is linked, so there is nothing to clear. To add a QQ, just fill in the new value.","wl.js.noDiscordClear":"No Discord is linked, so there is nothing to clear. To add a Discord, just fill in the new value.","wl.js.fillReason":"Please give a reason for the change (at least 5 characters).","wl.js.newEmailFormat":"The new email address is not valid.","wl.js.fillNewEmailCode":"Please enter the 6-digit code sent to the new email.","wl.js.modSubmitOk":"Change request submitted: {ref}. Your current whitelist details stay unchanged until it is approved.","wl.js.fallbackTitle":"Web page not working? Contact an admin directly","wl.js.fallbackDesc1":"If applying / checking / changing on this page does not work (for example no email arrives, the page errors out, or the code is never accepted), ","wl.js.fallbackDesc2":"you can join the community below, say that the web page does not work for you, and an admin will handle your whitelist fully by hand.","wl.js.fallbackTip":"Once you're in the group / Discord, tell them you can't submit a whitelist application through the website, and give your Minecraft in-game name."};
+    window.LMC_ALTS = {"en":"/whitelist/modify/","zh-CN":"/zh-CN/whitelist/modify/"};
+    window.LMC_LANGS = [{"code":"en","prefix":"","label":"English","short":"EN"},{"code":"zh-CN","prefix":"/zh-CN","label":"中文","short":"中文"}];
+    window.LMC_BANNER = {"en":{"aria":"Language suggestion","text":"This site is also available in English.","switch":"Switch","never":"Don't show again","close":"Close"},"zh-CN":{"aria":"语言提示","text":"本站提供简体中文版本。","switch":"切换","never":"不再提示","close":"关闭"}};
+    /* 取词：LMC_T('key') / LMC_T('key', {n: 3}) —— 占位符写 {n} */
+    window.LMC_T = function (key, vars) {
+      var s = (window.LMC_I18N && window.LMC_I18N[key]) || '';
+      if (vars) s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] === undefined ? m : vars[k]; });
+      return s;
+    };
+  </script>
 </head>
 <body data-page="modify">
   <script src="/js/icons.js"></script>
@@ -57,61 +74,53 @@
   <main id="main" class="wl-page">
     <div class="wl-wrap">
       <header class="wl-head">
-        <div class="wl-kicker">MODIFY</div>
-        <h1 class="wl-title">修改<em>白名单信息</em></h1>
+        <div class="wl-kicker" lang="en">MODIFY</div>
+        <h1 class="wl-title">Modify <em>Whitelist Info</em></h1>
         <p class="wl-sub">
-          可修改 QQ、Discord 或游戏 ID，也可以补充之前未填的联系方式。修改需填写理由，
-          提交后进入人工审核；审核通过前当前白名单信息保持不变。
-        </p>
+          Change your QQ, Discord or in-game name, or add a contact you didn't fill in before. Changes need a reason and go to manual review; your current whitelist info stays as it is until the request is approved.</p>
       </header>
 
       <div id="modAlert" class="wl-alert"></div>
 
       <section class="wl-card">
-        <h2>1 · 身份验证</h2>
+        <h2>1 · Identity verification</h2>
         <p class="wl-hint">
-          需要<b>邮箱</b>（必填，接收 6 位验证码）+ <b>QQ / Discord / 游戏 ID 三选一</b>做辅助验证。
-          系统会核对这两项是否与你的申请记录一致。<b>用哪一项验证，本次就不能改哪一项</b>；
-          要改某一项，请改用另外两项之一来验证。
-        </p>
+          You need your <b>email</b> (required, for the 6-digit code) plus <b>one of QQ / Discord / in-game name</b> as a secondary check. We compare both against your application record. <b>Whichever one you verify with can't be changed in this request</b>; to change one, verify with one of the other two.</p>
 
         <div class="wl-field">
-          <label class="wl-label" for="email">邮箱<span class="req">*</span></label>
+          <label class="wl-label" for="email">Email<span class="req">*</span></label>
           <div class="wl-inline">
             <input class="wl-input" id="email" name="email" type="email" inputmode="email" autocomplete="email"
-                   maxlength="254" placeholder="申请时填写的邮箱" />
-            <button class="wl-btn" id="btnSendCode" type="button">发送验证码</button>
+                   maxlength="254" placeholder="Current linked email" />
+            <button class="wl-btn" id="btnSendCode" type="button">Send code</button>
           </div>
         </div>
 
         <div class="wl-row">
           <div class="wl-field">
-            <label class="wl-label" for="factor">辅助验证方式<span class="req">*</span></label>
+            <label class="wl-label" for="factor">Secondary verification method<span class="req">*</span></label>
             <select class="wl-input" id="factor" name="factor">
-              <option value="ign">游戏 ID（IGN）</option>
-              <option value="qq">QQ 号</option>
-              <option value="discord">Discord</option>
+              <option value="ign">In-game name (IGN)</option><option value="qq">QQ number</option><option value="discord">Discord</option>
             </select>
-            <p class="wl-note">选择你当前仍记得、且已绑定在申请记录上的那一项。</p>
+            <p class="wl-note">Pick the one you still remember and that is attached to your application record.</p>
           </div>
           <div class="wl-field">
-            <label class="wl-label" for="factorValue"><span data-factor-label>当前游戏 ID</span><span class="req">*</span></label>
+            <label class="wl-label" for="factorValue"><span data-factor-label>Current in-game name</span><span class="req">*</span></label>
             <input class="wl-input" id="factorValue" name="factorValue" type="text" maxlength="40" autocomplete="off"
-                   placeholder="当前生效的游戏 ID" />
-            <p class="wl-note" id="factorTip">请填写当前生效的游戏 ID。</p>
-          </div>
+                   placeholder="Your current in-game name" />
+            <p class="wl-note" id="factorTip">Enter your current in-game name.</p></div>
         </div>
 
         <div class="wl-field">
-          <label class="wl-label" for="code">邮箱验证码<span class="req">*</span></label>
+          <label class="wl-label" for="code">Email code<span class="req">*</span></label>
           <input class="wl-input" id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code"
-                 maxlength="6" placeholder="6 位数字" style="max-width:180px;" />
+                 maxlength="6" placeholder="6-digit code" style="max-width:180px;" />
         </div>
 
         <div class="wl-turnstile" data-turnstile></div>
 
         <div class="wl-actions">
-          <button class="wl-btn" id="btnVerify" type="button">验证并进入修改</button>
+          <button class="wl-btn" id="btnVerify" type="button">Verify and continue</button>
         </div>
         <input type="hidden" id="ticket" value="" />
       </section>
@@ -122,81 +131,73 @@
       <section class="wl-card wl-fallback" id="modManual" hidden></section>
 
       <section class="wl-card" id="modForm" hidden>
-        <h2>2 · 填写修改内容</h2>
-        <p class="wl-hint">只填写需要变更的项，留空表示不修改。修改理由必填（至少 5 个字）。<b>QQ 与 Discord 不能同时为空</b>，如需清空某一项请勾选对应的「清空」。</p>
+        <h2>2 · Enter your changes</h2>
+        <p class="wl-hint">Only fill in what you want to change — leave a field empty to keep it. A reason is required (at least 5 characters). <b>QQ and Discord can't both be empty</b>; to clear one of them, tick its "Clear" box.</p>
 
         <div class="wl-row">
           <div class="wl-field">
-            <label class="wl-label" for="newIgn">新游戏 ID</label>
+            <label class="wl-label" for="newIgn">New in-game name</label>
             <input class="wl-input" id="newIgn" type="text" maxlength="16" autocomplete="off" />
-            <p class="wl-note">修改游戏 ID 后，管理员需要到原版服务器手动替换白名单条目。</p>
+            <p class="wl-note">After an in-game name change, an admin has to replace the whitelist entry on the vanilla server by hand.</p>
           </div>
           <div class="wl-field">
-            <label class="wl-label" for="newQq">新 QQ 号</label>
+            <label class="wl-label" for="newQq">New QQ number</label>
             <input class="wl-input" id="newQq" type="text" inputmode="numeric" maxlength="11" autocomplete="off" />
             <label class="wl-switch" style="margin-top:8px;">
-              <input type="checkbox" id="clearQq" /> 清空 QQ（不再使用旧号）
-            </label>
+              <input type="checkbox" id="clearQq" />Clear QQ (stop using the old number)</label>
           </div>
           <div class="wl-field">
-            <label class="wl-label" for="newDiscord">新 Discord</label>
+            <label class="wl-label" for="newDiscord">New Discord</label>
             <input class="wl-input" id="newDiscord" type="text" maxlength="40" autocomplete="off" />
             <label class="wl-switch" style="margin-top:8px;">
-              <input type="checkbox" id="clearDiscord" /> 清空 Discord（不再使用旧标识）
-            </label>
+              <input type="checkbox" id="clearDiscord" />Clear Discord (stop using the old handle)</label>
           </div>
         </div>
 
         <div class="wl-field">
-          <label class="wl-label">绑定邮箱（可选）</label>
+          <label class="wl-label">Linked email (optional)</label>
           <label class="wl-switch">
-            <input type="checkbox" id="changeEmail" /> 我需要更换绑定邮箱
-          </label>
+            <input type="checkbox" id="changeEmail" />I need to change my linked email</label>
           <p class="wl-note">
-            当前邮箱仍可正常收信时才能在线更换：<b>新邮箱必须独立完成一次验证码验证</b>。
-            如果当前邮箱已经无法使用（停用、丢失、收不到信），在线流程无法验证你的身份，
-            请改用页面底部的全人工通道。
-          </p>
+            You can only change it online while the current address still receives mail: <b>the new email must complete its own code verification</b>. If the current address is unusable (disabled, lost, not receiving mail), the online flow can't verify who you are — use the fully manual channel at the bottom of the page.</p>
         </div>
 
         <div class="wl-row" id="emailChangeBox" hidden>
           <div class="wl-field">
-            <label class="wl-label" for="newEmail">新邮箱<span class="req">*</span></label>
+            <label class="wl-label" for="newEmail">New email<span class="req">*</span></label>
             <div class="wl-inline">
               <input class="wl-input" id="newEmail" type="email" inputmode="email" autocomplete="email"
-                     maxlength="254" placeholder="新的邮箱地址" />
-              <button class="wl-btn" id="btnSendEmailCode" type="button">发送验证码</button>
+                     maxlength="254" placeholder="New email address" />
+              <button class="wl-btn" id="btnSendEmailCode" type="button">Send code</button>
             </div>
           </div>
           <div class="wl-field">
-            <label class="wl-label" for="newEmailCode">新邮箱验证码<span class="req">*</span></label>
+            <label class="wl-label" for="newEmailCode">New email code<span class="req">*</span></label>
             <input class="wl-input" id="newEmailCode" type="text" inputmode="numeric" autocomplete="one-time-code"
-                   maxlength="6" placeholder="6 位数字" style="max-width:180px;" />
-            <p class="wl-note">更换后，状态查询与后续通知都将使用新邮箱。</p>
+                   maxlength="6" placeholder="6-digit code" style="max-width:180px;" />
+            <p class="wl-note">After the change, status checks and all future notices will use the new email.</p>
           </div>
         </div>
 
         <div class="wl-field">
-          <label class="wl-label" for="reason">修改理由<span class="req">*</span></label>
+          <label class="wl-label" for="reason">Reason for change<span class="req">*</span></label>
           <textarea class="wl-textarea" id="reason" maxlength="500"
-                    placeholder="例如：QQ 号已更换，旧号停用；Discord 用户名已改为 xxx；原邮箱停用需换绑"></textarea>
+                    placeholder="e.g. changed QQ number, old one disabled; Discord username is now xxx; old email disabled, need to switch"></textarea>
         </div>
 
         <div class="wl-actions">
-          <button class="wl-btn wl-btn--primary" id="btnSubmit" type="button">提交修改申请</button>
+          <button class="wl-btn wl-btn--primary" id="btnSubmit" type="button">Submit change request</button>
         </div>
       </section>
 
       <section class="wl-card" id="modDone" hidden>
-        <h2>修改申请已提交</h2>
+        <h2>Change request submitted</h2>
         <p class="wl-hint">
-          修改编号 <b class="wl-mono" id="modRef"></b>，状态为「待人工审核」。
-          审核通过前当前白名单信息保持不变，审核结果会通过邮件通知你。
-        </p>
+          Change request number <b class="wl-mono" id="modRef"></b>, status "awaiting manual review". Your current whitelist info stays unchanged until it's approved, and we'll email you the result.</p>
       </section>
 
       <p class="wl-footer-nav">
-        <a href="/whitelist/">← 返回白名单首页</a>
+        <a href="/whitelist/">← Back to whitelist home</a>
       </p>
 
       <!-- 网页通道不可用时的「全人工白名单」入口（内容由 js/whitelist.js 按后端配置渲染） -->
@@ -206,6 +207,7 @@
 
   <div id="footer-root"></div>
 
+  <script src="/js/i18n.js" defer></script>
   <script src="/js/nav.js" defer></script>
   <script src="/js/footer.js" defer></script>
   <script src="/js/main.js" defer></script>

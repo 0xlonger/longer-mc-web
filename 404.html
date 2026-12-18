@@ -1,12 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-theme-pref="dark">
+<html lang="en" data-theme="dark" data-theme-pref="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>404 · 页面没有找到 | LongerMC</title>
-  <meta name="description" content="你访问的页面不存在。返回 LongerMC 首页，或直接加入服务器 play.mc.longer.xin。" />
+  <title>404 · Page not found | LongerMC</title>
+  <meta name="description" content="The page you're looking for doesn't exist. Head back to the LongerMC home page, or just join the server at play.mc.longer.xin." />
   <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://mc.longer.xin/404.html" />
+  <link rel="alternate" hreflang="en" href="https://mc.longer.xin/404.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://mc.longer.xin/zh-CN/404.html" />
+  <link rel="alternate" hreflang="x-default" href="https://mc.longer.xin/404.html" />
   <meta name="theme-color" content="#171615" />
 
   <link rel="icon" href="/icon.jpg" type="image/jpeg" />
@@ -14,6 +18,19 @@
 
   <link rel="preload" href="/assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/css/style.css" />
+  <script>
+    /* Cloudflare Pages 对未匹配的路径只会返回仓库根目录的 404.html，
+       zh-CN/404.html 不会被自动选中——中文路径在这里交给它。
+       只看 URL 前缀、不看系统语言，与「不做语言自动跳转」的约定一致；
+       已经是 /zh-CN/404.html 时不再跳，避免自循环。 */
+    (function () {
+      var p = location.pathname;
+      if (p === '/zh-CN') location.replace('/zh-CN/');
+      else if (p.indexOf('/zh-CN/') === 0 && p !== '/zh-CN/404.html') {
+        location.replace('/zh-CN/404.html');
+      }
+    })();
+  </script>
   <script>
     /* 主题初始化：首次访问默认深色；可选 浅色 / 跟随系统 / 深色
        在首次绘制前完成，避免闪屏；实际外观写入 data-theme，用户偏好写入 data-theme-pref */
@@ -32,10 +49,23 @@
       if (meta) meta.setAttribute('content', dark ? '#171615' : '#f4efe9');
     })();
   </script>
+<script>
+    window.LMC_LANG = "en";
+    window.LMC_I18N = {"js.copy.doneLauncher":"Copied — go paste it in your launcher","js.copy.done":"Copied","js.copy.fail":"Copy manually","js.copyLabel":"Copy","status.connecting":"Connecting to the server…","status.checking":"Checking","js.copyIpLabel":"Copy server address","js.state.online":"Online","js.state.offline":"Offline","js.state.serverOnline":"Server online","js.announce.copied":"Copied: {text}","js.announce.failed":"Copy failed — select the address and copy it manually","theme.light":"Light","theme.system":"System","theme.dark":"Dark","theme.toggle":"Theme: {state} (switch to {next})","js.state.serverOffline":"Server offline","js.state.syncFailed":"Sync failed, retrying soon","js.state.updatedAt":"Updated at {time}","js.state.syncing":"Syncing…","js.state.showing":"Showing first {shown} of {n}","js.state.total":"{n} in total"};
+    window.LMC_ALTS = {"en":"/404.html","zh-CN":"/zh-CN/404.html"};
+    window.LMC_LANGS = [{"code":"en","prefix":"","label":"English","short":"EN"},{"code":"zh-CN","prefix":"/zh-CN","label":"中文","short":"中文"}];
+    window.LMC_BANNER = {"en":{"aria":"Language suggestion","text":"This site is also available in English.","switch":"Switch","never":"Don't show again","close":"Close"},"zh-CN":{"aria":"语言提示","text":"本站提供简体中文版本。","switch":"切换","never":"不再提示","close":"关闭"}};
+    /* 取词：LMC_T('key') / LMC_T('key', {n: 3}) —— 占位符写 {n} */
+    window.LMC_T = function (key, vars) {
+      var s = (window.LMC_I18N && window.LMC_I18N[key]) || '';
+      if (vars) s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] === undefined ? m : vars[k]; });
+      return s;
+    };
+  </script>
 </head>
 <body class="page-404">
 
-  <a class="skip-link" href="#main">跳到主要内容</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
@@ -56,30 +86,24 @@
       <img class="err-mini-cube err-mini-cube--right" src="/assets/images/decorations/mini-cube-diamond.svg" alt="" aria-hidden="true">
     </div>
 
-    <div class="err-kicker"><span class="dot" aria-hidden="true"></span>CHUNK NOT FOUND</div>
+    <div class="err-kicker" lang="en"><span class="dot" aria-hidden="true"></span>CHUNK NOT FOUND</div>
 
-    <h1 class="err-title">这个区块<span class="hl">不存在</span></h1>
+    <h1 class="err-title">This chunk <span class="hl">doesn't exist</span></h1>
 
     <p class="err-desc">
-      您的页面掉出了这个世界<br />
-      也可能是我们根本没有这个世界
-    </p>
+      Your page fell out of this world<br />Or maybe we never had that world at all</p>
 
     <div class="err-actions">
-      <a class="btn" href="index.html">
-        <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-home"/></svg>
-        返回首页
-      </a>
-      <a class="btn btn-ghost" href="index.html#join">
-        <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-door"/></svg>
-        如何加入服务器
-      </a>
+      <a class="btn" href="/">
+        <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-home"/></svg>Back to Home</a>
+      <a class="btn btn-ghost" href="/#join">
+        <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-door"/></svg>How to join the server</a>
       <button class="btn btn-ghost" type="button"
               data-copy="play.mc.longer.xin"
-              data-copy-done="已复制"
-              data-copy-fail="请手动复制">
+              data-copy-done="Copied"
+              data-copy-fail="Copy manually">
         <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
-        <span data-copy-label>复制服务器地址</span>
+        <span data-copy-label>Copy server address</span>
       </button>
     </div>
 
@@ -91,10 +115,11 @@
 
   <div class="sr-only" id="copyAnnouncer" aria-live="polite"></div>
 
-  <script src="js/nav.js" defer></script>
-  <script src="js/footer.js" defer></script>
-  <script src="js/main.js" defer></script>
-  <script src="js/theme.js" defer></script>
-  <script src="js/status.js" defer></script>
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/nav.js" defer></script>
+  <script src="/js/footer.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/status.js" defer></script>
 </body>
 </html>

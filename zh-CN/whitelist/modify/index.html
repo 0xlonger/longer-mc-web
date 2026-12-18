@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-theme-pref="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>修改白名单信息 · LongerMC</title>
+  <meta name="description" content="申请修改 LongerMC 白名单信息：QQ / Discord / 游戏 ID，需邮箱验证码与修改理由，提交后人工审核。" />
+  <meta name="author" content="LongerMC" />
+  <meta name="theme-color" content="#171615" />
+  <link rel="canonical" href="https://mc.longer.xin/zh-CN/whitelist/modify/" />
+  <link rel="alternate" hreflang="en" href="https://mc.longer.xin/whitelist/modify/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://mc.longer.xin/zh-CN/whitelist/modify/" />
+  <link rel="alternate" hreflang="x-default" href="https://mc.longer.xin/whitelist/modify/" />
+  <meta name="robots" content="noindex, follow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LongerMC" />
+  <meta property="og:title" content="修改白名单信息 · LongerMC" />
+  <meta property="og:url" content="https://mc.longer.xin/zh-CN/whitelist/modify/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <link rel="icon" href="/icon.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="/icon.jpg" />
+
+  <link rel="preload" href="/assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/whitelist.css" />
+
+  <script>
+    /* 主题初始化：首次访问默认深色；可选 浅色 / 跟随系统 / 深色
+       在首次绘制前完成，避免闪屏；实际外观写入 data-theme，用户偏好写入 data-theme-pref */
+    document.documentElement.classList.add('js');
+    (function () {
+      var root = document.documentElement, pref = 'dark';
+      try {
+        var saved = localStorage.getItem('lmc-theme');
+        if (saved === 'light' || saved === 'system' || saved === 'dark') pref = saved;
+      } catch (e) {}
+      var dark = pref === 'dark' || (pref === 'system' &&
+        window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      root.setAttribute('data-theme-pref', pref);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#171615' : '#f4efe9');
+    })();
+  </script>
+  <script>
+    window.__lmcTsCb = window.__lmcTsCb || [];
+    window.lmcTurnstileReady = function () {
+      window.__lmcTsReady = true;
+      (window.__lmcTsCb || []).forEach(function (f) { try { f(); } catch (e) {} });
+    };
+  </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=lmcTurnstileReady&render=explicit" async defer></script>
+<script>
+    window.LMC_LANG = "zh-CN";
+    window.LMC_I18N = {"js.copy.doneLauncher":"已复制，去启动器粘贴吧","js.copy.done":"已复制","js.copy.fail":"请手动复制","js.copyLabel":"复制","status.connecting":"正在连接服务器…","status.checking":"检测中","js.copyIpLabel":"复制服务器地址","wl.common.backHome":"← 返回 LongerMC 首页","wl.form.step1":"1 · 邮箱验证","wl.form.codeHint":"验证码为 6 位数字，10 分钟内有效，一次性使用。同一邮箱 60 秒内只能发送一次。","wl.field.email":"邮箱","wl.btn.sendCode":"发送验证码","wl.field.code":"邮箱验证码","wl.ph.code":"6 位数字","wl.btn.verifyEmail":"验证邮箱","wl.field.ign":"Minecraft 游戏 ID（IGN）","wl.ph.ignExample":"例如 Longer_Player","wl.field.ignNote":"只能包含字母、数字和下划线，长度 3-16 位。请与您在服务器登录时使用的 ID 完全一致。","wl.field.qq":"QQ 号","wl.field.atLeastOne":"（至少填一项）","wl.ph.qq":"5-11 位数字","wl.ph.discord":"用户名或 name#1234","wl.btn.submit":"提交申请","wl.btn.backToWl":"返回白名单首页","wl.common.backToWlHome":"← 返回白名单首页","wl.btn.query":"查询状态","js.state.online":"在线","js.state.offline":"离线","js.state.serverOnline":"服务器在线","js.announce.copied":"已复制：{text}","js.announce.failed":"复制失败，请手动选择地址复制","theme.light":"浅色","theme.system":"跟随系统","theme.dark":"深色","theme.toggle":"主题：{state}（点击切换为{next}）","js.state.serverOffline":"服务器离线","js.state.syncFailed":"同步失败，稍后重试","js.state.updatedAt":"更新于 {time}","js.state.syncing":"正在同步…","js.state.showing":"显示前 {shown} / 共 {n} 人","js.state.total":"共 {n} 人","wl.js.processing":"处理中…","wl.js.requestFailed":"请求失败，请稍后再试","wl.js.badResponse":"服务端返回异常（HTTP {status}）","wl.js.devMock":"本地开发模拟模式：未配置 Turnstile 密钥，将使用模拟 token 通过服务端校验。","wl.js.noTurnstile":"未配置 Turnstile 站点密钥，人机验证不可用（无法提交）。","wl.js.resend":"{n} 秒后可重发","wl.js.sending":"发送中…","wl.js.sendCodeFailed":"验证码发送失败","wl.js.codeSent":"验证码已发送。","wl.js.devCode":" 开发环境模拟验证码：{code}","wl.js.turnstileRequired":"请先完成人机验证。","wl.js.verifying":"验证中…","wl.js.verifyFailed":"验证码校验失败","wl.js.fillEmailFirst":"请先填写邮箱。","wl.js.fillEmail":"请填写邮箱。","wl.js.fillCode":"请填写邮箱收到的 6 位验证码。","wl.js.emailOkApply":"邮箱验证通过，请继续填写申请信息并提交。","wl.js.emailFirst":"请先完成邮箱验证。","wl.js.fillIgn":"请填写 Minecraft 游戏 ID。","wl.js.ignFormat":"游戏 ID 只能包含字母、数字和下划线，长度 3-16 位。","wl.js.contactRequired":"QQ 号和 Discord 至少需要填写一个。","wl.js.qqFormat":"QQ 号格式不正确（5-11 位数字）。","wl.js.submitting":"提交中…","wl.js.submitFailed":"提交失败","wl.js.submitOk":"提交成功！申请编号：{ref}（已发送至您的邮箱），请等待人工审核。","wl.js.querying":"查询中…","wl.js.queryFailed":"查询失败","wl.js.queryOk":"验证通过，以下是您的申请状态（信息已脱敏）。","wl.js.codeInvalid":"验证码不正确，或该邮箱没有匹配的申请记录。请确认邮箱是否填对（更换过绑定邮箱的请用新邮箱）。","wl.js.codeInvalidManual":"验证码不正确，或该邮箱没有匹配的申请记录。请确认邮箱是否填对（更换过绑定邮箱的请用新邮箱）。若邮箱已无法使用，可前往 QQ 群 / Discord 联系管理员人工查询。","wl.js.rowRef":"申请编号","wl.js.rowIgn":"游戏 ID","wl.js.rowEmail":"邮箱","wl.js.empty":"未填写","wl.js.rowSubmitted":"提交时间","wl.js.rowUpdated":"更新时间","wl.js.rowRejectReason":"拒绝原因","wl.js.rowEmailVerified":"邮箱已验证","wl.js.yes":"是","wl.js.no":"否","wl.js.rowManualWl":"已加入原版白名单","wl.js.manualYes":"是（{time}）","wl.js.manualNo":"否（仅代表本系统记录）","wl.js.pendingMod":"您有一个待审核的修改申请（{ref}），审核通过前当前信息保持不变。","wl.js.factorIgn":"当前游戏 ID","wl.js.tipIgn":"请填写当前生效的游戏 ID。","wl.js.phIgn":"当前生效的游戏 ID","wl.js.factorQq":"当前 QQ 号","wl.js.tipQq":"请填写当前绑定的 QQ 号（5-11 位数字）。","wl.js.phQq":"当前绑定的 QQ 号","wl.js.factorDiscord":"当前 Discord","wl.js.tipDiscord":"请填写当前绑定的 Discord（新版用户名或旧版 name#1234）。","wl.js.phDiscord":"当前绑定的 Discord","wl.js.factorLockedNote":"本次用这一项完成验证，不可修改。要修改它，请返回上一步改用别的验证方式。","wl.js.manualTitle":"无法通过在线验证修改？","wl.js.manualReasonNoOthers":"您的记录里没有其它可用于验证的联系方式，因此这一项无法在线自助修改。","wl.js.manualReasonMismatch":"如果邮箱与所选验证项都对不上（例如记不清当时填的 QQ / Discord），在线流程无法确认您的身份。","wl.js.qqGroupLabel":"QQ 群：","wl.js.discordLabel":"Discord：","wl.js.evidence":"请说明「网页无法完成修改」，并提供充足证据以便管理员人工核对：Minecraft 游戏 ID、申请时使用的邮箱、能证明您拥有该账号的材料（如原绑定 QQ / Discord 的截图、历史通知邮件、曾进服的记录或好友佐证等）。材料越充分，人工审核越快。","wl.js.fillNewEmail":"请填写新的邮箱地址。","wl.js.chooseFactor":"请选择辅助验证方式。","wl.js.fillField":"请填写{field}。","wl.js.factorUsed":"辅助验证方式：{name}（该项本次不可修改，要修改它请改用另外两项之一重新验证）。","wl.js.rowCurQq":"当前 QQ","wl.js.modVerified":"验证通过，请填写需要修改的内容与修改理由。","wl.js.newIgnFormat":"新游戏 ID 只能包含字母、数字和下划线，长度 3-16 位。","wl.js.atLeastOne":"请至少修改一项（游戏 ID / QQ / Discord / 绑定邮箱），或勾选「清空」。","wl.js.keepOneContact":"QQ 与 Discord 不能同时为空，请至少保留一个联系方式。","wl.js.noQqClear":"当前没有绑定 QQ，无需清空。如要补充 QQ，请直接填写新值。","wl.js.noDiscordClear":"当前没有绑定 Discord，无需清空。如要补充 Discord，请直接填写新值。","wl.js.fillReason":"请填写修改理由（至少 5 个字）。","wl.js.newEmailFormat":"新邮箱格式不正确。","wl.js.fillNewEmailCode":"请填写新邮箱收到的 6 位验证码。","wl.js.modSubmitOk":"修改申请已提交：{ref}。审核通过前当前白名单信息保持不变。","wl.js.fallbackTitle":"网页用不了？可以直接找管理员","wl.js.fallbackDesc1":"如果本页面的申请 / 查询 / 修改功能无法正常使用（例如收不到验证码、页面报错、验证码一直不通过），","wl.js.fallbackDesc2":"您可以直接加入下面的社区，说明自己无法在网页完成操作，管理员会走全人工流程为您添加白名单。","wl.js.fallbackTip":"进群 / 进 Discord 后，请说明「网页无法提交白名单申请」，并提供您的 Minecraft 游戏 ID。"};
+    window.LMC_ALTS = {"en":"/whitelist/modify/","zh-CN":"/zh-CN/whitelist/modify/"};
+    window.LMC_LANGS = [{"code":"en","prefix":"","label":"English","short":"EN"},{"code":"zh-CN","prefix":"/zh-CN","label":"中文","short":"中文"}];
+    window.LMC_BANNER = {"en":{"aria":"Language suggestion","text":"This site is also available in English.","switch":"Switch","never":"Don't show again","close":"Close"},"zh-CN":{"aria":"语言提示","text":"本站提供简体中文版本。","switch":"切换","never":"不再提示","close":"关闭"}};
+    /* 取词：LMC_T('key') / LMC_T('key', {n: 3}) —— 占位符写 {n} */
+    window.LMC_T = function (key, vars) {
+      var s = (window.LMC_I18N && window.LMC_I18N[key]) || '';
+      if (vars) s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] === undefined ? m : vars[k]; });
+      return s;
+    };
+  </script>
+</head>
+<body data-page="modify">
+  <script src="/js/icons.js"></script>
+  <div id="nav-root"></div>
+
+  <main id="main" class="wl-page">
+    <div class="wl-wrap">
+      <header class="wl-head">
+        <div class="wl-kicker" lang="en">MODIFY</div>
+        <h1 class="wl-title">修改<em>白名单信息</em></h1>
+        <p class="wl-sub">
+          可修改 QQ、Discord 或游戏 ID，也可以补充之前未填的联系方式。修改需填写理由，提交后进入人工审核；审核通过前当前白名单信息保持不变。</p>
+      </header>
+
+      <div id="modAlert" class="wl-alert"></div>
+
+      <section class="wl-card">
+        <h2>1 · 身份验证</h2>
+        <p class="wl-hint">
+          需要<b>邮箱</b>（必填，接收 6 位验证码）+<b>QQ / Discord / 游戏 ID 三选一</b>做辅助验证。系统会核对这两项是否与您的申请记录一致。<b>用哪一项验证，本次就不能改哪一项</b>；要改某一项，请改用另外两项之一来验证。</p>
+
+        <div class="wl-field">
+          <label class="wl-label" for="email">邮箱<span class="req">*</span></label>
+          <div class="wl-inline">
+            <input class="wl-input" id="email" name="email" type="email" inputmode="email" autocomplete="email"
+                   maxlength="254" placeholder="当前绑定邮箱" />
+            <button class="wl-btn" id="btnSendCode" type="button">发送验证码</button>
+          </div>
+        </div>
+
+        <div class="wl-row">
+          <div class="wl-field">
+            <label class="wl-label" for="factor">辅助验证方式<span class="req">*</span></label>
+            <select class="wl-input" id="factor" name="factor">
+              <option value="ign">游戏 ID（IGN）</option><option value="qq">QQ 号</option><option value="discord">Discord</option>
+            </select>
+            <p class="wl-note">选择您当前仍记得、且已绑定在申请记录上的那一项。</p>
+          </div>
+          <div class="wl-field">
+            <label class="wl-label" for="factorValue"><span data-factor-label>当前游戏 ID</span><span class="req">*</span></label>
+            <input class="wl-input" id="factorValue" name="factorValue" type="text" maxlength="40" autocomplete="off"
+                   placeholder="当前生效的游戏 ID" />
+            <p class="wl-note" id="factorTip">请填写当前生效的游戏 ID。</p></div>
+        </div>
+
+        <div class="wl-field">
+          <label class="wl-label" for="code">邮箱验证码<span class="req">*</span></label>
+          <input class="wl-input" id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code"
+                 maxlength="6" placeholder="6 位数字" style="max-width:180px;" />
+        </div>
+
+        <div class="wl-turnstile" data-turnstile></div>
+
+        <div class="wl-actions">
+          <button class="wl-btn" id="btnVerify" type="button">验证并进入修改</button>
+        </div>
+        <input type="hidden" id="ticket" value="" />
+      </section>
+
+      <section class="wl-card" id="modCurrent" hidden></section>
+
+      <!-- 三项都无法验证时的全人工通道引导（内容由 js/whitelist.js 渲染） -->
+      <section class="wl-card wl-fallback" id="modManual" hidden></section>
+
+      <section class="wl-card" id="modForm" hidden>
+        <h2>2 · 填写修改内容</h2>
+        <p class="wl-hint">只填写需要变更的项，留空表示不修改。修改理由必填（至少 5 个字）。<b>QQ 与 Discord 不能同时为空</b>，如需清空某一项请勾选对应的「清空」。</p>
+
+        <div class="wl-row">
+          <div class="wl-field">
+            <label class="wl-label" for="newIgn">新游戏 ID</label>
+            <input class="wl-input" id="newIgn" type="text" maxlength="16" autocomplete="off" />
+            <p class="wl-note">修改游戏 ID 后，管理员需要到原版服务器手动替换白名单条目。</p>
+          </div>
+          <div class="wl-field">
+            <label class="wl-label" for="newQq">新 QQ 号</label>
+            <input class="wl-input" id="newQq" type="text" inputmode="numeric" maxlength="11" autocomplete="off" />
+            <label class="wl-switch" style="margin-top:8px;">
+              <input type="checkbox" id="clearQq" />清空 QQ（不再使用旧号）</label>
+          </div>
+          <div class="wl-field">
+            <label class="wl-label" for="newDiscord">新 Discord</label>
+            <input class="wl-input" id="newDiscord" type="text" maxlength="40" autocomplete="off" />
+            <label class="wl-switch" style="margin-top:8px;">
+              <input type="checkbox" id="clearDiscord" />清空 Discord（不再使用原用户名）</label>
+          </div>
+        </div>
+
+        <div class="wl-field">
+          <label class="wl-label">绑定邮箱（可选）</label>
+          <label class="wl-switch">
+            <input type="checkbox" id="changeEmail" />我需要更换绑定邮箱</label>
+          <p class="wl-note">
+            当前邮箱仍可正常收信时才能在线更换：<b>新邮箱必须独立完成一次验证码验证</b>。如果当前邮箱已经无法使用（停用、丢失、收不到信），在线流程无法验证您的身份，请改用页面底部的全人工通道。</p>
+        </div>
+
+        <div class="wl-row" id="emailChangeBox" hidden>
+          <div class="wl-field">
+            <label class="wl-label" for="newEmail">新邮箱<span class="req">*</span></label>
+            <div class="wl-inline">
+              <input class="wl-input" id="newEmail" type="email" inputmode="email" autocomplete="email"
+                     maxlength="254" placeholder="新的邮箱地址" />
+              <button class="wl-btn" id="btnSendEmailCode" type="button">发送验证码</button>
+            </div>
+          </div>
+          <div class="wl-field">
+            <label class="wl-label" for="newEmailCode">新邮箱验证码<span class="req">*</span></label>
+            <input class="wl-input" id="newEmailCode" type="text" inputmode="numeric" autocomplete="one-time-code"
+                   maxlength="6" placeholder="6 位数字" style="max-width:180px;" />
+            <p class="wl-note">更换后，状态查询与后续通知都将使用新邮箱。</p>
+          </div>
+        </div>
+
+        <div class="wl-field">
+          <label class="wl-label" for="reason">修改理由<span class="req">*</span></label>
+          <textarea class="wl-textarea" id="reason" maxlength="500"
+                    placeholder="例如：QQ 号已更换，旧号停用；Discord 用户名已改为 xxx；原邮箱停用需换绑"></textarea>
+        </div>
+
+        <div class="wl-actions">
+          <button class="wl-btn wl-btn--primary" id="btnSubmit" type="button">提交修改申请</button>
+        </div>
+      </section>
+
+      <section class="wl-card" id="modDone" hidden>
+        <h2>修改申请已提交</h2>
+        <p class="wl-hint">
+          修改编号<b class="wl-mono" id="modRef"></b>，状态为「待人工审核」。审核通过前当前白名单信息保持不变，审核结果会通过邮件通知您。</p>
+      </section>
+
+      <p class="wl-footer-nav">
+        <a href="/zh-CN/whitelist/">← 返回白名单首页</a>
+      </p>
+
+      <!-- 网页通道不可用时的「全人工白名单」入口（内容由 js/whitelist.js 按后端配置渲染） -->
+      <section class="wl-card wl-fallback" data-fallback hidden></section>
+    </div>
+</main>
+
+  <div id="footer-root"></div>
+
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/nav.js" defer></script>
+  <script src="/js/footer.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/status.js" defer></script>
+  <script src="/js/whitelist.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-theme-pref="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>404 · 页面没有找到 | LongerMC</title>
+  <meta name="description" content="您访问的页面不存在。返回 LongerMC 首页，或直接加入服务器 play.mc.longer.xin。" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://mc.longer.xin/zh-CN/404.html" />
+  <link rel="alternate" hreflang="en" href="https://mc.longer.xin/404.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://mc.longer.xin/zh-CN/404.html" />
+  <link rel="alternate" hreflang="x-default" href="https://mc.longer.xin/404.html" />
+  <meta name="theme-color" content="#171615" />
+
+  <link rel="icon" href="/icon.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="/icon.jpg" />
+
+  <link rel="preload" href="/assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script>
+    /* Cloudflare Pages 对未匹配的路径只会返回仓库根目录的 404.html，
+       zh-CN/404.html 不会被自动选中——中文路径在这里交给它。
+       只看 URL 前缀、不看系统语言，与「不做语言自动跳转」的约定一致；
+       已经是 /zh-CN/404.html 时不再跳，避免自循环。 */
+    (function () {
+      var p = location.pathname;
+      if (p === '/zh-CN') location.replace('/zh-CN/');
+      else if (p.indexOf('/zh-CN/') === 0 && p !== '/zh-CN/404.html') {
+        location.replace('/zh-CN/404.html');
+      }
+    })();
+  </script>
+  <script>
+    /* 主题初始化：首次访问默认深色；可选 浅色 / 跟随系统 / 深色
+       在首次绘制前完成，避免闪屏；实际外观写入 data-theme，用户偏好写入 data-theme-pref */
+    document.documentElement.classList.add('js');
+    (function () {
+      var root = document.documentElement, pref = 'dark';
+      try {
+        var saved = localStorage.getItem('lmc-theme');
+        if (saved === 'light' || saved === 'system' || saved === 'dark') pref = saved;
+      } catch (e) {}
+      var dark = pref === 'dark' || (pref === 'system' &&
+        window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      root.setAttribute('data-theme-pref', pref);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#171615' : '#f4efe9');
+    })();
+  </script>
+<script>
+    window.LMC_LANG = "zh-CN";
+    window.LMC_I18N = {"js.copy.doneLauncher":"已复制，去启动器粘贴吧","js.copy.done":"已复制","js.copy.fail":"请手动复制","js.copyLabel":"复制","status.connecting":"正在连接服务器…","status.checking":"检测中","js.copyIpLabel":"复制服务器地址","js.state.online":"在线","js.state.offline":"离线","js.state.serverOnline":"服务器在线","js.announce.copied":"已复制：{text}","js.announce.failed":"复制失败，请手动选择地址复制","theme.light":"浅色","theme.system":"跟随系统","theme.dark":"深色","theme.toggle":"主题：{state}（点击切换为{next}）","js.state.serverOffline":"服务器离线","js.state.syncFailed":"同步失败，稍后重试","js.state.updatedAt":"更新于 {time}","js.state.syncing":"正在同步…","js.state.showing":"显示前 {shown} / 共 {n} 人","js.state.total":"共 {n} 人"};
+    window.LMC_ALTS = {"en":"/404.html","zh-CN":"/zh-CN/404.html"};
+    window.LMC_LANGS = [{"code":"en","prefix":"","label":"English","short":"EN"},{"code":"zh-CN","prefix":"/zh-CN","label":"中文","short":"中文"}];
+    window.LMC_BANNER = {"en":{"aria":"Language suggestion","text":"This site is also available in English.","switch":"Switch","never":"Don't show again","close":"Close"},"zh-CN":{"aria":"语言提示","text":"本站提供简体中文版本。","switch":"切换","never":"不再提示","close":"关闭"}};
+    /* 取词：LMC_T('key') / LMC_T('key', {n: 3}) —— 占位符写 {n} */
+    window.LMC_T = function (key, vars) {
+      var s = (window.LMC_I18N && window.LMC_I18N[key]) || '';
+      if (vars) s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] === undefined ? m : vars[k]; });
+      return s;
+    };
+  </script>
+</head>
+<body class="page-404">
+
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <!-- 导航栏：由 js/nav.js 从 /partials/nav.html 统一载入（与首页同一份） -->
+  <div id="nav-root"></div>
+
+
+  <span id="top"></span>
+
+  <main id="main" class="err-wrap">
+    <span class="err-glow" aria-hidden="true"></span>
+
+    <div class="err-code-row">
+      <img class="err-mini-cube err-mini-cube--left" src="/assets/images/decorations/mini-cube-grass.svg" alt="" aria-hidden="true">
+
+      <div class="err-code" aria-hidden="true">404</div>
+
+      <img class="err-mini-cube err-mini-cube--right" src="/assets/images/decorations/mini-cube-diamond.svg" alt="" aria-hidden="true">
+    </div>
+
+    <div class="err-kicker" lang="en"><span class="dot" aria-hidden="true"></span>CHUNK NOT FOUND</div>
+
+    <h1 class="err-title">这个区块<span class="hl">不存在</span></h1>
+
+    <p class="err-desc">
+      您的页面掉出了这个世界<br />也可能是我们根本没有这个世界</p>
+
+    <div class="err-actions">
+      <a class="btn" href="/zh-CN/">
+        <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-home"/></svg>返回首页</a>
+      <a class="btn btn-ghost" href="/zh-CN/#join">
+        <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-door"/></svg>如何加入服务器</a>
+      <button class="btn btn-ghost" type="button"
+              data-copy="play.mc.longer.xin"
+              data-copy-done="已复制"
+              data-copy-fail="请手动复制">
+        <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
+        <span data-copy-label>复制服务器地址</span>
+      </button>
+    </div>
+
+    <p class="err-ip">play.mc.longer.xin</p>
+  </main>
+
+  <!-- 页脚：由 js/footer.js 从 /partials/footer.html 统一载入（与首页同一份） -->
+  <div id="footer-root"></div>
+
+  <div class="sr-only" id="copyAnnouncer" aria-live="polite"></div>
+
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/nav.js" defer></script>
+  <script src="/js/footer.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/status.js" defer></script>
+</body>
+</html>

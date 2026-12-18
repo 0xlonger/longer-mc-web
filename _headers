@@ -28,3 +28,11 @@
 /embed*
   ! X-Frame-Options
   Content-Security-Policy: frame-ancestors *
+
+# 多语言（中文版）：公共片段同样 noindex；推荐卡同样允许被任意站点 iframe 嵌入
+/partials/zh-CN/*
+  X-Robots-Tag: noindex
+
+/zh-CN/embed*
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors *

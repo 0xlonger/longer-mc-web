@@ -63,16 +63,20 @@ admin/whitelist/           审核后台页面
 partials/                  导航 / 页脚公共片段
 css/style.css              全站样式（:root 设计令牌）
 css/whitelist.css          白名单与后台样式（不改 style.css）
-migrations/                D1 迁移（0001 建表，0002 黑名单种子，0003 加固：票据计次 + 唯一索引，0004 修改流程辅助验证因子，0005 换绑邮箱）
+migrations/                D1 迁移（0001 建表，0002 黑名单种子，0003 加固：票据计次 + 唯一索引，0004 修改流程辅助验证因子，0005 换绑邮箱，0006 多语言 locale）
 ```
 
-`functions/_lib` 模块职责：`http`（响应/来源校验/读体）、`env`（配置与生产判定）、`db`（D1 封装 + 脱敏 + `uniqueRef`）、`crypto`（HMAC/随机/常量时间比较）、`codes`（验证码与票据）、`ratelimit`（D1 固定窗口）、`turnstile`、`blacklist`（精确 + 正则，ReDoS 防护）、`validation`（`LIMITS` / `RE` / `norm*`）、`email`（Resend 或 log 驱动 + `email_outbox`）、`templates`（全部邮件文案）、`audit`（审计与 IP 指纹）、`access`（Access JWT / bypass）。
+`functions/_lib` 模块职责：`http`（响应/来源校验/读体）、`env`（配置与生产判定）、`db`（D1 封装 + 脱敏 + `uniqueRef`）、`crypto`（HMAC/随机/常量时间比较）、`codes`（验证码与票据）、`ratelimit`（D1 固定窗口）、`turnstile`、`blacklist`（精确 + 正则，ReDoS 防护）、`validation`（`LIMITS` / `RE` / `norm*`）、`messages`（接口提示文案 + 语言判定）、`email`（Resend 或 log 驱动 + `email_outbox`）、`templates`（全部邮件文案）、`audit`（审计与 IP 指纹）、`access`（Access JWT / bypass）。
 
 ## Development Commands
 
-仓库无构建、无包管理依赖，仅用 `npx` 调 wrangler（本地环境 Node v24 / wrangler 4.x 已验证可用）。
+仓库无 npm 依赖、Pages 端无构建步骤（多语言页面由本地零依赖脚本生成并提交），仅用 `npx` 调 wrangler（本地环境 Node v24 / wrangler 4.x 已验证可用）。
 
 ```bash
+# 重新生成多语言页面（改了 i18n/*.json 或 src/templates/ 之后必须跑）
+node tools/i18n-build.mjs
+node tools/i18n-build.mjs --check      # 只校验（键集 / 占位符 / T() 字面量 / 模板渲染），不写文件
+
 # 纯静态预览（无后端，nav/footer 片段仍可注入）
 python3 -m http.server 8080            # → http://localhost:8080
 
@@ -114,6 +118,48 @@ npx wrangler d1 execute longer-mc-db --remote --command "SELECT ..."
   - 标题 / 编号 / 英文标签用 `--pixel`（`Press Start 2P`），正文与中文一律 `--sans`（像素字无 CJK 字形）。像素字比常规字宽约一倍，小标签字号保持 7–10px。
   - 新增组件先在 `css/style.css` 定义令牌与形状，再在 `css/whitelist.css` 复用；不要引入第二套配色或圆角。
 
+**多语言（i18n）**
+
+- **根目录 `index.html` / `404.html` / `partials/*.html` / `feed.xml` / `zh-CN/**` / `sitemap.xml` 都是生成产物，不要直接改**——
+  下次 `node tools/i18n-build.mjs` 会覆盖。要改文案改 `i18n/en.json`、`i18n/zh-CN.json`；要改结构改 `src/templates/**`。
+- 模板里只写占位符 `{{键}}`，不写死文案；内建变量有 `{{lang}}`、`{{prefix}}`、`{{canonical}}`、`{{hreflang}}`、`{{ogLocale}}`、`{{langSwitch}}`。
+- **站点级变量只在构建器顶部 `SITE_VARS` 写一次**（`ip` / `version` / `qq`）：模板写 `{{site.ip}}`、`{{site.version}}`、`{{site.qq}}`，
+  语言包写 `{ip}` / `{version}` / `{qq}`（构建期替换）。换域名、升版本、换群号不要再到全站手改；
+  `js/status.js` 的 `SERVER_IP` 与后端邮件模板里的地址仍各自维护，改的时候一并搜一下。
+- 两份语言包的键必须**完全一致**（多一个少一个构建直接失败）。改完必须跑 `node tools/i18n-build.mjs`，
+  并把生成出来的页面一起提交，否则线上仍是旧文案。构建还会自检：`jsKeys` 前缀有没有拼错、JSON-LD 能不能
+  `JSON.parse`、`hreflang` 有没有指错语言、同一词条的中英占位符 `{name}` 是否一致、
+  `js/*.js` 里写死的 `T('key')` 是否都在语言包内、且该页**实际加载的脚本**用到的键是否都命中该页的 `jsKeys` 前缀
+  （按「脚本 → 所在页面」映射校验，不是所有页面的前缀并集；`--check` 会试渲染一遍模板，模板里写了不存在的 `{{key}}` 也会当场报错）——
+  这些错误都不会在浏览器里报错，只能靠构建拦。
+- **后端接口回给用户的提示文案也要多语言**：统一走 `functions/_lib/messages.js` 的 `msg(locale, key, vars)`，
+  `locale` 由 `requestLocale(request, body)` 判定（请求体 `lang` → `Accept-Language` → 中文）。
+  `validation.js` 的 `norm*()` 都接受可选的 `locale` 参数，`codes.js` / `turnstile.js` 同理——
+  新增公开接口时要把 `locale` 一路传下去，**不要**让英文页面收到中文错误提示；
+  前端也不要再按 `error.code` 自己翻译（提示文案以服务端为准）。
+- 前端脚本取词一律 `window.LMC_T('键')`（占位符写 `{n}`，`LMC_T('k', {n: 3})`）；
+  每页需要哪些词条由 `tools/i18n-build.mjs` 的 `PAGES[].jsKeys` 前缀白名单决定，新增前缀要同步加进去，
+  否则 `LMC_T` 会拿到空串。
+- **英文是默认语言、占根路径**；中文在 `/zh-CN/`。**禁止**基于系统语言做自动跳转（伤害 SEO 与体验），
+  系统语言只用于顶部提示横幅；横幅逻辑在 `js/i18n.js`，持久化键 `lmc-lang` / `lmc-lang-banner-off` /
+  sessionStorage `lmc-lang-banner-dismissed`。
+- 导航与页脚片段按语言分目录（`/partials/nav.html` 与 `/partials/zh-CN/nav.html`），
+  `js/nav.js` / `js/footer.js` 依赖 `window.LMC_LANG` 选路径；不要把两份片段合成一份再用 JS 换文案。
+- 专有名词（LongerMC、龙ger_longer、插件名、服务器地址、世界名 `Iris Primordia` 等）不翻译；
+  中文页的区块小标题（`SERVER STATUS`、`QUICK JOIN` 之类）是设计元素，两种语言都保持英文，
+  模板里给这些元素加 `lang="en"`（读屏才不会用中文语音读英文），新增同类小标题时照做。
+- 中文 404：Cloudflare Pages 只会用**根目录**的 `404.html`，所以 `src/templates/404.html` 里有一小段
+  内联脚本按 `location.pathname` 把 `/zh-CN/*` 交给 `zh-CN/404.html`（只看 URL 前缀，不看系统语言）。
+  **不要**改成 `functions/zh-CN/_middleware.js`：Cloudflare 文档明确「Pages Functions 命中的请求不应用
+  `_redirects` / `_headers`」，那样 `/zh-CN/...` 的 301 和安全响应头都会失效。
+- RSS 每种语言一份（`/feed.xml` 与 `/zh-CN/feed.xml`），内容与条目在构建器的 `FEED_ITEMS`；
+  `sitemap.xml` 的 `lastmod` 取 git 里 `src/templates` / `i18n` 最近一次提交日期，可用 `I18N_LASTMOD=YYYY-MM-DD` 覆盖。
+- 链接要跟着语言走：页面内链在模板里用 `{{prefix}}/…`，或交由生成器的 `localizeLinks()` 统一加前缀；
+  canonical / og:url / hreflang 必须指向**各自语言**的 URL，`x-default` 永远指英文。
+- 白名单邮件已按页面语言发送：前端在请求体带 `lang`，写入 `applications.locale` / `modification_requests.locale`，
+  `functions/_lib/templates.js` 按 locale 出文案。**新增邮件必须同时补中英两套**（`COPY['zh-CN']` 与 `COPY.en`），
+  漏了会在 `--check` 之外静默回退中文。
+
 **新增接口检查清单**
 1. 在 `functions/api/whitelist/` 新建 `<name>.js`，导出 `onRequestPost`。
 2. 按上表管线顺序实现；写操作加 `buckets.writeIp()` 限流。
@@ -145,7 +191,7 @@ npx wrangler d1 execute longer-mc-db --remote --command "SELECT ..."
 - **数据库**：D1（SQLite 方言）。`ON CONFLICT ... DO UPDATE`、`datetime('now')` 均可用。
 - **外部依赖**：Resend HTTP API（`api.resend.com`，**不是** Cloudflare Email Routing）、Turnstile、Cloudflare Access、`api.mcsrvstat.us`（服务器状态）、`minotar.net`（头像）。
 - **字体**：自托管 `assets/fonts/press-start-2p.woff2`（SIL OFL，见同目录 `OFL.txt`）。
-- 无 `_redirects` / `_routes.json` / `_headers`；域名跳转由 Cloudflare 后台配置，勿新增。
+- 有 `_redirects` / `_headers`（早期文档写「无」已过时）：`_redirects` 只做目录 URL 规范化（去掉 `/index.html`、目录带尾斜杠），**只许追加、不许改写或删除已有 301**；`_headers` 管安全头与 `/embed*` 的 iframe 例外。域名级跳转（pages.dev → mc.longer.xin）与 CNAME 在 Cloudflare 后台，不在仓库里，勿在仓库内新增 CNAME 文件。
 
 ## Testing & QA
 

@@ -172,6 +172,11 @@ code{font-family:var(--mono)}
   border:1px solid #171615;
   box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.25);
 }
+/* 中文徽标走 --sans：Press Start 2P 没有 CJK 字形，中文会掉回等宽系统字体 */
+html[lang="zh-CN"] .announce-badge{
+  font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.04em;
+  padding:4px 8px;
+}
 .announce p{min-width:0}
 .announce b{color:#ffd953;font-weight:700}
 .announce a{
@@ -341,9 +346,9 @@ code{font-family:var(--mono)}
 .brand-name em{font-style:normal;color:var(--grass-2)}
 .brand-sub{font-family:var(--mono);font-size:8px;letter-spacing:2.6px;color:var(--muted-2)}
 
-.nav-links{display:flex;gap:2px;margin-left:auto;margin-right:auto}
+.nav-links{display:flex;gap:1px;margin-left:auto;margin-right:auto}
 .nav-links a{
-  position:relative;padding:10px 14px;font-size:13.5px;color:var(--muted);
+  position:relative;padding:10px 10px;font-size:13.5px;color:var(--muted);
   text-decoration:none;white-space:nowrap;
   border:2px solid transparent;
   transition:color .18s,background .18s,border-color .18s;
@@ -354,7 +359,7 @@ code{font-family:var(--mono)}
   box-shadow:inset 0 2px 0 rgba(255,255,255,.2),inset 0 -2px 0 var(--grass-ink);
 }
 
-.nav-actions{display:flex;align-items:center;gap:14px;flex:none}
+.nav-actions{display:flex;align-items:center;gap:12px;flex:none}
 .nav-actions > .btn{min-width:98px}
 .nav-live{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);font-family:var(--mono);letter-spacing:.3px}
 .nav-live .dot{width:7px;height:7px}
@@ -1194,7 +1199,12 @@ code{font-family:var(--mono)}
   background:#171615;
   border:1px solid #3c8527;
 }
-.inline-ip{display:inline-flex;align-items:center;white-space:nowrap;max-width:100%}
+.inline-ip{
+  display:inline-flex;align-items:center;white-space:nowrap;max-width:100%;
+  /* 与前面的文字留出空隙：inline-flex 会吞掉标签内的空白，只在右侧补
+     （右侧紧跟「，」或空格开头的 descB，再加 margin-right 会顶到标点上） */
+  margin-left:.35em;
+}
 .inline-ip code{overflow-wrap:anywhere}
 
 .join-cta{
@@ -1546,6 +1556,7 @@ code{font-family:var(--mono)}
   .server-tools{gap:8px}
   .announce-inner{padding:9px 20px;gap:10px}
   .announce-badge{padding:4px 6px;font-size:7px}
+  html[lang="zh-CN"] .announce-badge{font-size:10px;padding:3px 6px}
   .server-entry{grid-template-columns:auto minmax(0,1fr);gap:14px;padding:20px}
   .server-side{grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:space-between}
   .stat-grid{grid-template-columns:1fr}
@@ -1674,7 +1685,8 @@ code{font-family:var(--mono)}
   .step-ghost{font-size:38px;bottom:-8px;right:5px}
   .footer{padding:40px 16px 22px}
   .nav-home{padding:8px 9px}
-  .nav-home .icon{display:none}
+  /* ≤860px 时主站按钮已切成纯图标（第 23 节隐藏文字），这里不能再隐藏图标，
+     否则 360–420px 会把文字与图标同时藏掉，只剩一个空按钮 */
   .community .ip-copy{width:auto}
 }
 
@@ -2087,3 +2099,161 @@ html[data-theme="light"] .err-code{
   text-shadow:3px 3px 0 rgba(255,255,255,.8),6px 6px 0 rgba(23,22,21,.12);
 }
 html[data-theme="light"] .err-title{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+
+/* ============================================================
+   22. 多语言：语言切换控件 + 系统语言提示横幅
+   与全站同一套 OreUI 约束：0 圆角、2px #171615 硬边、inset 斜面、#1157be 焦点
+   ============================================================ */
+.lang-switch-wrap{display:inline-flex;align-items:center;flex:none}
+
+.lang-switch{
+  display:inline-flex;
+  border:var(--ore-border);
+  background:var(--panel-2);
+  box-shadow:var(--shadow-card);
+}
+
+.lang-opt{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:36px;height:30px;padding:0 9px;
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.4px;
+  color:var(--muted);text-decoration:none;
+  border-right:2px solid #171615;
+  transition:color .15s var(--ease),background .15s var(--ease);
+}
+.lang-opt:last-child{border-right:0}
+.lang-opt:hover{color:var(--text);background:rgba(255,255,255,.07)}
+.lang-opt:focus-visible{outline:2px solid #1157be;outline-offset:-2px}
+.lang-opt.is-active{
+  color:#171615;
+  background:var(--grass-2);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.32),inset 0 -2px 0 rgba(0,0,0,.22);
+  cursor:default;
+}
+
+/* 页脚的语言切换：右下角一行，移动端依然可达 */
+.footer-lang{
+  max-width:1220px;margin:34px auto 0;
+  display:flex;justify-content:flex-end;
+}
+
+/* 系统语言提示横幅：插在 body 最前，处于正常文档流，只把内容推下去、不覆盖导航 */
+.lang-banner{
+  position:relative;z-index:70;
+  background:var(--panel);
+  border-bottom:2px solid #171615;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.35);
+}
+.lang-banner-inner{
+  max-width:1220px;margin:0 auto;padding:10px 18px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.lang-banner-text{
+  margin:0;flex:1 1 240px;
+  font-size:13px;line-height:1.6;color:var(--text-2);
+}
+.lang-banner-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.lang-banner-go,
+.lang-banner-never{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:28px;padding:0 12px;
+  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.3px;
+  border:2px solid #171615;border-radius:0;cursor:pointer;
+  text-decoration:none;
+}
+.lang-banner-go{
+  color:#171615;background:var(--grass-2);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.32),inset 0 -2px 0 rgba(0,0,0,.22);
+}
+.lang-banner-go:hover{background:var(--grass)}
+.lang-banner-never{
+  color:var(--text-2);background:var(--panel-2);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.3);
+}
+.lang-banner-never:hover{color:var(--text);filter:brightness(1.12)}
+.lang-banner-go:focus-visible,
+.lang-banner-never:focus-visible{outline:2px solid #1157be;outline-offset:2px}
+
+.lang-banner-close{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;padding:0;
+  font-family:var(--sans);font-size:16px;line-height:1;
+  color:var(--muted);background:transparent;
+  border:2px solid transparent;border-radius:0;cursor:pointer;
+}
+.lang-banner-close:hover{color:var(--text);border-color:#171615;background:var(--panel-2)}
+.lang-banner-close:focus-visible{outline:2px solid #1157be;outline-offset:2px}
+
+/* 移动端：横幅改为两行，操作按钮靠左，仍不遮挡任何内容 */
+@media (max-width:720px){
+  .lang-banner-inner{padding:9px 14px;gap:8px}
+  .lang-banner-text{flex:1 1 100%;font-size:12.5px}
+  .lang-banner-actions{width:100%;justify-content:flex-start}
+  .lang-banner-close{margin-left:auto}
+  .footer-lang{justify-content:center}
+}
+
+/* 窄屏顶部导航空间紧张：语言切换仍可从页脚与横幅完成 */
+@media (max-width:560px){
+  .lang-switch-wrap{display:none}
+  .lang-opt{min-width:32px;height:28px;padding:0 7px;font-size:10px}
+}
+
+/* 浅色主题下的横幅与控件 */
+html[data-theme="light"] .lang-banner{background:#f4efe9;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+html[data-theme="light"] .lang-banner-text{color:#4a443f}
+html[data-theme="light"] .lang-switch{background:#e6ded6}
+html[data-theme="light"] .lang-opt:hover{background:rgba(0,0,0,.06)}
+html[data-theme="light"] .lang-opt.is-active{color:#171615}
+
+/* ============================================================
+   23. 中英混排下的导航宽度收敛
+   英文标签普遍比中文长（Server Status vs 服务器状态）：宽度不够时
+   7 条链接 + 品牌 + 右侧操作区会把文字横向裁掉（例如只剩「Whi」）。
+   这里按宽度分级收紧，先收字号与间距，再让品牌副标题 / 主站文字 /
+   复制文字依次退成纯图标，保证 861–1920px 各档都能整词显示。
+   允许横向滚动只作为兜底（以后文案变长时不会撑破布局，滚轮/触控板也能滚）。
+   ≤860px 由移动端样式接管（顶部导航隐藏 + 底部快捷栏）。
+   ============================================================ */
+.nav-links{
+  min-width:0;
+  overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-ms-overflow-style:none;
+  scroll-behavior:smooth;
+}
+.nav-links::-webkit-scrollbar{width:0;height:0}
+
+@media (max-width:1219px){
+  /* 空间开始紧张：收起实时状态与品牌副标题，主站按钮改纯图标（≤860 原本就是这样） */
+  .nav-live{display:none}
+  .brand-sub{display:none}
+  .nav-home span{display:none}
+  .nav-home{padding:8px 9px}
+  .nav-actions{gap:10px}
+  .nav-inner{gap:14px}
+  .nav-links a{font-size:12.5px}
+}
+
+@media (max-width:1049px){
+  .nav-actions > .btn{min-width:0}
+  .nav-links a{padding:9px 8px;font-size:12px}
+}
+
+@media (max-width:939px) and (min-width:421px){
+  /* 421–939px：复制按钮只剩图标（点击反馈仍走 is-copied 与 copyAnnouncer，读屏有 aria-label）。
+     ≤420px 的旧规则会隐藏复制图标，那一档必须保留文字，否则文字和图标会同时消失。 */
+  .nav-actions [data-copy-label]{display:none}
+  .nav-links a{padding:9px 6px}
+}
+
+@media (max-width:860px){
+  /* 顶部只剩品牌 / 语言 / 主站 / 主题 / 复制，主站按钮改为纯图标省宽度 */
+  .nav-home span{display:none}
+  .nav-home{padding:8px 9px}
+  .nav-actions{gap:10px}
+}
+
+@media (max-width:640px){
+  .lang-opt{min-width:30px;height:27px;padding:0 6px;font-size:9.5px}
+}

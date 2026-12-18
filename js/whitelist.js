@@ -6,6 +6,9 @@
 (function () {
   'use strict';
 
+  /* 界面文案统一走语言包（构建时把当前语言词条内联进页面） */
+  function T(key, vars) { return window.LMC_T ? window.LMC_T(key, vars) : key; }
+
   var CFG = null;
   var lastErrCode = ''; // 最近一次接口错误的 code，供页面做针对性引导
   var widgets = []; // 页面上的 Turnstile 控件，可能不止一个
@@ -33,7 +36,7 @@
     if (btn.dataset.locked === '1') return; // 已锁定（如提交成功后）
     if (busy) {
       btn.dataset.text = btn.textContent;
-      btn.textContent = busyText || '处理中…';
+      btn.textContent = busyText || T('wl.js.processing');
       btn.disabled = true;
     } else {
       if (btn.dataset.text) btn.textContent = btn.dataset.text;
@@ -45,7 +48,7 @@
     if (!iso) return '—';
     var d = new Date(iso);
     if (isNaN(d.getTime())) return String(iso);
-    return d.toLocaleString('zh-CN', { hour12: false });
+    return d.toLocaleString(window.LMC_LANG || 'zh-CN', { hour12: false });
   }
 
   /* ------------------------- 接口 ------------------------- */
@@ -56,20 +59,24 @@
       headers: { 'content-type': 'application/json' },
       credentials: 'same-origin',
     };
-    if (payload) opts.body = JSON.stringify(payload);
+    if (payload) {
+      // 带上页面语言：后端据此决定邮件用哪种语言发送
+      payload.lang = window.LMC_LANG || 'en';
+      opts.body = JSON.stringify(payload);
+    }
     var res = await fetch(path, opts);
     var data = null;
     try {
       data = await res.json();
     } catch (e) {
-      data = { ok: false, error: { code: 'bad_response', message: '服务端返回异常（HTTP ' + res.status + '）' } };
+      data = { ok: false, error: { code: 'bad_response', message: T('wl.js.badResponse', { status: res.status }) } };
     }
     return data;
   }
 
   function errMsg(data, fallback) {
     lastErrCode = (data && data.error && data.error.code) || '';
-    return (data && data.error && data.error.message) || fallback || '请求失败，请稍后再试';
+    return (data && data.error && data.error.message) || fallback || T('wl.js.requestFailed');
   }
 
   /* ------------------------- Turnstile ------------------------- */
@@ -86,7 +93,7 @@
         box.dataset.rendered = '1';
         var tip = document.createElement('div');
         tip.className = 'wl-alert wl-alert--warn';
-        tip.textContent = '本地开发模拟模式：未配置 Turnstile 密钥，将使用模拟 token 通过服务端校验。';
+        tip.textContent = T('wl.js.devMock');
         box.appendChild(tip);
         return;
       }
@@ -94,7 +101,7 @@
         box.dataset.rendered = '1';
         var tip2 = document.createElement('div');
         tip2.className = 'wl-alert wl-alert--warn';
-        tip2.textContent = '未配置 Turnstile 站点密钥，人机验证不可用（无法提交）。';
+        tip2.textContent = T('wl.js.noTurnstile');
         box.appendChild(tip2);
         return;
       }
@@ -103,6 +110,8 @@
       box.dataset.rendered = '1';
       var id = window.turnstile.render(box, {
         sitekey: CFG.turnstile.siteKey,
+        // Turnstile 的简体中文代码是 zh-cn（见 supported-languages），不是页面上的 zh-CN
+        language: window.LMC_LANG === 'zh-CN' ? 'zh-cn' : 'en',
         theme: 'dark',
         'refresh-expired': 'auto',
         size: 'normal',
@@ -180,7 +189,7 @@
     var label = btn.dataset.text || btn.textContent;
     btn.dataset.text = label;
     btn.disabled = true;
-    btn.textContent = left + ' 秒后可重发';
+    btn.textContent = T('wl.js.resend', { n: left });
     var timer = setInterval(function () {
       left -= 1;
       if (left <= 0) {
@@ -188,7 +197,7 @@
         btn.textContent = label;
         btn.disabled = false;
       } else {
-        btn.textContent = left + ' 秒后可重发';
+        btn.textContent = T('wl.js.resend', { n: left });
       }
     }, 1000);
   }
@@ -198,24 +207,24 @@
   async function sendCode(opts) {
     var token = takeToken();
     if (!token) {
-      showAlert(opts.alert, 'err', '请先完成人机验证（勾选「我不是机器人」）。');
+      showAlert(opts.alert, 'err', T('wl.js.turnstileRequired'));
       return null;
     }
     var payload = { purpose: opts.purpose, email: opts.email, turnstileToken: token };
     if (opts.ign) payload.ign = opts.ign;
     if (opts.factor) { payload.factor = opts.factor; payload.factorValue = opts.factorValue; }
 
-    setBusy(opts.btn, true, '发送中…');
+    setBusy(opts.btn, true, T('wl.js.sending'));
     var result = null;
     try {
       var data = await api('/api/whitelist/send-code', payload);
       if (!data.ok) {
-        showAlert(opts.alert, 'err', errMsg(data, '验证码发送失败'));
+        showAlert(opts.alert, 'err', errMsg(data, T('wl.js.sendCodeFailed')));
         return null;
       }
-      var msg = data.message || '验证码已发送。';
+      var msg = data.message || T('wl.js.codeSent');
       if (data.devCode) {
-        msg += ' 开发环境模拟验证码：' + data.devCode;
+        msg += T('wl.js.devCode', { code: data.devCode });
       }
       showAlert(opts.alert, data.simulated ? 'warn' : 'ok', msg);
       result = data;
@@ -233,14 +242,14 @@
   async function verifyCode(opts) {
     var token = takeToken();
     if (!token) {
-      showAlert(opts.alert, 'err', '请先完成人机验证。');
+      showAlert(opts.alert, 'err', T('wl.js.turnstileRequired'));
       return null;
     }
     var payload = { purpose: opts.purpose, email: opts.email, code: opts.code, turnstileToken: token };
     if (opts.ign) payload.ign = opts.ign;
     if (opts.factor) { payload.factor = opts.factor; payload.factorValue = opts.factorValue; }
 
-    setBusy(opts.btn, true, '验证中…');
+    setBusy(opts.btn, true, T('wl.js.verifying'));
     try {
       var data = await api('/api/whitelist/verify-code', payload);
       if (!data.ok) {
@@ -254,7 +263,7 @@
         if (code === 'not_found' || code === 'code_invalid') {
           showAlert(opts.alert, 'warn', errMsg(data));
         } else {
-          showAlert(opts.alert, 'err', errMsg(data, '验证码校验失败'));
+          showAlert(opts.alert, 'err', errMsg(data, T('wl.js.verifyFailed')));
         }
         return null;
       }
@@ -288,7 +297,7 @@
     btnSend.addEventListener('click', function () {
       clearAlert(alertBox);
       var email = (fEmail.value || '').trim();
-      if (!email) return showAlert(alertBox, 'err', '请先填写邮箱。');
+      if (!email) return showAlert(alertBox, 'err', T('wl.js.fillEmailFirst'));
       sendCode({ alert: alertBox, btn: btnSend, purpose: 'apply', email: email });
     });
 
@@ -297,15 +306,15 @@
       clearAlert(alertBox);
       var email = (fEmail.value || '').trim();
       var code = (fCode.value || '').trim();
-      if (!email) return showAlert(alertBox, 'err', '请填写邮箱。');
-      if (!code) return showAlert(alertBox, 'err', '请填写邮箱收到的 6 位验证码。');
+      if (!email) return showAlert(alertBox, 'err', T('wl.js.fillEmail'));
+      if (!code) return showAlert(alertBox, 'err', T('wl.js.fillCode'));
 
       var v = await verifyCode({ alert: alertBox, btn: btnVerify, purpose: 'apply', email: email, code: code });
       if (!v) return;
       ticketInput.value = v.ticket;
       if (infoBox) infoBox.hidden = false;
       btnVerify.dataset.locked = '1';
-      showAlert(alertBox, 'ok', '邮箱验证通过，请继续填写申请信息并提交。');
+      showAlert(alertBox, 'ok', T('wl.js.emailOkApply'));
     });
 
     // 步骤 3：提交申请（需要再做一次人机验证）
@@ -317,16 +326,16 @@
       var qq = (fQq.value || '').trim();
       var discord = (fDiscord.value || '').trim();
 
-      if (!ticketInput.value) return showAlert(alertBox, 'err', '请先完成邮箱验证。');
-      if (!ign) return showAlert(alertBox, 'err', '请填写 Minecraft 游戏 ID。');
-      if (!/^[A-Za-z0-9_]{3,16}$/.test(ign)) return showAlert(alertBox, 'err', '游戏 ID 只能包含字母、数字和下划线，长度 3-16 位。');
-      if (!qq && !discord) return showAlert(alertBox, 'err', 'QQ 号和 Discord 至少需要填写一个。');
-      if (qq && !/^[1-9][0-9]{4,10}$/.test(qq)) return showAlert(alertBox, 'err', 'QQ 号格式不正确（5-11 位数字）。');
+      if (!ticketInput.value) return showAlert(alertBox, 'err', T('wl.js.emailFirst'));
+      if (!ign) return showAlert(alertBox, 'err', T('wl.js.fillIgn'));
+      if (!/^[A-Za-z0-9_]{3,16}$/.test(ign)) return showAlert(alertBox, 'err', T('wl.js.ignFormat'));
+      if (!qq && !discord) return showAlert(alertBox, 'err', T('wl.js.contactRequired'));
+      if (qq && !/^[1-9][0-9]{4,10}$/.test(qq)) return showAlert(alertBox, 'err', T('wl.js.qqFormat'));
 
       var token = takeToken();
-      if (!token) return showAlert(alertBox, 'err', '请先完成人机验证。');
+      if (!token) return showAlert(alertBox, 'err', T('wl.js.turnstileRequired'));
 
-      setBusy(btnSubmit, true, '提交中…');
+      setBusy(btnSubmit, true, T('wl.js.submitting'));
       try {
         var data = await api('/api/whitelist/apply', {
           ticket: ticketInput.value,
@@ -343,7 +352,7 @@
             if (infoBox) infoBox.hidden = true;
             delete btnVerify.dataset.locked;
           }
-          return showAlert(alertBox, 'err', errMsg(data, '提交失败'));
+          return showAlert(alertBox, 'err', errMsg(data, T('wl.js.submitFailed')));
         }
 
         var done = el('#applyDone');
@@ -353,7 +362,7 @@
           if (refEl) refEl.textContent = data.reference;
         }
         btnSubmit.dataset.locked = '1';
-        showAlert(alertBox, 'ok', '提交成功！申请编号：' + data.reference + '（已发送至你的邮箱），请等待人工审核。');
+        showAlert(alertBox, 'ok', T('wl.js.submitOk', { ref: data.reference }));
       } finally {
         setBusy(btnSubmit, false);
         resetTurnstile();
@@ -380,7 +389,7 @@
     btnSend.addEventListener('click', function () {
       clearAlert(alertBox);
       var email = (fEmail.value || '').trim();
-      if (!email) return showAlert(alertBox, 'err', '请填写邮箱。');
+      if (!email) return showAlert(alertBox, 'err', T('wl.js.fillEmail'));
       sendCode({ alert: alertBox, btn: btnSend, purpose: 'inquire', email: email });
     });
 
@@ -388,10 +397,10 @@
       clearAlert(alertBox);
       var email = (fEmail.value || '').trim();
       var code = (fCode.value || '').trim();
-      if (!email) return showAlert(alertBox, 'err', '请填写邮箱。');
-      if (!code) return showAlert(alertBox, 'err', '请填写邮箱收到的 6 位验证码。');
+      if (!email) return showAlert(alertBox, 'err', T('wl.js.fillEmail'));
+      if (!code) return showAlert(alertBox, 'err', T('wl.js.fillCode'));
 
-      setBusy(btnQuery, true, '查询中…');
+      setBusy(btnQuery, true, T('wl.js.querying'));
       try {
         var v = await verifyCode({ alert: alertBox, btn: btnQuery, purpose: 'inquire', email: email, code: code });
         if (!v) {
@@ -402,10 +411,10 @@
 
         // 票据走 POST body，不放在 URL 上（避免留在浏览器历史与访问日志里）
         var data = await api('/api/whitelist/inquire', { ticket: v.ticket });
-        if (!data.ok) return showAlert(alertBox, 'err', errMsg(data, '查询失败'));
+        if (!data.ok) return showAlert(alertBox, 'err', errMsg(data, T('wl.js.queryFailed')));
 
         renderInquire(result, data);
-        showAlert(alertBox, 'ok', '验证通过，以下是你的申请状态（信息已脱敏）。');
+        showAlert(alertBox, 'ok', T('wl.js.queryOk'));
       } finally {
         setBusy(btnQuery, false);
         resetTurnstile();
@@ -416,10 +425,7 @@
   /** 查询无匹配时的统一引导（不透露该邮箱有没有申请记录） */
   function renderInquireNoMatch(alertBox) {
     var f = (CFG && CFG.fallback) || {};
-    var msg = '验证码不正确，或该邮箱没有匹配的申请记录。请确认邮箱是否填对（更换过绑定邮箱的请用新邮箱）。';
-    if (f.qqGroup || f.discordInvite) {
-      msg += ' 若邮箱已无法使用，可前往 QQ 群 / Discord 联系管理员人工查询。';
-    }
+    var msg = f.qqGroup || f.discordInvite ? T('wl.js.codeInvalidManual') : T('wl.js.codeInvalid');
     showAlert(alertBox, 'warn', msg);
   }
 
@@ -452,16 +458,18 @@
       dl.appendChild(dd);
     }
 
-    row('申请编号', r.reference);
-    row('游戏 ID', r.ign);
-    row('邮箱', r.email);
-    row('QQ', r.qq || '未填写');
-    row('Discord', r.discord || '未填写');
-    row('提交时间', fmtTime(r.submittedAt));
-    row('更新时间', fmtTime(r.updatedAt));
-    if (r.status === 'rejected' && r.rejectReason) row('拒绝原因', r.rejectReason);
-    row('邮箱已验证', r.emailVerified ? '是' : '否');
-    row('已加入原版白名单', r.manualWhitelisted ? '是（' + fmtTime(r.manualWhitelistedAt) + '）' : '否（仅代表本系统记录）');
+    row(T('wl.js.rowRef'), r.reference);
+    row(T('wl.js.rowIgn'), r.ign);
+    row(T('wl.js.rowEmail'), r.email);
+    row('QQ', r.qq || T('wl.js.empty'));
+    row('Discord', r.discord || T('wl.js.empty'));
+    row(T('wl.js.rowSubmitted'), fmtTime(r.submittedAt));
+    row(T('wl.js.rowUpdated'), fmtTime(r.updatedAt));
+    if (r.status === 'rejected' && r.rejectReason) row(T('wl.js.rowRejectReason'), r.rejectReason);
+    row(T('wl.js.rowEmailVerified'), r.emailVerified ? T('wl.js.yes') : T('wl.js.no'));
+    row(T('wl.js.rowManualWl'), r.manualWhitelisted
+        ? T('wl.js.manualYes', { time: fmtTime(r.manualWhitelistedAt) })
+        : T('wl.js.manualNo'));
     root.appendChild(dl);
 
     if (r.vanillaNote) {
@@ -477,7 +485,7 @@
       pm.className = 'wl-alert wl-alert--warn';
       pm.style.marginTop = '14px';
       pm.textContent =
-        '你有一个待审核的修改申请（' + data.pendingModification.reference + '），审核通过前当前信息保持不变。';
+        T('wl.js.pendingMod', { ref: data.pendingModification.reference });
       root.appendChild(pm);
     }
 
@@ -522,9 +530,9 @@
     var lockedFactor = ''; // 本次用哪一项做的辅助验证（该项本次不可修改）
 
     var FACTOR_META = {
-      ign: { label: '当前游戏 ID', tip: '请填写当前生效的游戏 ID。', placeholder: '当前生效的游戏 ID', max: 16 },
-      qq: { label: '当前 QQ 号', tip: '请填写当前绑定的 QQ 号（5-11 位数字）。', placeholder: '当前绑定的 QQ 号', max: 11 },
-      discord: { label: '当前 Discord', tip: '请填写当前绑定的 Discord（新版用户名或旧版 name#1234）。', placeholder: '当前绑定的 Discord', max: 40 },
+      ign: { label: T('wl.js.factorIgn'), tip: T('wl.js.tipIgn'), placeholder: T('wl.js.phIgn'), max: 16 },
+      qq: { label: T('wl.js.factorQq'), tip: T('wl.js.tipQq'), placeholder: T('wl.js.phQq'), max: 11 },
+      discord: { label: T('wl.js.factorDiscord'), tip: T('wl.js.tipDiscord'), placeholder: T('wl.js.phDiscord'), max: 40 },
     };
 
     /**
@@ -557,7 +565,7 @@
         input.value = '';
         var note = document.createElement('p');
         note.className = 'wl-note wl-lock-note';
-        note.textContent = '本次用这一项完成验证，不可修改。要修改它，请返回上一步改用别的验证方式。';
+        note.textContent = T('wl.js.factorLockedNote');
         if (input.parentNode) input.parentNode.insertBefore(note, input.nextSibling);
       }
       if (checkbox) {
@@ -578,21 +586,21 @@
       box.innerHTML = '';
 
       var h = document.createElement('h2');
-      h.textContent = '无法通过在线验证修改？';
+      h.textContent = T('wl.js.manualTitle');
       box.appendChild(h);
 
       var p = document.createElement('p');
       p.className = 'wl-hint';
       p.textContent = noAlternative
-        ? '你的记录里没有其它可用于验证的联系方式，因此这一项无法在线自助修改。'
-        : '如果邮箱与所选验证项都对不上（例如记不清当时填的 QQ / Discord），在线流程无法确认你的身份。';
+        ? T('wl.js.manualReasonNoOthers')
+        : T('wl.js.manualReasonMismatch');
       box.appendChild(p);
 
       var ul = document.createElement('ul');
       ul.className = 'wl-fallback-list';
       if (f.qqGroup) {
         var li = document.createElement('li');
-        li.textContent = 'QQ 群：';
+        li.textContent = T('wl.js.qqGroupLabel');
         var b1 = document.createElement('b');
         b1.className = 'wl-mono';
         b1.textContent = f.qqGroup;
@@ -601,7 +609,7 @@
       }
       if (f.discordInvite) {
         var li2 = document.createElement('li');
-        li2.textContent = 'Discord：';
+        li2.textContent = T('wl.js.discordLabel');
         var a = document.createElement('a');
         a.href = f.discordInvite;
         a.target = '_blank';
@@ -614,11 +622,7 @@
 
       var ev = document.createElement('p');
       ev.className = 'wl-hint';
-      ev.textContent =
-        '请说明「网页无法完成修改」，并提供充足证据以便管理员人工核对：' +
-        'Minecraft 游戏 ID、申请时使用的邮箱、能证明你拥有该账号的材料' +
-        '（如原绑定 QQ / Discord 的截图、历史通知邮件、曾进服的记录或好友佐证等）。' +
-        '材料越充分，人工审核越快。';
+      ev.textContent = T('wl.js.evidence');
       box.appendChild(ev);
     }
 
@@ -654,7 +658,7 @@
       btnSendEmailCode.addEventListener('click', function () {
         clearAlert(alertBox);
         var ne = (fNewEmail && fNewEmail.value || '').trim();
-        if (!ne) return showAlert(alertBox, 'err', '请填写新的邮箱地址。');
+        if (!ne) return showAlert(alertBox, 'err', T('wl.js.fillNewEmail'));
         sendCode({ alert: alertBox, btn: btnSendEmailCode, purpose: 'change_email', email: ne });
       });
     }
@@ -678,9 +682,9 @@
       var email = (fEmail.value || '').trim();
       var factor = (fFactor && fFactor.value) || '';
       var fv = (fFactorValue && fFactorValue.value || '').trim();
-      if (!email) return showAlert(alertBox, 'err', '请填写邮箱。');
-      if (!factor) return showAlert(alertBox, 'err', '请选择辅助验证方式。');
-      if (!fv) return showAlert(alertBox, 'err', '请填写' + (FACTOR_META[factor] || {}).label + '。');
+      if (!email) return showAlert(alertBox, 'err', T('wl.js.fillEmail'));
+      if (!factor) return showAlert(alertBox, 'err', T('wl.js.chooseFactor'));
+      if (!fv) return showAlert(alertBox, 'err', T('wl.js.fillField', { field: (FACTOR_META[factor] || {}).label }));
       sendCode({
         alert: alertBox, btn: btnSend, purpose: 'modify',
         email: email, factor: factor, factorValue: fv,
@@ -693,12 +697,12 @@
       var factor = (fFactor && fFactor.value) || '';
       var fv = (fFactorValue && fFactorValue.value || '').trim();
       var code = (fCode.value || '').trim();
-      if (!email) return showAlert(alertBox, 'err', '请填写邮箱。');
-      if (!factor) return showAlert(alertBox, 'err', '请选择辅助验证方式。');
-      if (!fv) return showAlert(alertBox, 'err', '请填写' + (FACTOR_META[factor] || {}).label + '。');
-      if (!code) return showAlert(alertBox, 'err', '请填写邮箱收到的 6 位验证码。');
+      if (!email) return showAlert(alertBox, 'err', T('wl.js.fillEmail'));
+      if (!factor) return showAlert(alertBox, 'err', T('wl.js.chooseFactor'));
+      if (!fv) return showAlert(alertBox, 'err', T('wl.js.fillField', { field: (FACTOR_META[factor] || {}).label }));
+      if (!code) return showAlert(alertBox, 'err', T('wl.js.fillCode'));
 
-      setBusy(btnVerify, true, '验证中…');
+      setBusy(btnVerify, true, T('wl.js.verifying'));
       try {
         var v = await verifyCode({
           alert: alertBox, btn: btnVerify, purpose: 'modify',
@@ -729,13 +733,13 @@
           curBox.innerHTML = '';
           var h = document.createElement('p');
           h.className = 'wl-hint';
-          h.textContent =
-            '本次验证方式：' + (v.lockedFactorLabel || (FACTOR_META[lockedFactor] || {}).label || lockedFactor) +
-            '（该项本次不可修改，要修改它请改用另外两项之一重新验证）。';
+          // 本页已有本地化的因子名，优先用它；后端字段只作为 API 兜底
+          var lockedName = (FACTOR_META[lockedFactor] || {}).label || v.lockedFactorLabel || lockedFactor;
+          h.textContent = T('wl.js.factorUsed', { name: lockedName });
           curBox.appendChild(h);
           var dl = document.createElement('dl');
           dl.className = 'wl-kv';
-          [['当前游戏 ID', cur.ign], ['当前 QQ', cur.qq || '未填写'], ['当前 Discord', cur.discord || '未填写']].forEach(
+          [[T('wl.js.factorIgn'), cur.ign], [T('wl.js.rowCurQq'), cur.qq || T('wl.js.empty')], [T('wl.js.factorDiscord'), cur.discord || T('wl.js.empty')]].forEach(
             function (pair) {
               var dt = document.createElement('dt');
               dt.textContent = pair[0];
@@ -751,8 +755,8 @@
         // 锁定「本次验证所用的那一项」：禁用其输入，避免白跑一趟被后端拒绝
         lockField(lockedFactor);
         if (fNewIgn) fNewIgn.placeholder = cur.ign || '';
-        if (fNewQq) fNewQq.placeholder = cur.qq || '未填写';
-        if (fNewDiscord) fNewDiscord.placeholder = cur.discord || '未填写';
+        if (fNewQq) fNewQq.placeholder = cur.qq || T('wl.js.empty');
+        if (fNewDiscord) fNewDiscord.placeholder = cur.discord || T('wl.js.empty');
         if (formBox) formBox.hidden = false;
 
         // 若唯一想改的那一项恰好被锁死、又没有其它可验证项，直接给出全人工通道
@@ -762,7 +766,7 @@
         });
         if (!others.length) renderManualHelp(lockedFactor, true);
 
-        showAlert(alertBox, 'ok', '验证通过，请填写需要修改的内容与修改理由。');
+        showAlert(alertBox, 'ok', T('wl.js.modVerified'));
       } finally {
         setBusy(btnVerify, false);
         resetTurnstile();
@@ -772,7 +776,7 @@
     btnSubmit.addEventListener('click', async function () {
       clearAlert(alertBox);
       if (!ticketInput.value) {
-        return showAlert(alertBox, 'err', '请先完成邮箱验证。');
+        return showAlert(alertBox, 'err', T('wl.js.emailFirst'));
       }
 
       var newIgn = (fNewIgn.value || '').trim();
@@ -785,10 +789,10 @@
       var reason = (fReason.value || '').trim();
 
       if (newIgn && !/^[A-Za-z0-9_]{3,16}$/.test(newIgn)) {
-        return showAlert(alertBox, 'err', '新游戏 ID 只能包含字母、数字和下划线，长度 3-16 位。');
+        return showAlert(alertBox, 'err', T('wl.js.newIgnFormat'));
       }
       if (newQq && !/^[1-9][0-9]{4,10}$/.test(newQq)) {
-        return showAlert(alertBox, 'err', 'QQ 号格式不正确（5-11 位数字）。');
+        return showAlert(alertBox, 'err', T('wl.js.qqFormat'));
       }
       /**
        * 后端把「邮箱变更」单独算一项有效变更，前端这里必须同步——
@@ -797,36 +801,36 @@
        */
       var changeEmail = !!(fChangeEmail && fChangeEmail.checked);
       if (!newIgn && !newQq && !newDiscord && !clearQq && !clearDiscord && !changeEmail) {
-        return showAlert(alertBox, 'err', '请至少修改一项（游戏 ID / QQ / Discord / 绑定邮箱），或勾选「清空」。');
+        return showAlert(alertBox, 'err', T('wl.js.atLeastOne'));
       }
       // 不能把 QQ 与 Discord 同时清空：至少要保留一个联系方式
       var keepQq = clearQq ? '' : newQq || (curQq || '');
       var keepDiscord = clearDiscord ? '' : newDiscord || (curDiscord || '');
       if (!keepQq && !keepDiscord) {
-        return showAlert(alertBox, 'err', 'QQ 与 Discord 不能同时为空，请至少保留一个联系方式。');
+        return showAlert(alertBox, 'err', T('wl.js.keepOneContact'));
       }
       // 本来就是空的再勾「清空」= 没有实际变更，后端会拒（no_change），这里提前挡掉
       if (clearQq && !curQq) {
-        return showAlert(alertBox, 'err', '当前没有绑定 QQ，无需清空。如要补充 QQ，请直接填写新值。');
+        return showAlert(alertBox, 'err', T('wl.js.noQqClear'));
       }
       if (clearDiscord && !curDiscord) {
-        return showAlert(alertBox, 'err', '当前没有绑定 Discord，无需清空。如要补充 Discord，请直接填写新值。');
+        return showAlert(alertBox, 'err', T('wl.js.noDiscordClear'));
       }
       if (reason.length < 5) {
-        return showAlert(alertBox, 'err', '请填写修改理由（至少 5 个字）。');
+        return showAlert(alertBox, 'err', T('wl.js.fillReason'));
       }
       if (changeEmail) {
         var ne2 = (fNewEmail && fNewEmail.value || '').trim();
         var nec = (fNewEmailCode && fNewEmailCode.value || '').trim();
-        if (!ne2) return showAlert(alertBox, 'err', '请填写新的邮箱地址。');
-        if (!/^\S+@\S+\.\S+$/.test(ne2)) return showAlert(alertBox, 'err', '新邮箱格式不正确。');
-        if (!/^[0-9]{6}$/.test(nec)) return showAlert(alertBox, 'err', '请填写新邮箱收到的 6 位验证码。');
+        if (!ne2) return showAlert(alertBox, 'err', T('wl.js.fillNewEmail'));
+        if (!/^\S+@\S+\.\S+$/.test(ne2)) return showAlert(alertBox, 'err', T('wl.js.newEmailFormat'));
+        if (!/^[0-9]{6}$/.test(nec)) return showAlert(alertBox, 'err', T('wl.js.fillNewEmailCode'));
       }
 
       var token = takeToken();
-      if (!token) return showAlert(alertBox, 'err', '请先完成人机验证。');
+      if (!token) return showAlert(alertBox, 'err', T('wl.js.turnstileRequired'));
 
-      setBusy(btnSubmit, true, '提交中…');
+      setBusy(btnSubmit, true, T('wl.js.submitting'));
       try {
         var payload = {
           ticket: ticketInput.value,
@@ -845,7 +849,7 @@
         var data = await api('/api/whitelist/modify', payload);
         if (!data.ok) {
           if (data.error && data.error.code === 'ticket_invalid') ticketInput.value = '';
-          return showAlert(alertBox, 'err', errMsg(data, '提交失败'));
+          return showAlert(alertBox, 'err', errMsg(data, T('wl.js.submitFailed')));
         }
         var doneBox = el('#modDone');
         if (doneBox) {
@@ -853,7 +857,7 @@
           var refEl = el('#modRef');
           if (refEl) refEl.textContent = data.reference;
         }
-        showAlert(alertBox, 'ok', '修改申请已提交：' + data.reference + '。审核通过前当前白名单信息保持不变。');
+        showAlert(alertBox, 'ok', T('wl.js.modSubmitOk', { ref: data.reference }));
         // 用 dataset.locked 而不是 disabled：finally 里的 setBusy(false) 会把 disabled 复原
         btnSubmit.dataset.locked = '1';
       } finally {
@@ -901,14 +905,14 @@
     box.innerHTML = '';
 
     var h2 = document.createElement('h2');
-    h2.textContent = '网页用不了？可以直接找管理员';
+    h2.textContent = T('wl.js.fallbackTitle');
     box.appendChild(h2);
 
     var p = document.createElement('p');
     p.className = 'wl-hint';
     p.textContent =
-      '如果本页面的申请 / 查询 / 修改功能无法正常使用（例如收不到验证码、页面报错、验证码一直不通过），' +
-      '你可以直接加入下面的社区，说明自己无法在网页完成操作，管理员会走全人工流程为你添加白名单。';
+      T('wl.js.fallbackDesc1') +
+      T('wl.js.fallbackDesc2');
     box.appendChild(p);
 
     var ul = document.createElement('ul');
@@ -916,7 +920,7 @@
 
     if (qq) {
       var liQq = document.createElement('li');
-      liQq.textContent = 'QQ 群：';
+      liQq.textContent = T('wl.js.qqGroupLabel');
       var strongQq = document.createElement('b');
       strongQq.className = 'wl-mono';
       strongQq.textContent = qq;
@@ -926,7 +930,7 @@
 
     if (dc) {
       var liDc = document.createElement('li');
-      liDc.textContent = 'Discord：';
+      liDc.textContent = T('wl.js.discordLabel');
       var a = document.createElement('a');
       a.href = dc;
       a.target = '_blank';
@@ -940,7 +944,7 @@
 
     var tip = document.createElement('p');
     tip.className = 'wl-note';
-    tip.textContent = '进群 / 进 Discord 后，请说明「网页无法提交白名单申请」，并提供你的 Minecraft 游戏 ID。';
+    tip.textContent = T('wl.js.fallbackTip');
     box.appendChild(tip);
   }
 

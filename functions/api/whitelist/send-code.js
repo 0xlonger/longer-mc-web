@@ -16,23 +16,24 @@ import { verifyTurnstile } from '../../_lib/turnstile.js';
 import { pepper, isProduction, emailDriver } from '../../_lib/env.js';
 import { ipFingerprint } from '../../_lib/audit.js';
 import { sendMail } from '../../_lib/email.js';
-import { PURPOSE_LABEL, verifyCode } from '../../_lib/templates.js';
-
-export const GENERIC_OK_MESSAGE = '如信息匹配，验证码已发送至该邮箱，请查收（10 分钟内有效）。';
+import { verifyCode } from '../../_lib/templates.js';
+import { msg, requestLocale } from '../../_lib/messages.js';
 
 export async function onRequestPost(context) {
   const { request, env } = context;
 
-  if (!sameOriginStrict(request)) return fail('bad_origin', '来源校验失败', 403);
+  if (!sameOriginStrict(request)) return fail('bad_origin', msg(requestLocale(request, null), 'bad_origin'), 403);
 
   const body = await readJson(request);
-  if (!body) return fail('bad_request', '请求格式错误');
+  // 页面语言：既决定邮件语言，也决定接口提示文案的语言
+  const locale = requestLocale(request, body);
+  if (!body) return fail('bad_request', msg(locale, 'bad_request'));
 
-  const purposeV = normPurpose(body.purpose);
+  const purposeV = normPurpose(body.purpose, locale);
   if (!purposeV.ok) return fail('bad_purpose', purposeV.message);
   const purpose = purposeV.value;
 
-  const emailV = normEmail(body.email);
+  const emailV = normEmail(body.email, locale);
   if (!emailV.ok) return fail('invalid_email', emailV.message);
   const email = emailV.value;
 
@@ -46,21 +47,21 @@ export async function onRequestPost(context) {
   let factorValue = '';
 
   if (purpose === 'modify') {
-    const f = normFactor(body.factor);
+    const f = normFactor(body.factor, locale);
     if (!f.ok) return fail('invalid_factor', f.message);
-    const fv = normFactorValue(f.value, body.factorValue !== undefined ? body.factorValue : body.ign);
+    const fv = normFactorValue(f.value, body.factorValue !== undefined ? body.factorValue : body.ign, locale);
     if (!fv.ok) return fail('invalid_factor_value', fv.message);
     factor = f.value;
     factorValue = fv.value;
   }
 
   // 人机验证
-  const ts = await verifyTurnstile(env, request, str(body.turnstileToken, 4096));
-  if (!ts.ok) return fail(ts.error || 'turnstile_failed', ts.message || '人机验证未通过', 400);
+  const ts = await verifyTurnstile(env, request, str(body.turnstileToken, 4096), locale);
+  if (!ts.ok) return fail(ts.error || 'turnstile_failed', ts.message || msg(locale, 'ts_failed'), 400);
 
   const p = pepper(env);
   if (p.devFallback && isProduction(request, env)) {
-    return fail('server_misconfigured', '服务端缺少 CODE_PEPPER 配置，请联系管理员', 500);
+    return fail('server_misconfigured', msg(locale, 'server_misconfigured'), 500);
   }
 
   const ip = clientIp(request);
@@ -77,15 +78,15 @@ export async function onRequestPost(context) {
   const driver = emailDriver(env);
   if (isProduction(request, env) && driver !== 'resend') {
     console.error('[send-code] 生产环境邮件驱动不是 resend（缺少 RESEND_API_KEY？），拒绝发送');
-    return fail('server_misconfigured', '邮件服务未配置，请联系管理员', 502);
+    return fail('server_misconfigured', msg(locale, 'server_mail_unconfigured'), 502);
   }
 
   // 限流：邮箱 60 秒冷却 + 每小时 5 次；IP 每小时 20 次
   const cooldown = await hit(env, buckets.sendCooldown(emailHash, purpose), 1, 60);
-  if (!cooldown.ok) return fail('rate_limited', '验证码已发送，请 60 秒后再试', 429);
+  if (!cooldown.ok) return fail('rate_limited', msg(locale, 'rate_limited_send_cooldown'), 429);
 
   const perHour = await hit(env, buckets.sendHour(emailHash, purpose), 5, 3600);
-  if (!perHour.ok) return fail('rate_limited', '该邮箱发送次数过多，请稍后再试', 429);
+  if (!perHour.ok) return fail('rate_limited', msg(locale, 'rate_limited_send_hour'), 429);
 
   /**
    * 发码按 IP 限流：20 → 30 次 / 小时。
@@ -94,16 +95,19 @@ export async function onRequestPost(context) {
    * 60 秒冷却 + 5 次/小时，IP 桶只兜底。
    */
   const perIp = await hit(env, buckets.sendIp(ipHash), 30, 3600);
-  if (!perIp.ok) return fail('rate_limited', '请求过于频繁，请稍后再试', 429);
+  if (!perIp.ok) return fail('rate_limited', msg(locale, 'rate_limited'), 429);
 
   // 黑名单
   const bl = await checkBlacklist(env, email);
   if (bl.blocked) {
     if (purpose === 'inquire') {
       // 查询场景保持统一响应，避免暴露黑名单命中情况
-      return ok({ sent: true, message: GENERIC_OK_MESSAGE, simulated: false });
+      return ok({ sent: true, message: msg(locale, 'generic_ok'), simulated: false });
     }
-    return fail('blacklisted_email', bl.reason || '该邮箱不可用于白名单申请', 403);
+    // 回显后台填写的具体原因（用户明确要求）：原因是自由文本，
+    // 英文页面可能看到中文——这是有意的取舍，别当 bug 改回去。
+    // 规则没填原因时 bl.reason 为空串，这里按页面语言兜底。
+    return fail('blacklisted_email', bl.reason || msg(locale, 'blacklisted'), 403);
   }
 
   // 低频清理过期的验证码与票据（约每 20 次发送触发一次），避免表无限增长
@@ -117,20 +121,21 @@ export async function onRequestPost(context) {
     code,
     purpose,
     minutes: Math.round(CODE_TTL_SEC / 60),
+    locale,
   });
 
   const result = await sendMail(env, { to: email, subject: mail.subject, text: mail.text, html: mail.html, template: 'verifyCode' });
 
   if (result.status === 'failed') {
     console.error('[send-code] 邮件发送失败', result.error);
-    return fail('email_failed', '验证码邮件发送失败，请稍后再试或联系管理员', 502);
+    return fail('email_failed', msg(locale, 'email_send_failed'), 502);
   }
 
   const prod = isProduction(request, env);
   return ok({
     sent: true,
-    message: GENERIC_OK_MESSAGE,
-    purposeLabel: PURPOSE_LABEL[purpose],
+    message: msg(locale, 'generic_ok'),
+    locale,
     simulated: result.status === 'simulated',
     cooldownSec: 60,
     // 仅在「非生产 + 模拟发送」时回显验证码，方便本地端到端测试

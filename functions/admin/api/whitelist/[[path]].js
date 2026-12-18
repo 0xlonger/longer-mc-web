@@ -243,6 +243,7 @@ async function route({ env, method, segs, url, actor, ipHash, request }) {
       ign: app.ign,
       note: noteV.value,
       command: VANILLA_ADD(app.ign),
+      locale: app.locale,
     });
     const sent = await sendMail(env, { to: app.email_norm, subject: mail.subject, text: mail.text, html: mail.html, template: 'applicationApproved' });
 
@@ -271,7 +272,7 @@ async function route({ env, method, segs, url, actor, ipHash, request }) {
       });
     }
 
-    const reasonV = normReason(body.reason, '拒绝原因');
+    const reasonV = normReason(body.reason, 'label_reject_reason');
     if (!reasonV.ok) return fail('invalid_reason', reasonV.message);
 
     const now = nowIso();
@@ -291,7 +292,7 @@ async function route({ env, method, segs, url, actor, ipHash, request }) {
       ipHash,
     });
 
-    const mail = applicationRejected(env, { reference: app.reference, ign: app.ign, reason: reasonV.value });
+    const mail = applicationRejected(env, { reference: app.reference, ign: app.ign, reason: reasonV.value, locale: app.locale });
     const sent = await sendMail(env, { to: app.email_norm, subject: mail.subject, text: mail.text, html: mail.html, template: 'applicationRejected' });
 
     return ok({ status: 'rejected', email: { status: sent.status } });
@@ -517,6 +518,7 @@ async function route({ env, method, segs, url, actor, ipHash, request }) {
       newEmail: m.email_changed ? finalEmail : '',
       note: noteV.value,
       command: m.ign_changed ? `${VANILLA_REMOVE(m.prev_ign)} ; ${VANILLA_ADD(finalIgn)}` : VANILLA_ADD(finalIgn),
+      locale: m.locale || app.locale,
     });
     /**
      * 收件人用「生效后的邮箱」：换绑邮箱的用户往往旧邮箱已经停用，
@@ -537,7 +539,7 @@ async function route({ env, method, segs, url, actor, ipHash, request }) {
       vanillaRemove: ignChanged ? VANILLA_REMOVE(m.prev_ign) : null,
       email: { status: sent.status },
       hint: ignChanged
-        ? '游戏 ID 已变更：系统记录已更新，且「已人工加入原版白名单」标记已自动清空。必须由你到原版服务器手动移除旧 ID、添加新 ID，再回来重新勾选。'
+        ? '游戏 ID 已变更：系统记录已更新，且「已人工加入原版白名单」标记已自动清空。必须由您到原版服务器手动移除旧 ID、添加新 ID，再回来重新勾选。'
         : '系统记录已更新（不会自动修改服务器 whitelist.json）。',
     });
   }
@@ -553,7 +555,7 @@ async function route({ env, method, segs, url, actor, ipHash, request }) {
     const app = await dbOne(env, `SELECT * FROM applications WHERE id = ?`, [m.application_id]);
     if (!app) return fail('application_missing', '关联申请不存在', 404);
 
-    const reasonV = normReason(body.reason, '拒绝原因');
+    const reasonV = normReason(body.reason, 'label_reject_reason');
     if (!reasonV.ok) return fail('invalid_reason', reasonV.message);
 
     const now = nowIso();
@@ -573,7 +575,7 @@ async function route({ env, method, segs, url, actor, ipHash, request }) {
       ipHash,
     });
 
-    const mail = modificationRejected(env, { reference: m.reference, ign: app.ign, reason: reasonV.value });
+    const mail = modificationRejected(env, { reference: m.reference, ign: app.ign, reason: reasonV.value, locale: m.locale || app.locale });
     const sent = await sendMail(env, { to: app.email_norm, subject: mail.subject, text: mail.text, html: mail.html, template: 'modificationRejected' });
 
     return ok({ status: 'rejected', applicationUnchanged: true, email: { status: sent.status } });

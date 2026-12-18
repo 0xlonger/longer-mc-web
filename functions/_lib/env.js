@@ -109,7 +109,7 @@ export function turnstileSiteKey(env) {
 
 /**
  * 重复冲突的提示粒度：
- *   generic  （默认）统一返回「你填写的信息与已有记录冲突」，不区分字段、不返回对方编号
+ *   generic  （默认）统一返回「您填写的信息与已有记录冲突」，不区分字段、不返回对方编号
  *   detailed 按字段返回 duplicate_ign / duplicate_qq / ... 并带上对方申请编号
  *
  * 为什么默认 generic：申请接口只需要一个邮箱验证码就能调用，

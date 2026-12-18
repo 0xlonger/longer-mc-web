@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{embed.meta.title}}</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="{{canonical}}">
+  {{hreflang}}
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#171615">
+
+  <link rel="icon" href="/icon.jpg" type="image/jpeg">
+  <link rel="preload" href="/assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- 统一使用站点自身的样式表，不再维护第二套设计 -->
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- 随机 Hero：配置与首页共用 /js/heroes.js -->
+  <script src="/js/heroes.js"></script>
+
+  <!-- 嵌入卡专属：只有「iframe 场景收敛」这一点点差异 -->
+  <style>
+    html, body { background: transparent; }
+    body.page-embed {
+      margin: 0;
+      padding: 0 0 4px;
+      color-scheme: dark;
+      padding-bottom: 0;            /* 覆盖移动端给快捷栏预留的底部留白 */
+      background-attachment: initial;
+    }
+    .page-embed .embed-card {
+      background: var(--bg);
+      border: 2px solid #171615;
+      box-shadow: 0 18px 40px -30px #000;
+      overflow: hidden;
+    }
+    .page-embed .announce-inner { padding: 9px 20px; gap: 10px; }
+    .page-embed .hero { min-height: 0; padding: 76px 0 44px; }
+    .page-embed .hero-inner { padding: 0 22px; }
+    .page-embed .hero h1 { font-size: clamp(30px, 6vw, 46px); }
+    .page-embed .hero-lede { font-size: 14px; max-width: 58ch; }
+    .page-embed .ip-card { margin-top: 20px; }
+    .page-embed .hero-actions { margin-top: 20px; gap: 12px; }
+    .page-embed .hero-live { margin-top: 20px; }
+    .page-embed .section { max-width: 100%; padding: 26px 22px 30px; }
+    .page-embed .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .page-embed .banner { padding: 44px 22px; }
+    .page-embed .banner-inner { max-width: 100%; }
+    .page-embed .banner h2 { font-size: clamp(22px, 4.4vw, 34px); }
+    .page-embed .banner p { font-size: 13.5px; }
+    .page-embed .banner-actions { margin-top: 20px; gap: 10px; }
+    .page-embed .banner-ip { font-size: 13px; padding: 10px 14px; }
+
+    @media (max-width: 560px) {
+      .page-embed .hero { padding: 62px 0 34px; }
+      .page-embed .section { padding: 20px 16px 24px; }
+      .page-embed .banner { padding: 34px 16px; }
+      .page-embed .stat-grid { grid-template-columns: 1fr; }
+      .page-embed .hero-actions .btn { width: 100%; justify-content: center; }
+      .page-embed .ip-card { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body class="page-embed">
+  <div class="embed-card">
+
+    <!-- ================= 非营利声明条 ================= -->
+    <div class="announce" role="note" aria-label="{{home.announce.label}}">
+      <div class="announce-inner">
+        <span class="announce-badge">{{home.announce.badge}}</span>
+        <p>{{embed.announce.text}}<a href="https://mc.longer.xin/#nonprofit" target="_blank" rel="noopener">{{embed.announce.link}}</a></p>
+      </div>
+    </div>
+
+    <!-- ================= Hero（随机背景与标语） ================= -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-brand" lang="en">LONGERMC</span>
+            <span class="eyebrow-div" aria-hidden="true"></span>
+            <span lang="en">JAVA EDITION · {{site.version}}</span>
+          </div>
+
+          <h1><span id="heroTitle">LongerMC</span><br><span class="hl" id="heroSubtitle">{{home.hero.subtitle}}</span></h1>
+          <!-- 紧跟 h1 同步执行：随机背景与标语在首帧前就位，不会闪默认文案 -->
+          <script src="/js/hero.js"></script>
+
+          <p class="hero-lede">{{embed.desc}}</p>
+
+          <div class="ip-card">
+            <span class="ip-icon" aria-hidden="true">
+              <svg class="icon"><use href="/assets/images/icons/icons.svg#i-signal"/></svg>
+            </span>
+            <span class="ip-body">
+              <span class="ip-label" lang="en">SERVER ADDRESS</span>
+              <code class="ip-value" data-copy-text>{{site.ip}}</code>
+            </span>
+            <button class="ip-copy" type="button"
+                    data-copy="{{site.ip}}"
+                    data-copy-done="{{js.copy.done}}"
+                    data-copy-fail="{{js.copy.fail}}"
+                    aria-label="{{a11y.copyIp}}">
+              <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
+              <span data-copy-label>{{js.copyLabel}}</span>
+            </button>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-lg" href="https://mc.longer.xin/whitelist/" target="_blank" rel="noopener">
+              {{home.hero.ctaJoin}}
+              <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-arrow"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="https://mc.longer.xin/" target="_blank" rel="noopener">{{embed.serverSite}}</a>
+            <a class="hero-quiet-link" href="https://mc.longer.xin/#status" target="_blank" rel="noopener">{{nav.statusShort}}</a>
+          </div>
+
+          <div class="hero-live" aria-live="polite">
+            <span class="dot" id="heroDot" aria-hidden="true"></span>
+            <span id="heroState">{{status.connecting}}</span>
+            <span class="live-sep" aria-hidden="true"></span>
+            <span class="live-count"><b id="heroOnline">--</b> {{home.hero.playersOnline}}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 服务器状态（与首页同一套组件） ================= -->
+    <section class="section">
+      <div class="console">
+        <div class="server-entry">
+          <div class="server-icon">
+            <img src="/icon.jpg" alt="" width="60" height="60" loading="lazy" decoding="async">
+          </div>
+          <div class="server-meta">
+            <div class="server-name">
+              LongerMC
+              <span class="version-pill">{{site.version}}</span>
+              <span class="edition-pill" lang="en">JAVA</span>
+            </div>
+            <p class="server-motd" id="statMotd">{{home.status.motd}}</p>
+            <div class="server-addr">
+              <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-signal"/></svg>
+              <code>{{site.ip}}</code>
+            </div>
+          </div>
+          <div class="server-side">
+            <div class="server-state" aria-live="polite">
+              <span class="dot" id="statusDot" aria-hidden="true"></span>
+              <span id="statState">{{status.checking}}</span>
+            </div>
+            <div class="ping-bars" id="pingBars" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="server-tools">
+              <span class="console-updated" id="statUpdated">{{home.status.waiting}}</span>
+              <button class="icon-btn" id="refreshStatus" type="button"
+                      aria-label="{{a11y.refreshStatus}}" title="{{a11y.refresh}}">
+                <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-refresh"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="stat-top">
+              <span class="stat-label">{{home.status.players}}</span>
+              <span class="stat-index">01</span>
+            </div>
+            <div class="stat-value" id="statPlayer" aria-live="polite">--</div>
+            <div class="stat-note">{{home.status.realtime}}</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-top">
+              <span class="stat-label">{{home.status.version}}</span>
+              <span class="stat-index">02</span>
+            </div>
+            <div class="stat-value" id="statVersion">Java {{site.version}}</div>
+            <div class="stat-note">{{home.status.vanillaCore}}</div>
+          </div>
+
+          <button class="stat stat-copy" type="button"
+                  data-copy="{{site.ip}}"
+                  data-copy-done="{{js.copy.done}}"
+                  data-copy-fail="{{js.copy.fail}}"
+                  aria-label="{{a11y.copyIp}}">
+            <span class="stat-top">
+              <span class="stat-label">{{home.status.address}}</span>
+              <span class="stat-index">03</span>
+            </span>
+            <span class="stat-value stat-value--ip"><code>{{site.ip}}</code></span>
+            <span class="stat-note" data-copy-label>{{home.status.clickCopy}}</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 加入横幅 ================= -->
+    <section class="banner">
+      <div class="banner-inner">
+        <div class="kicker" lang="en">READY TO PLAY</div>
+        <h2>{{home.banner.h2}}</h2>
+        <p>{{home.banner.lede}}</p>
+        <div class="banner-actions">
+          <code class="banner-ip">{{site.ip}}</code>
+          <button class="btn btn-lg" type="button"
+                  data-copy="{{site.ip}}"
+                  data-copy-done="{{js.copy.doneLauncher}}"
+                  data-copy-fail="{{js.copy.fail}}">
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
+            <span data-copy-label>{{js.copyIpLabel}}</span>
+          </button>
+          <a class="btn btn-ghost btn-lg" href="https://mc.longer.xin/whitelist/" target="_blank" rel="noopener">{{home.banner.cta}}</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="sr-only" id="copyAnnouncer" aria-live="polite"></div>
+
+  <!-- 与首页完全相同的脚本：状态轮询、复制交互都复用，不再重复实现 -->
+  <script src="/js/status.js" defer></script>
+  <script src="/js/main.js" defer></script>
+
+  <!-- 嵌入卡唯一专属行为：把自身高度上报给父页面，嵌入方无需写 CSS -->
+  <script>
+  (function () {
+    'use strict';
+    function reportHeight() {
+      var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      try { window.parent.postMessage({ type: 'lmc-embed-height', height: h }, '*'); } catch (e) {}
+    }
+    window.addEventListener('load', reportHeight);
+    window.addEventListener('resize', reportHeight);
+    if (window.ResizeObserver) new ResizeObserver(reportHeight).observe(document.body);
+    // 刚加载时多报几次，兼容父页面监听器晚挂的情况
+    [0, 100, 500, 1500, 3000].forEach(function (ms) { setTimeout(reportHeight, ms); });
+  })();
+  </script>
+</body>
+</html>

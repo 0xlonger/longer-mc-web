@@ -9,7 +9,7 @@
    ============================================================ */
 
 import { clientIp, fail, ok, readJson, sameOriginStrict, str } from '../../_lib/http.js';
-import { FACTOR_LABEL, normCode, normDiscord, normEmail, normIgn, normQq, normReason } from '../../_lib/validation.js';
+import { normCode, normDiscord, normEmail, normIgn, normQq, normReason } from '../../_lib/validation.js';
 import { consumeCode, consumeTicket, failTicketAttempt, readTicket } from '../../_lib/codes.js';
 import { buckets, hit } from '../../_lib/ratelimit.js';
 import { verifyTurnstile } from '../../_lib/turnstile.js';
@@ -18,43 +18,46 @@ import { duplicateHintMode, isProduction, pepper } from '../../_lib/env.js';
 import { audit, ipFingerprint } from '../../_lib/audit.js';
 import { dbOne, dbRun, nowIso, uniqueRef } from '../../_lib/db.js';
 import { sendMail } from '../../_lib/email.js';
-import { genericDuplicateMessage, modificationSubmitted } from '../../_lib/templates.js';
+import { CHANGE_LABELS, genericDuplicateMessage, modificationSubmitted } from '../../_lib/templates.js';
+import { factorLabel, msg, requestLocale } from '../../_lib/messages.js';
 
 const ACTIVE = "('pending_review','approved')";
 
 export async function onRequestPost(context) {
   const { request, env } = context;
 
-  if (!sameOriginStrict(request)) return fail('bad_origin', '来源校验失败', 403);
+  if (!sameOriginStrict(request)) return fail('bad_origin', msg(requestLocale(request, null), 'bad_origin'), 403);
 
   const body = await readJson(request);
-  if (!body) return fail('bad_request', '请求格式错误');
+  // 页面语言：写进修改申请，之后审核结果邮件与提示文案都按它
+  const locale = requestLocale(request, body);
+  if (!body) return fail('bad_request', msg(locale, 'bad_request'));
 
   const p = pepper(env);
   if (p.devFallback && isProduction(request, env)) {
-    return fail('server_misconfigured', '服务端缺少 CODE_PEPPER 配置，请联系管理员', 500);
+    return fail('server_misconfigured', msg(locale, 'server_misconfigured'), 500);
   }
 
   const ipHash = await ipFingerprint(env, clientIp(request), p.value);
   const rl = await hit(env, buckets.modifyIp(ipHash), 12, 600);
-  if (!rl.ok) return fail('rate_limited', '提交过于频繁，请稍后再试', 429);
+  if (!rl.ok) return fail('rate_limited', msg(locale, 'rate_limited_apply'), 429);
 
   // 先读取票据（不作废），全部校验通过后再作废
   const ticket = await readTicket(env, str(body.ticket, 64), 'modify', false);
-  if (!ticket) return fail('ticket_invalid', '邮箱验证已失效，请重新完成邮箱验证', 401);
+  if (!ticket) return fail('ticket_invalid', msg(locale, 'ticket_invalid'), 401);
 
   // 业务校验失败也计次，防止用一张票据反复探测
   const deny = async (code, message, status = 400, extra = undefined) => {
     const r = await failTicketAttempt(env, ticket);
     if (!r.ok) {
-      return fail('ticket_invalid', '尝试次数过多，邮箱验证已失效，请重新完成邮箱验证', 401);
+      return fail('ticket_invalid', msg(locale, 'ticket_attempts'), 401);
     }
     return fail(code, message, status, extra);
   };
 
   const app = await dbOne(env, `SELECT * FROM applications WHERE id = ?`, [ticket.application_id]);
-  if (!app) return fail('not_found', '未找到对应的申请记录', 404);
-  if (app.status === 'rejected') return deny('not_modifiable', '该申请已被拒绝，无法修改', 403);
+  if (!app) return fail('not_found', msg(locale, 'not_found_record'), 404);
+  if (app.status === 'rejected') return deny('not_modifiable', msg(locale, 'not_modifiable'), 403);
 
   /**
    * 辅助验证锁定：本次用哪一项完成验证，该项就不能改。
@@ -67,36 +70,22 @@ export async function onRequestPost(context) {
   const wantIgn = String(body.newIgn || '').trim() !== '';
   const wantQq = String(body.newQq || '').trim() !== '' || isTrue(body.clearQq);
   const wantDiscord = String(body.newDiscord || '').trim() !== '' || isTrue(body.clearDiscord);
-  const lockedLabel = FACTOR_LABEL[locked] || locked;
+  const lockedLabel = factorLabel(locale, locked);
 
   if (locked && locked === 'ign' && wantIgn) {
-    return deny(
-      'factor_locked',
-      `你本次使用「${lockedLabel}」完成验证，因此不能修改${lockedLabel}。请返回上一步，改用 QQ 或 Discord 作为辅助验证方式。`,
-      403,
-      { lockedFactor: locked }
-    );
+    return deny('factor_locked', msg(locale, 'factor_locked', { factor: lockedLabel }), 403, { lockedFactor: locked });
   }
   if (locked && locked === 'qq' && wantQq) {
-    return deny(
-      'factor_locked',
-      `你本次使用「${lockedLabel}」完成验证，因此不能修改${lockedLabel}。请返回上一步，改用游戏 ID 或 Discord 作为辅助验证方式。`,
-      403,
-      { lockedFactor: locked }
-    );
+    return deny('factor_locked', msg(locale, 'factor_locked', { factor: lockedLabel }), 403, { lockedFactor: locked });
   }
   if (locked && locked === 'discord' && wantDiscord) {
-    return deny(
-      'factor_locked',
-      `你本次使用「${lockedLabel}」完成验证，因此不能修改${lockedLabel}。请返回上一步，改用游戏 ID 或 QQ 作为辅助验证方式。`,
-      403,
-      { lockedFactor: locked }
-    );
+    return deny('factor_locked', msg(locale, 'factor_locked', { factor: lockedLabel }), 403, { lockedFactor: locked });
   }
 
   // 黑名单（修改同样校验）
   const bl = await checkBlacklist(env, app.email_norm);
-  if (bl.blocked) return deny('blacklisted_email', bl.reason || '该邮箱已被限制', 403);
+  // 回显后台填写的具体原因（用户明确要求；英文页可能看到中文原因，属有意取舍）
+  if (bl.blocked) return deny('blacklisted_email', bl.reason || msg(locale, 'blacklisted'), 403);
 
   const hasNewIgn = String(body.newIgn || '').trim() !== '';
   const hasNewQq = String(body.newQq || '').trim() !== '';
@@ -115,27 +104,27 @@ export async function onRequestPost(context) {
   const clearQq = isTrue(body.clearQq);
   const clearDiscord = isTrue(body.clearDiscord);
 
-  if (hasNewQq && clearQq) return deny('bad_request', 'QQ 号不能同时填写新值并勾选「清空」');
-  if (hasNewDiscord && clearDiscord) return deny('bad_request', 'Discord 不能同时填写新值并勾选「清空」');
+  if (hasNewQq && clearQq) return deny('bad_request', msg(locale, 'conflict_qq_clear'));
+  if (hasNewDiscord && clearDiscord) return deny('bad_request', msg(locale, 'conflict_discord_clear'));
 
   let newIgn = null; // null = 不修改
   let newQq = null;
   let newDiscord = null;
 
   if (hasNewIgn) {
-    const v = normIgn(body.newIgn);
+    const v = normIgn(body.newIgn, locale);
     if (!v.ok) return deny('invalid_ign', v.message);
     newIgn = v.value;
   }
   if (hasNewQq) {
-    const v = normQq(body.newQq);
+    const v = normQq(body.newQq, locale);
     if (!v.ok) return deny('invalid_qq', v.message);
     newQq = v.value;
   } else if (clearQq) {
     newQq = ''; // 空串 = 清空
   }
   if (hasNewDiscord) {
-    const v = normDiscord(body.newDiscord);
+    const v = normDiscord(body.newDiscord, locale);
     if (!v.ok) return deny('invalid_discord', v.message);
     newDiscord = v.value;
   } else if (clearDiscord) {
@@ -146,14 +135,14 @@ export async function onRequestPost(context) {
   const finalQqPreview = newQq === null ? app.qq || '' : newQq;
   const finalDiscordPreview = newDiscord === null ? app.discord || '' : newDiscord;
   if (!finalQqPreview && !finalDiscordPreview) {
-    return deny('contact_required', 'QQ 与 Discord 不能同时为空，请至少保留一个联系方式');
+    return deny('contact_required', msg(locale, 'contact_required_modify'));
   }
 
   // 冲突提示（提前定义：更换邮箱的查重也要用）
   const hintMode = duplicateHintMode(env);
   const dupFail = (field, message, reference) => {
     if (hintMode === 'detailed') return deny('duplicate_' + field, message, 409, { reference });
-    return deny('duplicate_field', genericDuplicateMessage(env), 409);
+    return deny('duplicate_field', genericDuplicateMessage(env, locale), 409);
   };
 
   /**
@@ -169,24 +158,24 @@ export async function onRequestPost(context) {
   let pendingNewEmailCode = '';// 待消耗的新邮箱验证码
 
   if (wantEmail) {
-    const ev = normEmail(body.newEmail);
+    const ev = normEmail(body.newEmail, locale);
     if (!ev.ok) return deny('invalid_email', ev.message);
     if (ev.value === String(app.email_norm).toLowerCase()) {
-      return deny('no_change', '新邮箱与当前绑定的邮箱相同，无需修改');
+      return deny('no_change', msg(locale, 'same_email'));
     }
 
-    const codeV2 = normCode(body.newEmailCode);
-    if (!codeV2.ok) return deny('invalid_code', '请先完成新邮箱的验证码验证');
+    const codeV2 = normCode(body.newEmailCode, locale);
+    if (!codeV2.ok) return deny('invalid_code', msg(locale, 'invalid_new_email_code'));
 
     const blNew = await checkBlacklist(env, ev.value);
-    if (blNew.blocked) return deny('blacklisted_email', blNew.reason || '该邮箱不可用于白名单', 403);
+    if (blNew.blocked) return deny('blacklisted_email', blNew.reason || msg(locale, 'blacklisted_new'), 403);
 
     const dupEmail = await dbOne(
       env,
       `SELECT reference FROM applications WHERE email_norm = ? AND id != ? AND status IN ${ACTIVE} LIMIT 1`,
       [ev.value, app.id]
     );
-    if (dupEmail) return dupFail('email', '该邮箱已被其它待审核或已通过的申请使用', dupEmail.reference);
+    if (dupEmail) return dupFail('email', msg(locale, 'duplicate_email_other'), dupEmail.reference);
 
     /**
      * 注意：这里**不立刻消耗**新邮箱的验证码，只暂存。
@@ -198,7 +187,7 @@ export async function onRequestPost(context) {
     pendingNewEmailCode = codeV2.value;
   }
 
-  const reasonV = normReason(body.reason, '修改理由');
+  const reasonV = normReason(body.reason, 'label_reason', locale);
   if (!reasonV.ok) return deny('invalid_reason', reasonV.message);
 
   const emailChanged = !!pendingNewEmail;
@@ -207,7 +196,7 @@ export async function onRequestPost(context) {
   const discordChanged = newDiscord !== null && newDiscord !== (app.discord || '');
 
   if (!ignChanged && !qqChanged && !discordChanged && !emailChanged) {
-    return deny('no_change', '没有检测到任何变更。可修改 QQ / Discord / 游戏 ID / 绑定邮箱，或勾选「清空」后再提交', 400);
+    return deny('no_change', msg(locale, 'no_change'), 400);
   }
 
   /**
@@ -215,20 +204,20 @@ export async function onRequestPost(context) {
    * AGENTS.md 约定「任何业务校验失败都要计次」，否则攻击者可以拿一张票据
    * 反复提交、拿返回值做字段探测（只要每次都故意不勾人机验证）。
    */
-  const ts = await verifyTurnstile(env, request, str(body.turnstileToken, 4096));
-  if (!ts.ok) return deny(ts.error || 'turnstile_failed', ts.message || '人机验证未通过', 400);
+  const ts = await verifyTurnstile(env, request, str(body.turnstileToken, 4096), locale);
+  if (!ts.ok) return deny(ts.error || 'turnstile_failed', ts.message || msg(locale, 'ts_failed'), 400);
 
   if (newIgn) {
     const dup = await dbOne(env, `SELECT reference FROM applications WHERE ign_norm = ? AND id != ? AND status IN ${ACTIVE} LIMIT 1`, [newIgn.toLowerCase(), app.id]);
-    if (dup) return dupFail('ign', '该游戏 ID 已被其它待审核或已通过的申请占用', dup.reference);
+    if (dup) return dupFail('ign', msg(locale, 'duplicate_ign_other'), dup.reference);
   }
   if (newQq) {
     const dup = await dbOne(env, `SELECT reference FROM applications WHERE qq_norm = ? AND id != ? AND status IN ${ACTIVE} LIMIT 1`, [newQq, app.id]);
-    if (dup) return dupFail('qq', '该 QQ 号已被其它待审核或已通过的申请占用', dup.reference);
+    if (dup) return dupFail('qq', msg(locale, 'duplicate_qq_other'), dup.reference);
   }
   if (newDiscord) {
     const dup = await dbOne(env, `SELECT reference FROM applications WHERE discord_norm = ? AND id != ? AND status IN ${ACTIVE} LIMIT 1`, [newDiscord.toLowerCase(), app.id]);
-    if (dup) return dupFail('discord', '该 Discord 已被其它待审核或已通过的申请占用', dup.reference);
+    if (dup) return dupFail('discord', msg(locale, 'duplicate_discord_other'), dup.reference);
   }
 
   /**
@@ -240,6 +229,7 @@ export async function onRequestPost(context) {
       emailNorm: pendingNewEmail,
       purpose: 'change_email',
       code: pendingNewEmailCode,
+      locale,
     });
     /**
      * 这里必须走 deny() 而不是 fail()：
@@ -260,8 +250,8 @@ export async function onRequestPost(context) {
       (reference, application_id, email_norm, prev_qq, prev_discord, prev_ign,
        new_qq, new_discord, new_ign, ign_changed, reason, verify_factor,
        prev_email, new_email, email_changed,
-       email_verified_at, turnstile_ok, status, request_ip_hash, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending_review', ?, ?, ?)`,
+       email_verified_at, turnstile_ok, status, request_ip_hash, created_at, updated_at, locale)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending_review', ?, ?, ?, ?)`,
     [
       reference,
       app.id,
@@ -283,6 +273,7 @@ export async function onRequestPost(context) {
       ipHash,
       now,
       now,
+      locale,
     ]
   );
 
@@ -299,13 +290,14 @@ export async function onRequestPost(context) {
     ipHash,
   });
 
+  const LBL = CHANGE_LABELS[locale];
   const changes = [];
-  if (emailChanged) changes.push({ label: '绑定邮箱', prev: app.email_norm, next: newEmail });
-  if (ignChanged) changes.push({ label: '游戏 ID', prev: app.ign, next: newIgn });
-  if (qqChanged) changes.push({ label: 'QQ', prev: app.qq || '', next: newQq === '' ? '（清空）' : newQq });
-  if (discordChanged) changes.push({ label: 'Discord', prev: app.discord || '', next: newDiscord === '' ? '（清空）' : newDiscord });
+  if (emailChanged) changes.push({ label: LBL.email, prev: app.email_norm, next: newEmail });
+  if (ignChanged) changes.push({ label: LBL.ign, prev: app.ign, next: newIgn });
+  if (qqChanged) changes.push({ label: LBL.qq, prev: app.qq || '', next: newQq === '' ? LBL.cleared : newQq });
+  if (discordChanged) changes.push({ label: LBL.discord, prev: app.discord || '', next: newDiscord === '' ? LBL.cleared : newDiscord });
 
-  const mail = modificationSubmitted(env, { reference, ign: app.ign, changes });
+  const mail = modificationSubmitted(env, { reference, ign: app.ign, changes, locale });
   /**
    * 提交确认信的收件人：
    * 换绑邮箱的常见原因就是旧邮箱停用，只发旧邮箱的话用户根本收不到。
@@ -322,7 +314,7 @@ export async function onRequestPost(context) {
     status: 'pending_review',
     lockedFactor: locked || '',
     emailChanged: emailChanged,
-    message: '修改申请已提交，等待人工审核。审核通过前当前白名单信息保持不变。',
+    message: msg(locale, 'modify_ok'),
     changes: changes.map((c) => ({ label: c.label, from: c.prev || '', to: c.next || '' })),
   });
 }

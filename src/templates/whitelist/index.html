@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" data-theme="dark" data-theme-pref="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>{{wlhome.meta.title}}</title>
+  <meta name="description" content="{{wlhome.meta.description}}" />
+  <meta name="author" content="LongerMC" />
+  <meta name="theme-color" content="#171615" />
+  <link rel="canonical" href="{{canonical}}" />
+  {{hreflang}}<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LongerMC" />
+  <meta property="og:title" content="{{wlhome.meta.title}}" />
+  <meta property="og:description" content="{{wlhome.meta.ogDescription}}" />
+  <meta property="og:url" content="{{canonical}}" />
+  {{ogLocale}}<link rel="alternate" type="application/rss+xml" title="{{index.meta.feedTitle}}" href="https://mc.longer.xin{{prefix}}/feed.xml" />
+
+  <link rel="icon" href="/icon.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="/icon.jpg" />
+
+  <link rel="preload" href="/assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/whitelist.css" />
+
+  <script>
+    /* 主题初始化：首次访问默认深色；可选 浅色 / 跟随系统 / 深色
+       在首次绘制前完成，避免闪屏；实际外观写入 data-theme，用户偏好写入 data-theme-pref */
+    document.documentElement.classList.add('js');
+    (function () {
+      var root = document.documentElement, pref = 'dark';
+      try {
+        var saved = localStorage.getItem('lmc-theme');
+        if (saved === 'light' || saved === 'system' || saved === 'dark') pref = saved;
+      } catch (e) {}
+      var dark = pref === 'dark' || (pref === 'system' &&
+        window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      root.setAttribute('data-theme-pref', pref);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#171615' : '#f4efe9');
+    })();
+  </script>
+</head>
+<body data-section="whitelist">
+  <script src="/js/icons.js"></script>
+  <div id="nav-root"></div>
+
+  <main id="main" class="wl-page">
+    <div class="wl-wrap">
+      <header class="wl-head">
+        <div class="wl-kicker" lang="en">WHITELIST</div>
+        <h1 class="wl-title">{{wlhome.h1}}</h1>
+        <p class="wl-sub">
+          {{wlhome.lede}}</p>
+      </header>
+
+      <div class="wl-entries">
+        <a class="wl-entry" href="/whitelist/apply/">
+          <span class="wl-entry-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-shield"/></svg></span>
+          <h3>{{wlhome.e1.title}}</h3>
+          <p>{{wlhome.e1.desc}}</p>
+          <span class="wl-entry-go">{{wlhome.e1.go}}</span>
+        </a>
+
+        <a class="wl-entry" href="/whitelist/inquire/">
+          <span class="wl-entry-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-search"/></svg></span>
+          <h3>{{wlhome.e2.title}}</h3>
+          <p>{{wlhome.e2.desc}}</p>
+          <span class="wl-entry-go">{{wlhome.e2.go}}</span>
+        </a>
+
+        <a class="wl-entry" href="/whitelist/modify/">
+          <span class="wl-entry-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-edit"/></svg></span>
+          <h3>{{wlhome.e3.title}}</h3>
+          <p>{{wlhome.e3.desc}}</p>
+          <span class="wl-entry-go">{{wlhome.e3.go}}</span>
+        </a>
+      </div>
+
+      <section class="wl-card" style="margin-top:22px;">
+        <h2>{{wlhome.notice.title}}</h2>
+        <p class="wl-hint">{{wlhome.notice.lede}}</p>
+        <ul style="margin:0;padding-left:20px;color:var(--text-2);font-size:14px;line-height:1.9;">
+          {{wlhome.notice.li1}}{{wlhome.notice.li2}}{{wlhome.notice.li3}}{{wlhome.notice.li4}}</ul>
+        <p class="wl-note">
+          {{wlhome.notice.note}}</p>
+      </section>
+
+      <p class="wl-footer-nav">
+        <a href="/">{{wl.common.backHome}}</a>
+      </p>
+
+      <!-- 网页通道不可用时的「全人工白名单」入口（内容由 js/whitelist.js 按后端配置渲染） -->
+      <section class="wl-card wl-fallback" data-fallback hidden></section>
+    </div>
+</main>
+
+  <div id="footer-root"></div>
+
+  <script src="/js/nav.js" defer></script>
+  <script src="/js/footer.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/status.js" defer></script>
+  <script src="/js/whitelist.js" defer></script>
+</body>
+</html>

@@ -455,7 +455,7 @@
       '<div class="wl-field" style="margin-top:14px;"><label class="wl-label">修改理由</label>' +
       '<div class="wl-alert wl-alert--info">' + esc(m.reason) + '</div></div>' +
       (m.ign_changed
-        ? '<div class="wl-alert wl-alert--warn">游戏 ID 发生变更：审核通过后，你必须到原版服务器手动移除旧 ID 并添加新 ID。</div>'
+        ? '<div class="wl-alert wl-alert--warn">游戏 ID 发生变更：审核通过后，您必须到原版服务器手动移除旧 ID 并添加新 ID。</div>'
         : '') +
       (m.email_changed
         ? '<div class="wl-alert wl-alert--warn">绑定邮箱将变更：请确认新邮箱确实由本人控制（系统已独立验证过新邮箱的验证码）。通过后，通知邮件会发往新邮箱。</div>'

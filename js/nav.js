@@ -1,6 +1,6 @@
 /* ============================================================
    LongerMC · 导航栏片段
-   从 /partials/nav.html 载入，index.html 与 404.html 共用同一份
+   从 /partials/<lang>/nav.html 载入，index.html 与 404.html 共用同一份
    ============================================================ */
 (function () {
   'use strict';
@@ -11,7 +11,11 @@
   var root = document.getElementById('nav-root');
   if (!root) return;
 
-  var pending = fetch('/partials/nav.html')
+  // 片段按语言分目录：/partials/nav.html（英文）· /partials/zh-CN/nav.html（中文）
+  var lang = window.LMC_LANG || 'en';
+  var dir = lang === 'en' ? '' : lang + '/';
+
+  var pending = fetch('/partials/' + dir + 'nav.html')
     .then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.text();

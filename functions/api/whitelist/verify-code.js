@@ -8,13 +8,14 @@
    ============================================================ */
 
 import { clientIp, fail, ok, readJson, sameOriginStrict, str } from '../../_lib/http.js';
-import { FACTOR_LABEL, factorNormKey, normCode, normEmail, normFactor, normFactorValue, normPurpose } from '../../_lib/validation.js';
+import { factorNormKey, normCode, normEmail, normFactor, normFactorValue, normPurpose } from '../../_lib/validation.js';
 import { APPLY_TICKET_TTL_SEC, TICKET_TTL_SEC, consumeCode, issueTicket } from '../../_lib/codes.js';
 import { buckets, hit } from '../../_lib/ratelimit.js';
 import { verifyTurnstile } from '../../_lib/turnstile.js';
 import { isProduction, pepper } from '../../_lib/env.js';
 import { ipFingerprint } from '../../_lib/audit.js';
 import { dbAll, dbOne } from '../../_lib/db.js';
+import { factorLabel, msg, requestLocale } from '../../_lib/messages.js';
 
 /**
  * 「信息不匹配 / 验证码不正确」的统一响应形态。
@@ -28,12 +29,14 @@ import { dbAll, dbOne } from '../../_lib/db.js';
  * 现在：没有有效验证码的人，无论记录是否存在，拿到的都是同一个 400。
  */
 export const NOT_MATCH_CODE = 'code_invalid';
-export const NOT_MATCH_MESSAGE = '验证码不正确或信息不匹配，请确认后重试。';
 export const NOT_MATCH_STATUS = 400;
 
-/** 记录不存在：返回与「验证码不正确」完全同形的响应，且不消耗验证码 */
-function notMatch() {
-  return fail(NOT_MATCH_CODE, NOT_MATCH_MESSAGE, NOT_MATCH_STATUS);
+/**
+ * 记录不存在 / 验证码不正确 / 辅助项对不上：返回完全同形的响应，
+ * 且不消耗验证码。文案也必须是同一句（按当前语言出，但同一语言下只有一句）。
+ */
+function notMatch(locale) {
+  return fail(NOT_MATCH_CODE, msg(locale, 'not_match'), NOT_MATCH_STATUS);
 }
 
 /**
@@ -80,12 +83,13 @@ async function findApplicationByFactor(env, emailNorm, factor, value) {
 export async function onRequestPost(context) {
   const { request, env } = context;
 
-  if (!sameOriginStrict(request)) return fail('bad_origin', '来源校验失败', 403);
+  if (!sameOriginStrict(request)) return fail('bad_origin', msg(requestLocale(request, null), 'bad_origin'), 403);
 
   const body = await readJson(request);
-  if (!body) return fail('bad_request', '请求格式错误');
+  const locale = requestLocale(request, body);
+  if (!body) return fail('bad_request', msg(locale, 'bad_request'));
 
-  const purposeV = normPurpose(body.purpose);
+  const purposeV = normPurpose(body.purpose, locale);
   if (!purposeV.ok) return fail('bad_purpose', purposeV.message);
   const purpose = purposeV.value;
 
@@ -94,14 +98,14 @@ export async function onRequestPost(context) {
    * 不走「换票」这条路。在这里签发只会白产生一张没人用的票据。
    */
   if (purpose === 'change_email') {
-    return fail('bad_purpose', '该用途不需要换取票据，请直接提交修改申请');
+    return fail('bad_purpose', msg(locale, 'bad_purpose_change_email'));
   }
 
-  const emailV = normEmail(body.email);
+  const emailV = normEmail(body.email, locale);
   if (!emailV.ok) return fail('invalid_email', emailV.message);
   const email = emailV.value;
 
-  const codeV = normCode(body.code);
+  const codeV = normCode(body.code, locale);
   if (!codeV.ok) return fail('invalid_code', codeV.message);
 
   let factor = '';
@@ -109,33 +113,33 @@ export async function onRequestPost(context) {
 
   // inquire：只验证邮箱，不再要求填游戏 ID（见 findApplicationByEmail 的说明）
   if (purpose === 'modify') {
-    const f = normFactor(body.factor);
+    const f = normFactor(body.factor, locale);
     if (!f.ok) return fail('invalid_factor', f.message);
-    const fv = normFactorValue(f.value, body.factorValue !== undefined ? body.factorValue : body.ign);
+    const fv = normFactorValue(f.value, body.factorValue !== undefined ? body.factorValue : body.ign, locale);
     if (!fv.ok) return fail('invalid_factor_value', fv.message);
     factor = f.value;
     factorValue = fv.value;
   }
 
-  const ts = await verifyTurnstile(env, request, str(body.turnstileToken, 4096));
-  if (!ts.ok) return fail(ts.error || 'turnstile_failed', ts.message || '人机验证未通过', 400);
+  const ts = await verifyTurnstile(env, request, str(body.turnstileToken, 4096), locale);
+  if (!ts.ok) return fail(ts.error || 'turnstile_failed', ts.message || msg(locale, 'ts_failed'), 400);
 
   const p = pepper(env);
   if (p.devFallback && isProduction(request, env)) {
-    return fail('server_misconfigured', '服务端缺少 CODE_PEPPER 配置，请联系管理员', 500);
+    return fail('server_misconfigured', msg(locale, 'server_misconfigured'), 500);
   }
 
   const ipHash = await ipFingerprint(env, clientIp(request), p.value);
   const emailHash = await ipFingerprint(env, `e:${email}`, p.value);
 
   const rlEmail = await hit(env, buckets.verify(emailHash, purpose), 12, 600);
-  if (!rlEmail.ok) return fail('rate_limited', '验证尝试过于频繁，请稍后再试', 429);
+  if (!rlEmail.ok) return fail('rate_limited', msg(locale, 'rate_limited_verify'), 429);
   const rlIp = await hit(env, buckets.verifyIp(ipHash), 40, 600);
-  if (!rlIp.ok) return fail('rate_limited', '请求过于频繁，请稍后再试', 429);
+  if (!rlIp.ok) return fail('rate_limited', msg(locale, 'rate_limited'), 429);
 
   /* ---------------- apply：只验证邮箱，票据用于提交申请 ---------------- */
   if (purpose === 'apply') {
-    const verified = await consumeCode(env, { emailNorm: email, purpose, code: codeV.value });
+    const verified = await consumeCode(env, { emailNorm: email, purpose, code: codeV.value, locale });
     if (!verified.ok) return fail(verified.code, verified.message, 400, { remaining: verified.remaining });
 
     const ticket = await issueTicket(env, {
@@ -156,7 +160,7 @@ export async function onRequestPost(context) {
     purpose === 'modify'
       ? await findApplicationByFactor(env, email, factor, factorValue)
       : await findApplicationByEmail(env, email);
-  if (!app) return notMatch();
+  if (!app) return notMatch(locale);
 
   /**
    * 下面这些「记录存在但状态不允许」的判断，必须放在 consumeCode **之后**。
@@ -178,12 +182,12 @@ export async function onRequestPost(context) {
    *
    * 代价：用户看不到「还剩几次」的提示。这是防枚举该付的成本。
    */
-  const verdict = await consumeCode(env, { emailNorm: email, purpose, code: codeV.value });
-  if (!verdict.ok) return notMatch();
+  const verdict = await consumeCode(env, { emailNorm: email, purpose, code: codeV.value, locale });
+  if (!verdict.ok) return notMatch(locale);
 
   if (purpose === 'modify') {
     if (app.status === 'rejected') {
-      return fail('not_modifiable', '该申请已被拒绝，无法修改；请重新提交申请', 403);
+      return fail('not_modifiable', msg(locale, 'not_modifiable'), 403);
     }
     const pending = await dbOne(
       env,
@@ -192,7 +196,7 @@ export async function onRequestPost(context) {
       [app.id]
     );
     if (pending) {
-      return fail('pending_exists', `你已有一个待审核的修改申请（${pending.reference}），请等待审核结果`, 409, {
+      return fail('pending_exists', msg(locale, 'pending_exists', { reference: pending.reference }), 409, {
         reference: pending.reference,
       });
     }
@@ -219,7 +223,8 @@ export async function onRequestPost(context) {
     expiresIn: TICKET_TTL_SEC,
     // 本次验证所用的因子；该项本次不可修改，要改请换另一项验证
     lockedFactor: factor,
-    lockedFactorLabel: FACTOR_LABEL[factor] || factor,
+    // 后端按页面语言出一份可读名，前端另有本地文案（两边一致即可）
+    lockedFactorLabel: factorLabel(locale, factor),
     // 供前端判断「还有哪些项可以作为下次验证的身份凭证」
     boundFactors: {
       ign: !!app.ign,

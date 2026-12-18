@@ -6,10 +6,15 @@
 (function () {
   'use strict';
 
+  /* 界面文案统一走语言包（构建时把当前语言词条内联进页面） */
+  function T(key, vars) { return window.LMC_T ? window.LMC_T(key, vars) : key; }
+
   // 导航、页脚由片段异步注入，等它们就位后再初始化
   lmcReady(function () {
 
     var SERVER_IP = 'play.mc.longer.xin';
+    // 在线玩家名单最多渲染多少个（超出时计数文案显示「前 X / 共 N」）
+    var PLAYER_LIST_LIMIT = 60;
     var API = 'https://api.mcsrvstat.us/3/' + SERVER_IP;
     var REFRESH_MS = 60000;   // 刷新间隔
     var TIMEOUT_MS = 12000;   // 单次请求超时
@@ -74,15 +79,15 @@
       if (el.navDot) el.navDot.className = 'dot' + (kind ? ' ' + kind : '');
 
       if (el.heroState) {
-        el.heroState.textContent = kind === 'on' ? '服务器在线'
-          : kind === 'off' ? '服务器离线'
-          : '正在连接服务器…';
+        el.heroState.textContent = kind === 'on' ? T('js.state.serverOnline')
+          : kind === 'off' ? T('js.state.serverOffline')
+          : T('status.connecting');
       }
 
       if (el.navState) {
-        el.navState.textContent = kind === 'on' ? '在线'
-          : kind === 'off' ? '离线'
-          : '检测中';
+        el.navState.textContent = kind === 'on' ? T('js.state.online')
+          : kind === 'off' ? T('js.state.offline')
+          : T('status.checking');
       }
     }
 
@@ -104,21 +109,21 @@
     }
 
     function renderUnknown() {
-      setState('', '检测中');
+      setState('', T('status.checking'));
       if (el.player) el.player.textContent = '--';
       setHeroPlayers(0, 0);
       if (el.heroOnline) el.heroOnline.textContent = '--';
       if (el.panel) el.panel.hidden = true;
-      setUpdated('同步失败，稍后重试', true);
+      setUpdated(T('js.state.syncFailed'), true);
     }
 
     function renderOffline() {
       hasResult = true;
-      setState('off', '离线');
+      setState('off', T('js.state.offline'));
       if (el.player) el.player.textContent = '0';
       setHeroPlayers(0, 0);
       if (el.panel) el.panel.hidden = true;
-      setUpdated('更新于 ' + timeText());
+      setUpdated(T('js.state.updatedAt', { time: timeText() }));
     }
 
     // 玩家名可能是字符串，也可能是 { name, uuid } 对象（API v3）
@@ -133,7 +138,7 @@
 
     function renderOnline(data) {
       hasResult = true;
-      setState('on', '在线');
+      setState('on', T('js.state.online'));
 
       var players = data.players || {};
       var online = Number(players.online) || 0;
@@ -164,7 +169,8 @@
       var names = rawList ? rawList.map(playerName).filter(Boolean) : [];
 
       if (names.length && el.panel && el.list) {
-        el.list.innerHTML = names.slice(0, 60).map(function (name) {
+        var shown = names.slice(0, PLAYER_LIST_LIMIT);
+        el.list.innerHTML = shown.map(function (name) {
           var safe = esc(name);
           var skin = 'https://minotar.net/helm/' + encodeURIComponent(name) + '/40.png';
           return '<span class="player-chip" title="' + safe + '">' +
@@ -176,16 +182,16 @@
         }).join('');
 
         if (el.count) {
-          el.count.textContent = names.length > 60
-            ? '显示前 60 / 共 ' + names.length + ' 人'
-            : '共 ' + names.length + ' 人';
+          el.count.textContent = names.length > PLAYER_LIST_LIMIT
+            ? T('js.state.showing', { shown: shown.length, n: names.length })
+            : T('js.state.total', { n: names.length });
         }
         el.panel.hidden = false;
       } else if (el.panel) {
         el.panel.hidden = true;
       }
 
-      setUpdated('更新于 ' + timeText());
+      setUpdated(T('js.state.updatedAt', { time: timeText() }));
     }
 
     /* ---------- 请求 ---------- */
@@ -193,7 +199,7 @@
       if (loading) return;
       loading = true;
       setRefreshing(true);
-      if (manual) setUpdated('正在同步…');
+      if (manual) setUpdated(T('js.state.syncing'));
 
       var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
       var timeoutId = ctrl ? setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS) : null;
@@ -216,7 +222,7 @@
         .catch(function () {
           // 首次加载失败才提示；之后失败保留上一次的结果，避免闪烁
           if (!hasResult) renderUnknown();
-          else setUpdated('同步失败，稍后重试', true);
+          else setUpdated(T('js.state.syncFailed'), true);
         })
         .then(function () {
           if (timeoutId) clearTimeout(timeoutId);

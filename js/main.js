@@ -5,6 +5,9 @@
 (function () {
   'use strict';
 
+  /* 界面文案统一走语言包（构建时把当前语言词条内联进页面） */
+  function T(key, vars) { return window.LMC_T ? window.LMC_T(key, vars) : key; }
+
   // 导航、页脚由片段异步注入，等它们就位后再初始化
   lmcReady(function () {
 
@@ -63,15 +66,15 @@
 
       var label = el.querySelector('[data-copy-label]');
       var target = label || el.querySelector('[data-copy-text]') || null;
-      var doneText = el.getAttribute('data-copy-done') || '已复制';
-      var failText = el.getAttribute('data-copy-fail') || '复制失败';
+      var doneText = el.getAttribute('data-copy-done') || T('js.copy.done');
+      var failText = el.getAttribute('data-copy-fail') || T('js.copy.fail');
       var original = target ? target.textContent : null;
 
       el.dataset.busy = '1';
 
       copyText(text).then(
-        function () { flash(doneText, true); announce('已复制：' + text); },
-        function () { flash(failText, false); announce('复制失败，请手动选择地址复制'); }
+        function () { flash(doneText, true); announce(T('js.announce.copied', { text: text })); },
+        function () { flash(failText, false); announce(T('js.announce.failed')); }
       );
 
       function flash(message, ok) {

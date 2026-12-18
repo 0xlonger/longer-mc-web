@@ -12,3 +12,28 @@
 /whitelist/inquire   /whitelist/inquire/   301
 /whitelist/modify   /whitelist/modify/   301
 /embed/index.html   /embed/   301
+
+# 多语言（中文版）：与英文版一致的目录 URL 规范化
+# 英文仍占根路径，中文在 /zh-CN/ 前缀下，hreflang 互指，不做自动跳转
+/zh-CN/index.html   /zh-CN/   301
+/zh-CN/whitelist/index.html   /zh-CN/whitelist/   301
+/zh-CN/whitelist/apply/index.html   /zh-CN/whitelist/apply/   301
+/zh-CN/whitelist/inquire/index.html   /zh-CN/whitelist/inquire/   301
+/zh-CN/whitelist/modify/index.html   /zh-CN/whitelist/modify/   301
+/zh-CN/embed/index.html   /zh-CN/embed/   301
+/zh-CN/whitelist   /zh-CN/whitelist/   301
+/zh-CN/whitelist/apply   /zh-CN/whitelist/apply/   301
+/zh-CN/whitelist/inquire   /zh-CN/whitelist/inquire/   301
+/zh-CN/whitelist/modify   /zh-CN/whitelist/modify/   301
+
+# 语言重定向
+/zh   /zh-CN/   301
+/zh/*   /zh-CN/:splat   301
+/cn   /zh-CN/   301
+/cn/*   /zh-CN/:splat   301
+/en   /   301
+/en/*   /:splat   301
+/en-US   /   301
+/en-US/*   /:splat   301
+/us   /   301
+/us/*   /:splat   301

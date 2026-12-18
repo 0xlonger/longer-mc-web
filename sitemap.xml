@@ -1,15 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mc.longer.xin/</loc>
-    <lastmod>2026-11-08</lastmod>
-    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mc.longer.xin/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mc.longer.xin/zh-CN/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mc.longer.xin/" />
+  </url>
+  <url>
+    <loc>https://mc.longer.xin/zh-CN/</loc>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mc.longer.xin/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mc.longer.xin/zh-CN/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mc.longer.xin/" />
   </url>
   <url>
     <loc>https://mc.longer.xin/whitelist/</loc>
-    <lastmod>2026-11-08</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mc.longer.xin/whitelist/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mc.longer.xin/zh-CN/whitelist/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mc.longer.xin/whitelist/" />
+  </url>
+  <url>
+    <loc>https://mc.longer.xin/zh-CN/whitelist/</loc>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mc.longer.xin/whitelist/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://mc.longer.xin/zh-CN/whitelist/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mc.longer.xin/whitelist/" />
   </url>
 </urlset>

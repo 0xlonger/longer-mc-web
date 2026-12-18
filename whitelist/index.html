@@ -1,23 +1,27 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-theme-pref="dark">
+<html lang="en" data-theme="dark" data-theme-pref="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>白名单申请与查询 · LongerMC</title>
-  <meta name="description" content="LongerMC 白名单：在线提交申请、自助查询审核状态、申请修改白名单信息。服务器地址 play.mc.longer.xin，Minecraft Java 1.21.11 原版生存服务器。" />
+  <title>Whitelist Application &amp; Status · LongerMC</title>
+  <meta name="description" content="LongerMC whitelist: apply online, check your review status yourself, and request changes to your whitelist info. Server address play.mc.longer.xin, a vanilla Minecraft Java 1.21.11 survival server." />
   <meta name="author" content="LongerMC" />
   <meta name="theme-color" content="#171615" />
   <link rel="canonical" href="https://mc.longer.xin/whitelist/" />
+  <link rel="alternate" hreflang="en" href="https://mc.longer.xin/whitelist/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://mc.longer.xin/zh-CN/whitelist/" />
+  <link rel="alternate" hreflang="x-default" href="https://mc.longer.xin/whitelist/" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LongerMC" />
-  <meta property="og:title" content="白名单申请与查询 · LongerMC" />
-  <meta property="og:description" content="提交白名单申请 / 查询审核进度 / 申请修改白名单信息" />
+  <meta property="og:title" content="Whitelist Application &amp; Status · LongerMC" />
+  <meta property="og:description" content="Submit a whitelist application / check review progress / request changes to your whitelist info" />
   <meta property="og:url" content="https://mc.longer.xin/whitelist/" />
-
-  <link rel="alternate" type="application/rss+xml" title="LongerMC 站点订阅" href="https://mc.longer.xin/feed.xml" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <link rel="alternate" type="application/rss+xml" title="LongerMC site feed" href="https://mc.longer.xin/feed.xml" />
 
   <link rel="icon" href="/icon.jpg" type="image/jpeg" />
   <link rel="apple-touch-icon" href="/icon.jpg" />
@@ -44,6 +48,19 @@
       if (meta) meta.setAttribute('content', dark ? '#171615' : '#f4efe9');
     })();
   </script>
+<script>
+    window.LMC_LANG = "en";
+    window.LMC_I18N = {"js.copy.doneLauncher":"Copied — go paste it in your launcher","js.copy.done":"Copied","js.copy.fail":"Copy manually","js.copyLabel":"Copy","status.connecting":"Connecting to the server…","status.checking":"Checking","js.copyIpLabel":"Copy server address","wl.common.backHome":"← Back to LongerMC home","wl.form.step1":"1 · Email verification","wl.form.codeHint":"The code is 6 digits, valid for 10 minutes, single use. One code per email every 60 seconds.","wl.field.email":"Email","wl.btn.sendCode":"Send code","wl.field.code":"Email code","wl.ph.code":"6-digit code","wl.btn.verifyEmail":"Verify email","wl.field.ign":"Minecraft in-game name (IGN)","wl.ph.ignExample":"e.g. Longer_Player","wl.field.ignNote":"Letters, numbers and underscores only, 3–16 characters. It must match the ID you log in with on the server exactly.","wl.field.qq":"QQ number","wl.field.atLeastOne":"(at least one)","wl.ph.qq":"5–11 digits","wl.ph.discord":"username or name#1234","wl.btn.submit":"Submit application","wl.btn.backToWl":"Back to whitelist home","wl.common.backToWlHome":"← Back to whitelist home","wl.btn.query":"Check status","js.state.online":"Online","js.state.offline":"Offline","js.state.serverOnline":"Server online","js.announce.copied":"Copied: {text}","js.announce.failed":"Copy failed — select the address and copy it manually","theme.light":"Light","theme.system":"System","theme.dark":"Dark","theme.toggle":"Theme: {state} (switch to {next})","js.state.serverOffline":"Server offline","js.state.syncFailed":"Sync failed, retrying soon","js.state.updatedAt":"Updated at {time}","js.state.syncing":"Syncing…","js.state.showing":"Showing first {shown} of {n}","js.state.total":"{n} in total","wl.js.processing":"Working…","wl.js.requestFailed":"Request failed, please try again later","wl.js.badResponse":"Unexpected server response (HTTP {status})","wl.js.devMock":"Local dev mock mode: no Turnstile key configured, a mock token will be used.","wl.js.noTurnstile":"No Turnstile site key configured — human verification is unavailable, so submission is blocked.","wl.js.resend":"{n}s until you can resend","wl.js.sending":"Sending…","wl.js.sendCodeFailed":"Failed to send the code","wl.js.codeSent":"Code sent.","wl.js.devCode":" Dev mock code: {code}","wl.js.turnstileRequired":"Please complete the human verification first.","wl.js.verifying":"Verifying…","wl.js.verifyFailed":"Code verification failed","wl.js.fillEmailFirst":"Please enter your email first.","wl.js.fillEmail":"Please enter your email.","wl.js.fillCode":"Please enter the 6-digit code sent to your email.","wl.js.emailOkApply":"Email verified — now fill in your application details and submit.","wl.js.emailFirst":"Please verify your email first.","wl.js.fillIgn":"Please enter your Minecraft in-game name.","wl.js.ignFormat":"The in-game name may only contain letters, digits and underscores, 3–16 characters.","wl.js.contactRequired":"Please fill in either QQ or Discord.","wl.js.qqFormat":"Invalid QQ number (5–11 digits).","wl.js.submitting":"Submitting…","wl.js.submitFailed":"Submission failed","wl.js.submitOk":"Submitted! Application number: {ref} (also sent to your email) — please wait for manual review.","wl.js.querying":"Checking…","wl.js.queryFailed":"Lookup failed","wl.js.queryOk":"Verified. Here is your application status (personal data masked).","wl.js.codeInvalid":"The code is incorrect, or this email has no matching application. Double-check the address (use your new email if you changed it).","wl.js.codeInvalidManual":"The code is incorrect, or this email has no matching application. Double-check the address (use your new email if you changed it). If the email is no longer usable, contact an admin in the QQ group / Discord for a manual lookup.","wl.js.rowRef":"Application number","wl.js.rowIgn":"In-game name","wl.js.rowEmail":"Email","wl.js.empty":"Not set","wl.js.rowSubmitted":"Submitted","wl.js.rowUpdated":"Updated","wl.js.rowRejectReason":"Rejection reason","wl.js.rowEmailVerified":"Email verified","wl.js.yes":"Yes","wl.js.no":"No","wl.js.rowManualWl":"Added to vanilla whitelist","wl.js.manualYes":"Yes ({time})","wl.js.manualNo":"No (system record only)","wl.js.pendingMod":"You have a change request pending review ({ref}). Your current details stay unchanged until it is approved.","wl.js.factorIgn":"Current in-game name","wl.js.tipIgn":"Enter your current in-game name.","wl.js.phIgn":"Current in-game name","wl.js.factorQq":"Current QQ number","wl.js.tipQq":"Enter the QQ number currently linked to your record (5–11 digits).","wl.js.phQq":"Linked QQ number","wl.js.factorDiscord":"Current Discord","wl.js.tipDiscord":"Enter the Discord currently linked to your record (new username or legacy name#1234).","wl.js.phDiscord":"Linked Discord","wl.js.factorLockedNote":"You verified with this field, so it cannot be changed now. To change it, go back and verify with a different one.","wl.js.manualTitle":"Cannot verify online to make changes?","wl.js.manualReasonNoOthers":"Your record has no other contact method to verify with, so you can't change this field yourself online.","wl.js.manualReasonMismatch":"If neither the email nor the chosen secondary verification method matches (for example you cannot recall the QQ / Discord you entered), the online flow cannot confirm your identity.","wl.js.qqGroupLabel":"QQ group: ","wl.js.discordLabel":"Discord: ","wl.js.evidence":"Tell them you can't complete the change on the website, and give enough evidence for a manual check: your Minecraft in-game name, the email used in the application, and anything that proves you own the account (screenshots of the linked QQ / Discord, past notification emails, in-game history, or a friend who can vouch for you). The more evidence you give, the faster the manual review goes.","wl.js.fillNewEmail":"Please enter the new email address.","wl.js.chooseFactor":"Please choose a secondary verification method.","wl.js.fillField":"{field} is required.","wl.js.factorUsed":"Secondary verification method: {name} (this field cannot be changed this time — to change it, verify with one of the other two).","wl.js.rowCurQq":"Current QQ","wl.js.modVerified":"Verified — now fill in what you want to change and why.","wl.js.newIgnFormat":"The new in-game name may only contain letters, digits and underscores, 3–16 characters.","wl.js.atLeastOne":"Change at least one field (in-game name / QQ / Discord / email), or tick \"clear\".","wl.js.keepOneContact":"QQ and Discord cannot both be empty — keep at least one contact method.","wl.js.noQqClear":"No QQ is linked, so there is nothing to clear. To add a QQ, just fill in the new value.","wl.js.noDiscordClear":"No Discord is linked, so there is nothing to clear. To add a Discord, just fill in the new value.","wl.js.fillReason":"Please give a reason for the change (at least 5 characters).","wl.js.newEmailFormat":"The new email address is not valid.","wl.js.fillNewEmailCode":"Please enter the 6-digit code sent to the new email.","wl.js.modSubmitOk":"Change request submitted: {ref}. Your current whitelist details stay unchanged until it is approved.","wl.js.fallbackTitle":"Web page not working? Contact an admin directly","wl.js.fallbackDesc1":"If applying / checking / changing on this page does not work (for example no email arrives, the page errors out, or the code is never accepted), ","wl.js.fallbackDesc2":"you can join the community below, say that the web page does not work for you, and an admin will handle your whitelist fully by hand.","wl.js.fallbackTip":"Once you're in the group / Discord, tell them you can't submit a whitelist application through the website, and give your Minecraft in-game name."};
+    window.LMC_ALTS = {"en":"/whitelist/","zh-CN":"/zh-CN/whitelist/"};
+    window.LMC_LANGS = [{"code":"en","prefix":"","label":"English","short":"EN"},{"code":"zh-CN","prefix":"/zh-CN","label":"中文","short":"中文"}];
+    window.LMC_BANNER = {"en":{"aria":"Language suggestion","text":"This site is also available in English.","switch":"Switch","never":"Don't show again","close":"Close"},"zh-CN":{"aria":"语言提示","text":"本站提供简体中文版本。","switch":"切换","never":"不再提示","close":"关闭"}};
+    /* 取词：LMC_T('key') / LMC_T('key', {n: 3}) —— 占位符写 {n} */
+    window.LMC_T = function (key, vars) {
+      var s = (window.LMC_I18N && window.LMC_I18N[key]) || '';
+      if (vars) s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] === undefined ? m : vars[k]; });
+      return s;
+    };
+  </script>
 </head>
 <body data-section="whitelist">
   <script src="/js/icons.js"></script>
@@ -52,54 +69,46 @@
   <main id="main" class="wl-page">
     <div class="wl-wrap">
       <header class="wl-head">
-        <div class="wl-kicker">WHITELIST</div>
-        <h1 class="wl-title">白名单<em>申请与查询</em></h1>
+        <div class="wl-kicker" lang="en">WHITELIST</div>
+        <h1 class="wl-title">Whitelist <em>Application &amp; Status</em></h1>
         <p class="wl-sub">
-          LongerMC 使用 Minecraft 原版白名单。本系统只负责收集申请、邮箱验证与人工审核记录，
-          最终是否加入原版白名单由管理员在服务器上手动执行。
-        </p>
+          LongerMC uses the vanilla Minecraft whitelist. This system only collects applications, verifies emails and records manual reviews — an admin adds you to the actual vanilla whitelist by hand on the server.</p>
       </header>
 
       <div class="wl-entries">
         <a class="wl-entry" href="/whitelist/apply/">
           <span class="wl-entry-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-shield"/></svg></span>
-          <h3>申请白名单</h3>
-          <p>填写邮箱、游戏 ID 与联系方式（QQ / Discord 至少一项），完成邮箱验证码与人机验证后提交。</p>
-          <span class="wl-entry-go">前往填写 →</span>
+          <h3>Apply for Whitelist</h3>
+          <p>Enter your email, in-game name and a contact (QQ or Discord, at least one), then pass the email code and the human verification to submit.</p>
+          <span class="wl-entry-go">Start application →</span>
         </a>
 
         <a class="wl-entry" href="/whitelist/inquire/">
           <span class="wl-entry-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-search"/></svg></span>
-          <h3>查询申请状态</h3>
-          <p>输入邮箱，通过邮箱验证码验证后自助查看审核进度，无需等待人工回复。</p>
-          <span class="wl-entry-go">前往查询 →</span>
+          <h3>Check Application Status</h3>
+          <p>Enter your email, verify with the code we send, and check your review progress yourself — no waiting for a reply.</p>
+          <span class="wl-entry-go">Check status →</span>
         </a>
 
         <a class="wl-entry" href="/whitelist/modify/">
           <span class="wl-entry-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-edit"/></svg></span>
-          <h3>修改白名单信息</h3>
-          <p>修改 QQ / Discord / 游戏 ID 或绑定邮箱，也可补充之前未填的联系方式，需填写修改理由并人工审核。</p>
-          <span class="wl-entry-go">前往修改 →</span>
+          <h3>Modify Whitelist Info</h3>
+          <p>Change your QQ / Discord / in-game name or the email on file, or add a contact you left out before. You'll need to give a reason and an admin reviews it.</p>
+          <span class="wl-entry-go">Request changes →</span>
         </a>
       </div>
 
       <section class="wl-card" style="margin-top:22px;">
-        <h2>进服前须知</h2>
-        <p class="wl-hint">申请前请确认以下条件，审核员会逐项人工核验：</p>
+        <h2>Before you apply</h2>
+        <p class="wl-hint">Check these first — a reviewer verifies every item by hand:</p>
         <ul style="margin:0;padding-left:20px;color:var(--text-2);font-size:14px;line-height:1.9;">
-          <li>QQ 号已加入或已申请加入服务器 QQ 交流群（<b>QQ 等级需满 15 级</b>才可进群），且该 QQ 号尚未申请过白名单；</li>
-          <li>或 Discord 已加入 / 已申请加入 LongerMC Discord 服务器；</li>
-          <li>游戏 ID（IGN）填写准确，只能包含字母、数字与下划线，长度 3-16 位；</li>
-          <li>邮箱需能正常接收验证码，用于申请、查询与修改的身份校验。</li>
-        </ul>
+          <li>your QQ account has already joined, or requested to join, the server QQ group (<b>your QQ level must be 15 or above</b> to get in), and it has never applied for the whitelist before;</li><li>or your Discord account has already joined / requested to join the LongerMC Discord server;</li><li>your in-game name (IGN) is filled in correctly — letters, numbers and underscores only, 3–16 characters long;</li><li>your email can actually receive verification codes — it's how we verify you when applying, checking and changing.</li></ul>
         <p class="wl-note">
-          说明：本系统内的审核记录独立于 Minecraft 服务器。审核通过只代表申请已获批准，
-          管理员还需在服务器执行 <code class="wl-mono">whitelist add &lt;IGN&gt;</code> 后才能真正进服。
-        </p>
+          Note: review records here are independent of the Minecraft server. Approval only means your application passed; an admin still has to run <code class="wl-mono">whitelist add &lt;IGN&gt;</code> on the server before you can actually join.</p>
       </section>
 
       <p class="wl-footer-nav">
-        <a href="/">← 返回 LongerMC 首页</a>
+        <a href="/">← Back to LongerMC home</a>
       </p>
 
       <!-- 网页通道不可用时的「全人工白名单」入口（内容由 js/whitelist.js 按后端配置渲染） -->
@@ -109,6 +118,7 @@
 
   <div id="footer-root"></div>
 
+  <script src="/js/i18n.js" defer></script>
   <script src="/js/nav.js" defer></script>
   <script src="/js/footer.js" defer></script>
   <script src="/js/main.js" defer></script>

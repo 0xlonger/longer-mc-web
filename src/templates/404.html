@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" data-theme="dark" data-theme-pref="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>{{err404.meta.title}}</title>
+  <meta name="description" content="{{err404.meta.description}}" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="{{canonical}}" />
+  {{hreflang}}<meta name="theme-color" content="#171615" />
+
+  <link rel="icon" href="/icon.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="/icon.jpg" />
+
+  <link rel="preload" href="/assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script>
+    /* Cloudflare Pages 对未匹配的路径只会返回仓库根目录的 404.html，
+       zh-CN/404.html 不会被自动选中——中文路径在这里交给它。
+       只看 URL 前缀、不看系统语言，与「不做语言自动跳转」的约定一致；
+       已经是 /zh-CN/404.html 时不再跳，避免自循环。 */
+    (function () {
+      var p = location.pathname;
+      if (p === '/zh-CN') location.replace('/zh-CN/');
+      else if (p.indexOf('/zh-CN/') === 0 && p !== '/zh-CN/404.html') {
+        location.replace('/zh-CN/404.html');
+      }
+    })();
+  </script>
+  <script>
+    /* 主题初始化：首次访问默认深色；可选 浅色 / 跟随系统 / 深色
+       在首次绘制前完成，避免闪屏；实际外观写入 data-theme，用户偏好写入 data-theme-pref */
+    document.documentElement.classList.add('js');
+    (function () {
+      var root = document.documentElement, pref = 'dark';
+      try {
+        var saved = localStorage.getItem('lmc-theme');
+        if (saved === 'light' || saved === 'system' || saved === 'dark') pref = saved;
+      } catch (e) {}
+      var dark = pref === 'dark' || (pref === 'system' &&
+        window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      root.setAttribute('data-theme-pref', pref);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#171615' : '#f4efe9');
+    })();
+  </script>
+</head>
+<body class="page-404">
+
+  <a class="skip-link" href="#main">{{a11y.skipToMain}}</a>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <!-- 导航栏：由 js/nav.js 从 /partials/nav.html 统一载入（与首页同一份） -->
+  <div id="nav-root"></div>
+
+
+  <span id="top"></span>
+
+  <main id="main" class="err-wrap">
+    <span class="err-glow" aria-hidden="true"></span>
+
+    <div class="err-code-row">
+      <img class="err-mini-cube err-mini-cube--left" src="/assets/images/decorations/mini-cube-grass.svg" alt="" aria-hidden="true">
+
+      <div class="err-code" aria-hidden="true">404</div>
+
+      <img class="err-mini-cube err-mini-cube--right" src="/assets/images/decorations/mini-cube-diamond.svg" alt="" aria-hidden="true">
+    </div>
+
+    <div class="err-kicker" lang="en"><span class="dot" aria-hidden="true"></span>CHUNK NOT FOUND</div>
+
+    <h1 class="err-title">{{err404.title}}</h1>
+
+    <p class="err-desc">
+      {{err404.desc}}</p>
+
+    <div class="err-actions">
+      <a class="btn" href="{{prefix}}/">
+        <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-home"/></svg>{{err404.backHome}}</a>
+      <a class="btn btn-ghost" href="{{prefix}}/#join">
+        <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-door"/></svg>{{err404.howToJoin}}</a>
+      <button class="btn btn-ghost" type="button"
+              data-copy="{{site.ip}}"
+              data-copy-done="{{js.copy.done}}"
+              data-copy-fail="{{js.copy.fail}}">
+        <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
+        <span data-copy-label>{{err404.copyIp}}</span>
+      </button>
+    </div>
+
+    <p class="err-ip">{{site.ip}}</p>
+  </main>
+
+  <!-- 页脚：由 js/footer.js 从 /partials/footer.html 统一载入（与首页同一份） -->
+  <div id="footer-root"></div>
+
+  <div class="sr-only" id="copyAnnouncer" aria-live="polite"></div>
+
+  <script src="/js/nav.js" defer></script>
+  <script src="/js/footer.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/status.js" defer></script>
+</body>
+</html>

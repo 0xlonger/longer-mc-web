@@ -1,0 +1,48 @@
+  <!-- ================= 导航 ================= -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/" aria-label="{{a11y.home}}">
+        <img class="brand-logo" src="/icon.jpg" alt="" width="38" height="38" />
+        <span class="brand-text">
+          <span class="brand-name">LONGER<em>MC</em></span>
+          <span class="brand-sub" lang="en">MINECRAFT SERVER</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="{{a11y.mainNav}}">
+        <a href="/#status" data-nav="status">{{nav.statusShort}}</a>
+        <a href="/#features" data-nav="features">{{nav.survival}}</a>
+        <a href="/#plugins" data-nav="plugins">{{nav.plugins}}</a>
+        <a href="/#rules" data-nav="rules">{{nav.rules}}</a>
+        <a href="/#coming" data-nav="coming">{{nav.games}}</a>
+        <a href="/#join" data-nav="join">{{nav.joinShort}}</a>
+        <a href="/whitelist/" data-nav="whitelist">{{nav.whitelist}}</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch-wrap">{{langSwitch}}</div><a class="nav-home" href="https://www.longer.xin/" target="_blank" rel="noopener"
+           title="{{a11y.mainSiteTitle}}">
+          <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-home"/></svg>
+          <span>{{nav.mainSite}}</span>
+        </a>
+        <span class="nav-live" title="{{a11y.liveTitle}}">
+          <span class="dot" id="navDot" aria-hidden="true"></span>
+          <span id="navState">{{status.checking}}</span>
+        </span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle
+                aria-label="{{a11y.themeToggle}}" title="{{a11y.themeToggle}}">
+          <svg class="icon theme-ico theme-ico--sun" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-sun"/></svg>
+          <svg class="icon theme-ico theme-ico--monitor" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-monitor"/></svg>
+          <svg class="icon theme-ico theme-ico--moon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-moon"/></svg>
+        </button>
+        <button class="btn btn-sm" type="button"
+                aria-label="{{a11y.copyIpShort}}" title="{{a11y.copyIpShort}}"
+                data-copy="{{site.ip}}"
+                data-copy-done="{{js.copy.done}}"
+                data-copy-fail="{{js.copy.fail}}">
+          <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
+          <span data-copy-label>{{nav.copyIp}}</span>
+        </button>
+      </div>
+    </div>
+  </header>

@@ -6,13 +6,14 @@
 
 import { DEV_MOCK_TURNSTILE_TOKEN, cfg, isProduction, turnstileAllowedHostnames } from './env.js';
 import { clientIp } from './http.js';
+import { msg } from './messages.js';
 
 const VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
 /** 凭证时效上限：超过这个时间的 challenge 直接拒绝（防止凭证被长期重放） */
 const MAX_CHALLENGE_AGE_SEC = 300;
 
-export async function verifyTurnstile(env, request, token) {
+export async function verifyTurnstile(env, request, token, locale) {
   const secret = cfg(env, 'TURNSTILE_SECRET', '');
   const prod = isProduction(request, env);
   const input = String(token || '').trim();
@@ -24,17 +25,15 @@ export async function verifyTurnstile(env, request, token) {
     return {
       ok: false,
       error: 'turnstile_not_configured',
-      message: prod
-        ? '人机验证服务未配置，请联系管理员'
-        : '本地开发未配置 TURNSTILE_SECRET，请填写密钥或使用模拟 token',
+      message: prod ? msg(locale, 'ts_not_configured') : msg(locale, 'ts_dev_mock_hint'),
     };
   }
 
   if (!input) {
-    return { ok: false, error: 'turnstile_missing', message: '请先完成人机验证' };
+    return { ok: false, error: 'turnstile_missing', message: msg(locale, 'ts_missing') };
   }
   if (input.length > 4096) {
-    return { ok: false, error: 'turnstile_invalid', message: '人机验证凭据无效' };
+    return { ok: false, error: 'turnstile_invalid', message: msg(locale, 'ts_invalid') };
   }
 
   let data = {};
@@ -46,14 +45,14 @@ export async function verifyTurnstile(env, request, token) {
     });
     data = await res.json();
   } catch (e) {
-    return { ok: false, error: 'turnstile_error', message: '人机验证服务暂时不可用，请稍后再试' };
+    return { ok: false, error: 'turnstile_error', message: msg(locale, 'ts_unavailable') };
   }
 
   if (!data || data.success !== true) {
     return {
       ok: false,
       error: 'turnstile_failed',
-      message: '人机验证未通过，请重新完成验证',
+      message: msg(locale, 'ts_failed'),
       codes: (data && data['error-codes']) || [],
     };
   }
@@ -78,7 +77,7 @@ export async function verifyTurnstile(env, request, token) {
     return {
       ok: false,
       error: 'turnstile_host_mismatch',
-      message: '人机验证来源不匹配，请重新完成验证',
+      message: msg(locale, 'ts_host_mismatch'),
     };
   }
 
@@ -89,7 +88,7 @@ export async function verifyTurnstile(env, request, token) {
       return {
         ok: false,
         error: 'turnstile_expired',
-        message: '人机验证已过期，请重新完成验证',
+        message: msg(locale, 'ts_expired'),
       };
     }
   }

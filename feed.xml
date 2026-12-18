@@ -1,65 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>LongerMC · 龙ger_longer の神奇 Minecraft 生存服务器</title>
+    <title>LongerMC · 龙ger_longer's interesting Minecraft survival server</title>
     <link>https://mc.longer.xin/</link>
-    <description>LongerMC 官方站点订阅：服务器总览、白名单入口、玩法与规则。Minecraft Java 版 1.21.11 原版生存，服务器地址 play.mc.longer.xin，长期存档、非营利、无充值。</description>
-    <language>zh-CN</language>
+    <description>LongerMC official site feed: server overview, whitelist entry, features and rules. Minecraft Java Edition 1.21.11 vanilla survival at play.mc.longer.xin — long-term world, non-profit, no top-ups.</description>
+    <language>en</language>
     <copyright>LongerMC</copyright>
-    <lastBuildDate>Sun, 08 Nov 2026 00:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 18 Dec 2026 16:00:00 GMT</lastBuildDate>
     <atom:link href="https://mc.longer.xin/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://mc.longer.xin/icon.jpg</url>
       <title>LongerMC</title>
       <link>https://mc.longer.xin/</link>
     </image>
-
     <item>
-      <title>LongerMC 首页 · Minecraft Java 1.21.11 原版生存服务器</title>
+      <title>LongerMC home · Minecraft Java 1.21.11 vanilla survival server</title>
       <link>https://mc.longer.xin/</link>
       <guid isPermaLink="true">https://mc.longer.xin/</guid>
-      <pubDate>Sun, 08 Nov 2026 00:00:00 +0800</pubDate>
-      <description><![CDATA[服务器地址 play.mc.longer.xin。原版生存基础上提供领地保护、多世界管理、跨版本进入、账号保护、箱子商店、实用指令、权限与经济、自定义皮肤；长期运营、长期存档、友善社区、稳定流畅，暂不提供任何充值入口。]]></description>
+      <pubDate>Sat, 07 Nov 2026 16:00:00 GMT</pubDate>
+      <description><![CDATA[Server address: play.mc.longer.xin. On top of vanilla survival: claim protection, multi-world management, cross-version support, account protection, chest shops, handy commands, permissions & economy, custom skins. Long-term world, friendly community, stable performance, and no top-up options for now.]]></description>
     </item>
-
     <item>
-      <title>白名单申请与查询 · LongerMC</title>
+      <title>Whitelist Application &amp; Status · LongerMC</title>
       <link>https://mc.longer.xin/whitelist/</link>
       <guid isPermaLink="true">https://mc.longer.xin/whitelist/</guid>
-      <pubDate>Sun, 08 Nov 2026 00:00:00 +0800</pubDate>
-      <description><![CDATA[LongerMC 使用 Minecraft 原版白名单。可在线提交申请（邮箱验证 + 人机验证）、自助查询审核进度、申请修改白名单信息；系统只负责收集与人工审核记录，最终由管理员在服务器上手动加入。]]></description>
+      <pubDate>Sat, 07 Nov 2026 16:00:00 GMT</pubDate>
+      <description><![CDATA[LongerMC uses the vanilla Minecraft whitelist. Apply online (email verification + human verification), check your review status yourself, and request changes to your whitelist info. This system only collects applications and records manual reviews; an admin adds you to the vanilla whitelist by hand.]]></description>
     </item>
-
     <item>
-      <title>服务器状态与四步加入流程</title>
+      <title>Server status and the four-step join guide</title>
       <link>https://mc.longer.xin/#join</link>
       <guid isPermaLink="false">https://mc.longer.xin/#join</guid>
-      <pubDate>Sun, 08 Nov 2026 00:00:00 +0800</pubDate>
-      <description><![CDATA[首页可查看服务器实时在线状态。四步进入世界：启动 Minecraft Java 版（推荐 1.21.11，装了 ViaVersion 系列插件，其它版本也可进入）→ 多人游戏添加服务器 → 地址填 play.mc.longer.xin → 首次进服用 AuthMe 注册密码。进服前请先到 /whitelist/ 申请白名单；基岩版暂不互通。]]></description>
+      <pubDate>Sat, 07 Nov 2026 16:00:00 GMT</pubDate>
+      <description><![CDATA[See the live server status on the home page. Four steps in: launch Minecraft Java Edition (1.21.11 recommended; with ViaVersion plugins other versions can join too) → Multiplayer → Add Server → enter play.mc.longer.xin → register a password with AuthMe on your first join. Apply for the whitelist at /whitelist/ first; Bedrock Edition is not supported yet.]]></description>
     </item>
-
     <item>
-      <title>服务器特色与插件介绍</title>
+      <title>Server features and plugins</title>
       <link>https://mc.longer.xin/#features</link>
       <guid isPermaLink="false">https://mc.longer.xin/#features</guid>
-      <pubDate>Sun, 08 Nov 2026 00:00:00 +0800</pubDate>
-      <description><![CDATA[原版之上，插件之趣：自由建造、友善社区、稳定流畅；领地保护、多世界管理、跨版本进入、账号保护、实用指令、权限与经济、箱子商店、自定义皮肤。]]></description>
+      <pubDate>Sat, 07 Nov 2026 16:00:00 GMT</pubDate>
+      <description><![CDATA[Beyond vanilla, the fun of plugins: build freely, a friendly community, stable and smooth. Claim protection, multi-world management, cross-version support, account protection, handy commands, permissions & economy, chest shops and custom skins.]]></description>
     </item>
-
     <item>
-      <title>服务器基本规则</title>
+      <title>Server ground rules</title>
       <link>https://mc.longer.xin/#rules</link>
       <guid isPermaLink="false">https://mc.longer.xin/#rules</guid>
-      <pubDate>Sun, 08 Nov 2026 00:00:00 +0800</pubDate>
-      <description><![CDATA[LongerMC 服务器基本规则共 5 条，涉及出生点、领地使用、作弊与模组、聊天与内容、服务器性能；进服前请先阅读，共同维护友善的生存社区。]]></description>
+      <pubDate>Sat, 07 Nov 2026 16:00:00 GMT</pubDate>
+      <description><![CDATA[LongerMC has five ground rules covering spawn, claims, cheats and mods, chat and content, and server performance. Read them before you join and help keep the survival community friendly.]]></description>
     </item>
-
     <item>
-      <title>未来玩法规划：起床战争、空岛战争等小游戏</title>
+      <title>Roadmap: Bed Wars, Sky Wars and more</title>
       <link>https://mc.longer.xin/#coming</link>
       <guid isPermaLink="false">https://mc.longer.xin/#coming</guid>
-      <pubDate>Sun, 08 Nov 2026 00:00:00 +0800</pubDate>
-      <description><![CDATA[起床战争、空岛战争等小游戏正在考虑之中，未来将视社区情况逐步加入；当前仍以原版生存为主。]]></description>
+      <pubDate>Sat, 07 Nov 2026 16:00:00 GMT</pubDate>
+      <description><![CDATA[Bed Wars, Sky Wars and other minigames are under consideration and may be added step by step depending on the community; for now the server is focused on vanilla survival.]]></description>
     </item>
   </channel>
 </rss>

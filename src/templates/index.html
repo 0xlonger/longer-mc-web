@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" data-theme="dark" data-theme-pref="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>{{index.meta.title}}</title>
+  <meta name="description" content="{{index.meta.description}}" />
+  <meta name="keywords" content="{{index.meta.keywords}}" />
+  <meta name="author" content="LongerMC" />
+  <meta name="theme-color" content="#171615" />
+  <link rel="canonical" href="{{canonical}}" />
+  {{hreflang}}<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+
+  <!-- Open Graph / 社交分享 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LongerMC" />
+  <meta property="og:title" content="{{index.meta.title}}" />
+  <meta property="og:description" content="{{index.meta.ogDescription}}" />
+  <meta property="og:url" content="{{canonical}}" />
+  {{ogLocale}}<meta property="og:image" content="https://mc.longer.xin/icon.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://mc.longer.xin/icon.jpg" />
+
+  <link rel="alternate" type="application/rss+xml" title="{{index.meta.feedTitle}}" href="https://mc.longer.xin{{prefix}}/feed.xml" />
+
+  <link rel="icon" href="/icon.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="/icon.jpg" />
+
+  <link rel="preload" href="/assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- 随机 Hero：配置统一在 /js/heroes.js，首页与 /embed/ 共用 -->
+  <script src="/js/heroes.js"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <!-- 提前标记 JS 可用：避免禁用 JS 时内容被 reveal 动画隐藏 -->
+  <!-- 主题：首次访问默认深色；浅色 / 跟随系统 / 深色 三态，首屏前恢复用户偏好 -->
+  <script>
+    /* 主题初始化：首次访问默认深色；可选 浅色 / 跟随系统 / 深色
+       在首次绘制前完成，避免闪屏；实际外观写入 data-theme，用户偏好写入 data-theme-pref */
+    document.documentElement.classList.add('js');
+    (function () {
+      var root = document.documentElement, pref = 'dark';
+      try {
+        var saved = localStorage.getItem('lmc-theme');
+        if (saved === 'light' || saved === 'system' || saved === 'dark') pref = saved;
+      } catch (e) {}
+      var dark = pref === 'dark' || (pref === 'system' &&
+        window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      root.setAttribute('data-theme-pref', pref);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#171615' : '#f4efe9');
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "LongerMC",
+    "alternateName": "{{index.meta.jsonldAlternateName}}",
+    "url": "{{canonical}}",
+    "author": {
+      "@type": "Person",
+      "name": "龙ger_longer",
+      "url": "https://www.longer.xin/"
+    }
+  }
+  </script>
+</head>
+<body class="page-home">
+
+  <a class="skip-link" href="#main">{{a11y.skipToMain}}</a>
+
+  <!-- 滚动进度 -->
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <!-- ================= 顶部声明公告条 ================= -->
+  <div class="announce" role="note" aria-label="{{home.announce.label}}">
+    <div class="announce-inner">
+      <span class="announce-badge">{{home.announce.badge}}</span>
+      <p>
+        {{home.announce.text}}</p>
+    </div>
+  </div>
+
+  <!-- 导航栏：由 js/nav.js 从 /partials/nav.html 统一载入 -->
+  <div id="nav-root"></div>
+
+
+  <main id="main">
+
+    <!-- ================= Hero ================= -->
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-brand" lang="en">LONGERMC</span>
+            <span class="eyebrow-div" aria-hidden="true"></span>
+            <span lang="en">JAVA EDITION · {{site.version}}</span>
+          </div>
+
+          <h1><span id="heroTitle">LongerMC</span><br /><span class="hl" id="heroSubtitle">{{home.hero.subtitle}}</span></h1>
+          <script src="/js/hero.js"></script>
+
+          <p class="hero-lede">
+            <span>{{home.hero.lede}}</span>
+          </p>
+
+          <div class="ip-card">
+            <span class="ip-icon" aria-hidden="true">
+              <svg class="icon"><use href="/assets/images/icons/icons.svg#i-signal"/></svg>
+            </span>
+            <span class="ip-body">
+              <span class="ip-label" lang="en">SERVER ADDRESS</span>
+              <code class="ip-value" data-copy-text>{{site.ip}}</code>
+            </span>
+            <button class="ip-copy" type="button"
+                    data-copy="{{site.ip}}"
+                    data-copy-done="{{js.copy.done}}"
+                    data-copy-fail="{{js.copy.fail}}"
+                    aria-label="{{a11y.copyIp}}">
+              <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
+              <span data-copy-label>{{js.copyLabel}}</span>
+            </button>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-lg" href="/whitelist/">{{home.hero.ctaJoin}}<svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-arrow"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#features">{{home.hero.ctaFeatures}}</a>
+            <a class="hero-quiet-link" href="#status">{{nav.status}}</a>
+            <a class="hero-quiet-link" href="#nonprofit">{{home.hero.quietNonprofit}}</a>
+          </div>
+
+          <div class="hero-live" aria-live="polite">
+            <span class="dot" id="heroDot" aria-hidden="true"></span>
+            <span id="heroState">{{status.connecting}}</span>
+            <span class="live-sep" aria-hidden="true"></span>
+            <span class="live-count"><b id="heroOnline">--</b> {{home.hero.playersOnline}}</span>
+            <span class="live-sep" aria-hidden="true"></span>
+            <a class="live-qq" href="#community">{{home.hero.qqLabel}}<code>{{site.qq}}</code></a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="terrain" aria-hidden="true">
+        <img class="terra-hills" src="/assets/images/decorations/terrain-hills.svg" alt="" aria-hidden="true">
+        <!-- 山丘上的像素树与火把（剪影装饰） -->
+        <img class="terra-prop terra-prop--tree1" src="/assets/images/decorations/pixel-tree.svg" alt="" aria-hidden="true">
+        <img class="terra-prop terra-prop--tree2" src="/assets/images/decorations/pixel-tree.svg" alt="" aria-hidden="true">
+        <img class="terra-prop terra-prop--tree3" src="/assets/images/decorations/pixel-tree.svg" alt="" aria-hidden="true">
+        <span class="terra-glow terra-glow--t1" aria-hidden="true"></span>
+        <img class="terra-prop terra-prop--t1" src="/assets/images/decorations/pixel-torch.svg" alt="" aria-hidden="true">
+        <span class="terra-glow terra-glow--t2" aria-hidden="true"></span>
+        <img class="terra-prop terra-prop--t2" src="/assets/images/decorations/pixel-torch.svg" alt="" aria-hidden="true">
+      </div>
+    </section>
+
+    <!-- ================= 服务器状态 ================= -->
+    <section class="section reveal" id="status">
+      <div class="section-head">
+        <div class="kicker" lang="en">SERVER STATUS</div>
+        <h2>{{home.status.h2}}</h2>
+        <p>{{home.status.note}}</p>
+      </div>
+
+      <div class="console">
+        <div class="server-entry">
+          <div class="server-icon">
+            <img src="/icon.jpg" alt="" width="64" height="64" />
+          </div>
+          <div class="server-meta">
+            <div class="server-name">
+              LongerMC
+              <span class="version-pill">{{site.version}}</span>
+              <span class="edition-pill" lang="en">JAVA</span>
+            </div>
+            <p class="server-motd" id="statMotd">{{home.status.motd}}</p>
+            <div class="server-addr">
+              <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-signal"/></svg>
+              <code>{{site.ip}}</code>
+            </div>
+          </div>
+          <div class="server-side">
+            <div class="server-state" aria-live="polite">
+              <span class="dot" id="statusDot" aria-hidden="true"></span>
+              <span id="statState">{{status.checking}}</span>
+            </div>
+            <div class="ping-bars" id="pingBars" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="server-tools">
+              <span class="console-updated" id="statUpdated">{{home.status.waiting}}</span>
+              <button class="icon-btn" id="refreshStatus" type="button" aria-label="{{a11y.refreshStatus}}" title="{{a11y.refresh}}">
+                <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-refresh"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="stat-top">
+              <span class="stat-label">{{home.status.players}}</span>
+              <span class="stat-index">01</span>
+            </div>
+            <div class="stat-value" id="statPlayer" aria-live="polite">--</div>
+            <div class="stat-note">{{home.status.realtime}}</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-top">
+              <span class="stat-label">{{home.status.version}}</span>
+              <span class="stat-index">02</span>
+            </div>
+            <div class="stat-value" id="statVersion">Java {{site.version}}</div>
+            <div class="stat-note">{{home.status.vanillaCore}}</div>
+          </div>
+
+          <button class="stat stat-copy" type="button"
+                  data-copy="{{site.ip}}"
+                  data-copy-done="{{js.copy.done}}"
+                  data-copy-fail="{{js.copy.fail}}"
+                  aria-label="{{a11y.copyIp}}">
+            <span class="stat-top">
+              <span class="stat-label">{{home.status.address}}</span>
+              <span class="stat-index">03</span>
+            </span>
+            <span class="stat-value stat-value--ip"><code>{{site.ip}}</code></span>
+            <span class="stat-note" data-copy-label>{{home.status.clickCopy}}</span>
+          </button>
+        </div>
+
+        <div class="players-panel" id="playersPanel" hidden>
+          <div class="panel-title">{{home.status.currentPlayers}}<span class="panel-count" id="playerCount"></span>
+          </div>
+          <div class="player-list" id="playerList"></div>
+        </div>
+      </div>
+
+      <noscript>
+        <p class="notice">{{home.status.noscript}}<code>{{site.ip}}</code></p>
+      </noscript>
+    </section>
+
+    <!-- ================= 生存服特色 ================= -->
+    <section class="section reveal" id="features">
+      <div class="section-head">
+        <div class="kicker" lang="en">SURVIVAL</div>
+        <h2>{{home.features.h2}}</h2>
+        <p>{{home.features.lede}}</p>
+      </div>
+
+      <div class="bento">
+        <article class="feature feature--wide">
+          <div class="feature-body">
+            <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-grass"/></svg></div>
+            <h3>{{home.features.cardTitle}}</h3>
+            <p>{{home.features.cardDesc}}</p>
+            <ul class="ticks">
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-check"/></svg>{{home.features.tick1}}</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-check"/></svg>{{home.features.tick2}}</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-check"/></svg>{{home.features.tick3}}</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature feature--sm feature--copy">
+          <div class="feature-copy-head">
+            <span class="kicker kicker--plain" lang="en">QUICK JOIN</span>
+            <h3>{{home.features.copyTitle}}</h3>
+          </div>
+          <code class="feature-ip">{{site.ip}}</code>
+          <button class="btn btn-sm btn-block" type="button"
+                  data-copy="{{site.ip}}"
+                  data-copy-done="{{js.copy.doneLauncher}}"
+                  data-copy-fail="{{js.copy.fail}}">
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
+            <span data-copy-label>{{js.copyIpLabel}}</span>
+          </button>
+          <span class="feature-meta">{{home.features.copyMeta}}</span>
+        </article>
+      </div>
+
+      <!-- 三条特色速览：一行纯文本 -->
+      <p class="feature-line">
+        <span>{{home.features.line1}}</span>
+        <span>{{home.features.line2}}</span>
+        <span>{{home.features.line3}}</span>
+      </p>
+    </section>
+
+    <!-- ================= 服务器介绍（插件） ================= -->
+    <section class="section reveal" id="plugins">
+      <div class="section-head">
+        <div class="kicker" lang="en">WHAT'S INSTALLED</div>
+        <h2>{{home.plugins.h2}}</h2>
+        <p>{{home.plugins.lede}}</p>
+      </div>
+
+      <div class="plugin-grid">
+        <article class="plugin">
+          <div class="plugin-top">
+            <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-hoe"/></svg></div>
+            <span class="plugin-num" aria-hidden="true">01</span>
+          </div>
+          <h3>{{home.plugins.p1.title}}</h3>
+          <p>{{home.plugins.p1.desc}}</p>
+          <span class="plugin-meta" lang="en">Residence</span>
+        </article>
+
+        <article class="plugin">
+          <div class="plugin-top">
+            <div class="icon-tile icon-tile--diamond" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-worlds"/></svg></div>
+            <span class="plugin-num" aria-hidden="true">02</span>
+          </div>
+          <h3>{{home.plugins.p2.title}}</h3>
+          <p>{{home.plugins.p2.desc}}</p>
+          <span class="plugin-meta" lang="en">Multiverse-Core · Iris - Dimension Engine</span>
+        </article>
+
+        <article class="plugin">
+          <div class="plugin-top">
+            <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-swap"/></svg></div>
+            <span class="plugin-num" aria-hidden="true">03</span>
+          </div>
+          <h3>{{home.plugins.p3.title}}</h3>
+          <p>{{home.plugins.p3.desc}}</p>
+          <span class="plugin-meta" lang="en">ViaVersion · ViaBackwards · ViaRewind</span>
+        </article>
+
+        <article class="plugin">
+          <div class="plugin-top">
+            <div class="icon-tile icon-tile--diamond" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-lock"/></svg></div>
+            <span class="plugin-num" aria-hidden="true">04</span>
+          </div>
+          <h3>{{home.plugins.p4.title}}</h3>
+          <p>{{home.plugins.p4.desc}}</p>
+          <span class="plugin-meta" lang="en">AuthMe</span>
+        </article>
+
+        <article class="plugin">
+          <div class="plugin-top">
+            <div class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-terminal"/></svg></div>
+            <span class="plugin-num" aria-hidden="true">05</span>
+          </div>
+          <h3>{{home.plugins.p5.title}}</h3>
+          <p>{{home.plugins.p5.desc}}</p>
+          <span class="plugin-meta" lang="en">EssentialsX</span>
+        </article>
+
+        <article class="plugin">
+          <div class="plugin-top">
+            <div class="icon-tile icon-tile--gold" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-coin"/></svg></div>
+            <span class="plugin-num" aria-hidden="true">06</span>
+          </div>
+          <h3>{{home.plugins.p6.title}}</h3>
+          <p>{{home.plugins.p6.desc}}</p>
+          <span class="plugin-meta" lang="en">LuckPerms · Vault</span>
+        </article>
+
+        <article class="plugin">
+          <div class="plugin-top">
+            <div class="icon-tile icon-tile--gold" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-chest"/></svg></div>
+            <span class="plugin-num" aria-hidden="true">07</span>
+          </div>
+          <h3>{{home.plugins.p7.title}}</h3>
+          <p>{{home.plugins.p7.desc}}</p>
+          <span class="plugin-meta" lang="en">QuickShop-Hikari</span>
+        </article>
+
+        <article class="plugin">
+          <div class="plugin-top">
+            <div class="icon-tile icon-tile--torch" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-shirt"/></svg></div>
+            <span class="plugin-num" aria-hidden="true">08</span>
+          </div>
+          <h3>{{home.plugins.p8.title}}</h3>
+          <p>{{home.plugins.p8.desc}}</p>
+          <span class="plugin-meta" lang="en">NovaSkin</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= 服务器基本规则 ================= -->
+    <section class="section section--rules reveal" id="rules">
+      <div class="section-head">
+        <div class="kicker" lang="en">RULES</div>
+        <h2>{{home.rules.h2}}</h2>
+      </div>
+
+      <div class="rules">
+        <div class="rules-bar">
+          <span class="rules-title" lang="en">
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-shield"/></svg>
+            SERVER RULES
+          </span>
+          <span class="rules-count">{{home.rules.count}}</span>
+        </div>
+        <ol class="rule-list">
+          <li class="rule">
+            <span class="rule-num" aria-hidden="true">01</span>
+            <div class="rule-main">
+              <div class="rule-head">
+                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-tree"/></svg>
+                <span class="rule-cat">{{home.rules.r1.cat}}</span>
+              </div>
+              <p>{{home.rules.r1.text}}</p>
+            </div>
+          </li>
+          <li class="rule">
+            <span class="rule-num" aria-hidden="true">02</span>
+            <div class="rule-main">
+              <div class="rule-head">
+                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-hoe"/></svg>
+                <span class="rule-cat">{{home.rules.r2.cat}}</span>
+              </div>
+              <p>{{home.rules.r2.text}}</p>
+            </div>
+          </li>
+          <li class="rule">
+            <span class="rule-num" aria-hidden="true">03</span>
+            <div class="rule-main">
+              <div class="rule-head">
+                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-sword"/></svg>
+                <span class="rule-cat">{{home.rules.r3.cat}}</span>
+              </div>
+              <p>{{home.rules.r3.text}}</p>
+            </div>
+          </li>
+          <li class="rule">
+            <span class="rule-num" aria-hidden="true">04</span>
+            <div class="rule-main">
+              <div class="rule-head">
+                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-chat"/></svg>
+                <span class="rule-cat">{{home.rules.r4.cat}}</span>
+              </div>
+              <p>{{home.rules.r4.text}}</p>
+            </div>
+          </li>
+          <li class="rule">
+            <span class="rule-num" aria-hidden="true">05</span>
+            <div class="rule-main">
+              <div class="rule-head">
+                <svg class="icon rule-icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-tnt"/></svg>
+                <span class="rule-cat">{{home.rules.r5.cat}}</span>
+              </div>
+              <p>{{home.rules.r5.text}}</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= 小游戏（规划中） ================= -->
+    <section class="section section--coming reveal" id="coming">
+      <span class="coming-pixel coming-pixel--a" aria-hidden="true"></span>
+      <span class="coming-pixel coming-pixel--b" aria-hidden="true"></span>
+      <span class="coming-pixel coming-pixel--c" aria-hidden="true"></span>
+      <div class="section-head">
+        <div class="kicker" lang="en">PLANNED · NOT OPEN</div>
+        <h2>{{home.coming.h2}}</h2>
+        <p>{{home.coming.lede}}</p>
+
+        <div class="road-progress">
+          <div class="road-head">
+            <span class="road-title" lang="en">ROADMAP PROGRESS</span>
+            <span class="road-note">{{home.coming.roadNote}}</span>
+          </div>
+          <div class="road-bar"><i class="is-live"></i><i></i><i></i><i></i></div>
+          <div class="road-legend">
+            <span><i></i>{{home.coming.legend1}}</span>
+            <span><i></i>{{home.coming.legend2}}</span>
+            <span><i></i>{{home.coming.legend3}}</span>
+            <span><i></i>{{home.coming.legend4}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="games">
+        <article class="game game--featured game--bed">
+          <div class="game-body">
+            <div class="game-title-row">
+              <h3>{{home.coming.bedwars.title}}</h3>
+              <span class="game-sub" lang="en">BED WARS</span>
+              <span class="game-tag game-tag--inline"><i aria-hidden="true"></i>{{home.coming.notOpen}}</span>
+            </div>
+            <p>{{home.coming.bedwars.desc}}</p>
+            <ul class="game-specs">
+              <li><span>{{home.coming.specMode}}</span><b><svg class="icon spec-ico" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-sword"/></svg>{{home.coming.bedwars.modeVal}}</b></li>
+              <li><span>{{home.coming.specCore}}</span><b><svg class="icon spec-ico" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-chest"/></svg>{{home.coming.bedwars.coreVal}}</b></li>
+              <li><span>{{home.coming.specPace}}</span><b><svg class="icon spec-ico" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-bolt"/></svg>{{home.coming.paceVal}}</b></li>
+            </ul>
+            <div class="game-foot">
+              <span class="game-status"><i aria-hidden="true"></i>{{home.coming.bedwars.status}}</span>
+              <a class="game-link" href="#join">{{home.coming.bedwars.cta}}<svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <div class="games-side">
+          <article class="game game--row game--sky">
+            <div class="game-body">
+              <div class="game-title-row">
+                <h3>{{home.coming.skywars.title}}</h3>
+                <span class="game-sub" lang="en">SKY WARS</span>
+                <span class="game-tag game-tag--inline"><i aria-hidden="true"></i>{{home.coming.notOpen}}</span>
+              </div>
+              <p>{{home.coming.skywars.desc}}</p>
+              <div class="game-tags"><span>{{home.coming.skywars.tag1}}</span><span>{{home.coming.paceVal}}</span></div>
+              <div class="game-row-foot">
+                <span class="game-status"><i aria-hidden="true"></i>{{home.coming.skywars.status}}</span>
+                <span class="game-prio" aria-label="{{a11y.priorityHigh}}"><span class="prio-bars" aria-hidden="true"><i></i><i></i><i></i><i class="off"></i></span>{{home.coming.skywars.priority}}</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game game--row game--portal">
+            <div class="game-body">
+              <div class="game-title-row">
+                <h3>{{home.coming.more.title}}</h3>
+                <span class="game-sub" lang="en">ROADMAP</span>
+                <span class="game-tag game-tag--later game-tag--inline"><i aria-hidden="true"></i>{{home.coming.more.tag}}</span>
+              </div>
+              <p>{{home.coming.more.desc}}</p>
+              <div class="game-row-foot">
+                <span class="game-status game-status--purple"><i aria-hidden="true"></i>{{home.coming.more.status}}</span>
+                <a class="game-link game-link--purple" href="#join">{{home.coming.more.cta}}<svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-arrow"/></svg></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 非营利声明 ================= -->
+    <section class="section section--gold reveal" id="nonprofit">
+      <div class="section-head">
+        <div class="kicker kicker--gold" lang="en">NON-PROFIT</div>
+        <h2>{{home.nonprofit.h2}}</h2>
+        <p>{{home.nonprofit.lede}}</p>
+      </div>
+
+      <div class="pledge">
+        <div class="pledge-art" aria-hidden="true">
+          <img src="/assets/images/decorations/pledge-cube.svg" alt="" aria-hidden="true">
+          <span class="pledge-spark" style="top:8%;left:18%"></span>
+          <span class="pledge-spark pledge-spark--b" style="top:34%;left:86%"></span>
+          <span class="pledge-spark pledge-spark--c" style="top:72%;left:74%"></span>
+        </div>
+
+        <div class="pledge-body">
+          <div class="pledge-item">
+            <span class="pledge-cube" aria-hidden="true">01</span>
+            <p>{{home.nonprofit.p1}}</p>
+          </div>
+          <div class="pledge-item">
+            <span class="pledge-cube" aria-hidden="true">02</span>
+            <p>{{home.nonprofit.p2}}</p>
+          </div>
+          <div class="pledge-item">
+            <span class="pledge-cube" aria-hidden="true">03</span>
+            <p>{{home.nonprofit.p3}}</p>
+          </div>
+          <div class="pledge-item">
+            <span class="pledge-cube" aria-hidden="true">04</span>
+            <p>{{home.nonprofit.p4}}</p>
+          </div>
+
+          <div class="pledge-meta">
+            <p>{{home.nonprofit.meta1}}</p>
+            <p>{{home.nonprofit.meta2}}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 如何加入 ================= -->
+    <section class="section reveal" id="join">
+      <div class="section-head">
+        <div class="kicker" lang="en">HOW TO JOIN</div>
+        <h2>{{home.join.h2}}</h2>
+        <p>{{home.join.lede}}</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-ghost" aria-hidden="true">01</span>
+          <div class="step-top">
+            <span class="step-num" aria-hidden="true">01</span>
+            <span class="step-line" aria-hidden="true"></span>
+            <span class="step-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-grass"/></svg></span>
+          </div>
+          <h3>{{home.join.s1.title}}</h3>
+          <p>{{home.join.s1.desc}}</p>
+        </li>
+        <li class="step">
+          <span class="step-ghost" aria-hidden="true">02</span>
+          <div class="step-top">
+            <span class="step-num" aria-hidden="true">02</span>
+            <span class="step-line" aria-hidden="true"></span>
+            <span class="step-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-door"/></svg></span>
+          </div>
+          <h3>{{home.join.s2.title}}</h3>
+          <p>{{home.join.s2.desc}}</p>
+        </li>
+        <li class="step">
+          <span class="step-ghost" aria-hidden="true">03</span>
+          <div class="step-top">
+            <span class="step-num" aria-hidden="true">03</span>
+            <span class="step-line" aria-hidden="true"></span>
+            <span class="step-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-terminal"/></svg></span>
+          </div>
+          <h3>{{home.join.s3.title}}</h3>
+          <p>{{home.join.s3.descA}}<span class="inline-ip">
+              <code>{{site.ip}}</code>
+              <button class="copy-mini" type="button"
+                      data-copy="{{site.ip}}"
+                      data-copy-done="{{js.copy.done}}"
+                      data-copy-fail="{{js.copy.fail}}"
+                      aria-label="{{a11y.copyIpShort}}">
+                <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
+              </button>
+            </span>{{home.join.s3.descB}}</p>
+        </li>
+        <li class="step">
+          <span class="step-ghost" aria-hidden="true">04</span>
+          <div class="step-top">
+            <span class="step-num" aria-hidden="true">04</span>
+            <span class="step-line" aria-hidden="true"></span>
+            <span class="step-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-lock"/></svg></span>
+          </div>
+          <h3>{{home.join.s4.title}}</h3>
+          <p>{{home.join.s4.desc}}</p>
+        </li>
+      </ol>
+
+      <div class="join-cta" id="whitelist-cta">
+        <div class="join-cta-text">
+          <div class="kicker kicker--plain" lang="en">WHITELIST</div>
+          <h3>{{home.join.ctaTitle}}</h3>
+          <p>{{home.join.ctaDesc}}</p>
+        </div>
+        <div class="join-cta-actions">
+          <a class="btn" href="/whitelist/">
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-shield"/></svg>
+            <span>{{home.join.ctaBtn}}</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 交流群：LongerMC 服务器专属 QQ 群（不是主站的群） -->
+      <div class="community" id="community">
+        <span class="community-ico" aria-hidden="true"><svg class="icon"><use href="/assets/images/icons/icons.svg#i-chat"/></svg></span>
+        <div class="community-text">
+          <h3>{{home.community.title}}</h3>
+          <p>{{home.community.desc}}</p>
+        </div>
+        <div class="community-actions">
+          <span class="community-num">
+            <span class="ip-label" lang="en">QQ GROUP</span>
+            <code>{{site.qq}}</code>
+          </span>
+          <button class="ip-copy" type="button"
+                  data-copy="{{site.qq}}"
+                  data-copy-done="{{js.copy.done}}"
+                  data-copy-fail="{{js.copy.fail}}"
+                  aria-label="{{a11y.copyQq}}">
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
+            <span data-copy-label>{{home.community.copyGroup}}</span>
+          </button>
+          <a class="community-join" href="https://qm.qq.com/cgi-bin/qm/qr?k=7uWmEcsvjU61zbH_lQV5NHn1FgCGu4-p&jump_from=webapi&authKey=6m5vfwgN1axSJ7N7C4mhjQ/WxzSkATbDAlqb0M2LRTxvWwmhnW4H1MmSM1GvHJtP"
+             target="_blank" rel="noopener">{{home.community.joinQq}}<svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-external"/></svg>
+          </a>
+          <a class="community-join community-discord" href="https://discord.gg/Ab4Gw2vBK"
+             target="_blank" rel="noopener" title="{{home.community.discordTitle}}">
+            Discord
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-external"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 全宽加入横幅 ================= -->
+    <section class="banner reveal" aria-labelledby="banner-title">
+      <div class="banner-inner">
+        <div class="kicker" lang="en">READY TO PLAY</div>
+        <h2 id="banner-title">{{home.banner.h2}}</h2>
+        <p>{{home.banner.lede}}</p>
+        <div class="banner-actions">
+          <code class="banner-ip">{{site.ip}}</code>
+          <button class="btn btn-lg" type="button"
+                  data-copy="{{site.ip}}"
+                  data-copy-done="{{js.copy.doneLauncher}}"
+                  data-copy-fail="{{js.copy.fail}}">
+            <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-copy"/></svg>
+            <span data-copy-label>{{js.copyIpLabel}}</span>
+          </button>
+          <a class="btn btn-ghost btn-lg" href="/whitelist/">{{home.banner.cta}}</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 页脚：由 js/footer.js 从 /partials/footer.html 统一载入 -->
+  <div id="footer-root"></div>
+
+
+  <!-- 移动端快捷导航（MC 物品栏风格） -->
+  <nav class="hotbar" aria-label="{{a11y.hotbar}}">
+    <a href="#status" data-nav="status">
+      <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-signal"/></svg>
+      <span>{{hotbar.status}}</span>
+    </a>
+    <a href="#features" data-nav="features">
+      <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-grass"/></svg>
+      <span>{{nav.survival}}</span>
+    </a>
+    <a href="#coming" data-nav="coming">
+      <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-sword"/></svg>
+      <span>{{nav.games}}</span>
+    </a>
+    <a href="#join" data-nav="join">
+      <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-door"/></svg>
+      <span>{{hotbar.join}}</span>
+    </a>
+    <a href="/whitelist/" data-nav="whitelist">
+      <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-shield"/></svg>
+      <span>{{nav.whitelist}}</span>
+    </a>
+  </nav>
+
+  <!-- 回到顶部 -->
+  <button class="to-top" type="button" aria-label="{{a11y.toTop}}" title="{{a11y.toTop}}">
+    <svg class="icon" aria-hidden="true"><use href="/assets/images/icons/icons.svg#i-arrow"/></svg>
+  </button>
+
+  <div class="sr-only" id="copyAnnouncer" aria-live="polite"></div>
+
+  <!-- 脚本：defer 不阻塞渲染 -->
+  <script src="/js/nav.js" defer></script>
+  <script src="/js/footer.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/status.js" defer></script>
+  </body>
+</html>
