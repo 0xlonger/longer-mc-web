@@ -276,7 +276,7 @@ Cloudflare Dashboard → Pages 项目 → **Settings → Environment variables**
 | `TURNSTILE_ALLOWED_HOSTNAMES` | 否 | 空（默认只允许当前访问域名签发的凭证） |
 | `EMAIL_DRIVER` | 否 | 空（自动：有 `RESEND_API_KEY` 就用 resend，否则 log） |
 | `EMAIL_REPLY_TO` | 否 | `admin@longer.xin`（邮件的 Reply-To 头） |
-| `FALLBACK_QQ_GROUP` / `FALLBACK_DISCORD_INVITE` | 否 | `1130448476` / `https://discord.gg/Ab4Gw2vBK` |
+| `FALLBACK_QQ_GROUP` / `FALLBACK_DISCORD_INVITE` | 否 | `1130448476` / `https://discord.gg/2cDVvuKMe9` |
 | `FALLBACK_QQ_GROUP_URL` | 否 | `https://qm.qq.com/q/xxxx`（点击直达链接，不填只显示群号） |
 | `DUPLICATE_HINT_MODE` | 否 | `generic`（安全优先） |
 | `ADMIN_ALLOWED_EMAILS` | **用 Access 时强烈建议配**（WAF 过渡期不要配） | `you@example.com`（多个用逗号分隔） |
@@ -521,7 +521,7 @@ git status --porcelain   # 确认待提交内容里没有 .wrangler / *.sqlite
 **直接加入 QQ 群或 Discord 服务器，说明自己无法在网页完成操作，管理员会走全人工流程处理**。
 
 - 这段说明显示在白名单四个页面的底部，以及每一封系统邮件的下方
-- 默认值与首页「加入区」一致：QQ 群 `1130448476`、Discord `https://discord.gg/Ab4Gw2vBK`
+- 默认值与首页「加入区」一致：QQ 群 `1130448476`、Discord `https://discord.gg/2cDVvuKMe9`
 - 想换成别的群 / 邀请链接，配置 `FALLBACK_QQ_GROUP` / `FALLBACK_DISCORD_INVITE` 即可（见 2.6）
 
 **审核员须知**：走全人工流程时，请在后台补一条申请记录（或直接人工加白名单后在后台标记），

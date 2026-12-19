@@ -133,7 +133,7 @@ export function duplicateHintMode(env) {
  * 想换成别的群 / 别的邀请链接，用环境变量覆盖即可。
  */
 const DEFAULT_QQ_GROUP = '1130448476';
-const DEFAULT_DISCORD_INVITE = 'https://discord.gg/Ab4Gw2vBK';
+const DEFAULT_DISCORD_INVITE = 'https://discord.gg/2cDVvuKMe9';
 
 export function fallbackContacts(env) {
   // 与 cfg() 不同：这里区分「没配」和「配了但留空」——

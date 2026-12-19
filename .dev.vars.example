@@ -37,7 +37,7 @@ APP_BASE_URL=https://mc.longer.xin
 # 留空则使用默认群号 / 邀请链接；留空且填了下面的 URL 也可以只显示链接。
 FALLBACK_QQ_GROUP=1130448476
 FALLBACK_QQ_GROUP_URL=
-FALLBACK_DISCORD_INVITE=https://discord.gg/Ab4Gw2vBK
+FALLBACK_DISCORD_INVITE=https://discord.gg/2cDVvuKMe9
 
 # ---------- 重复冲突提示粒度 ----------
 # generic（默认）：统一提示「信息与已有记录冲突」，不区分字段、不返回对方申请编号
