@@ -14,6 +14,16 @@
   font-display:swap;
 }
 
+/* 中文像素字：Ark Pixel 12px（SIL OFL，随附 OFL-ark-pixel.txt）
+   用于标题与像素标签的中文字形；12 / 24 / 36 / 48px 为最佳显示尺寸 */
+@font-face{
+  font-family:'Ark Pixel';
+  src:url('/assets/fonts/ark-pixel-12px-proportional-zh_hans.woff2') format('woff2');
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+
 /* ------------------------------------------------------------
    1.5 随机 Hero 背景：横屏 / 竖屏各一份，由 /js/hero.js 写入变量（配置在 /js/heroes.js）
    ------------------------------------------------------------ */
@@ -62,7 +72,10 @@
   --muted:#aba09c;
   --muted-2:#6b6562;
 
-  --pixel:'Press Start 2P',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* 像素字：拉丁优先 Press Start 2P，中文回退 Ark Pixel
+     标题用 --pixel-cjk（中文优先 Ark Pixel）；正文仍走 --sans 系统无衬线 */
+  --pixel:'Press Start 2P','Ark Pixel',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --pixel-cjk:'Ark Pixel','Press Start 2P',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
 
@@ -396,10 +409,11 @@ html[lang="zh-CN"] .announce-badge{
 .eyebrow-div{width:22px;height:2px;background:var(--line-2)}
 
 .hero h1{
+  font-family:var(--pixel-cjk);
   font-size:clamp(38px,5.8vw,72px);
   line-height:1.14;
-  font-weight:900;
-  letter-spacing:-.015em;
+  font-weight:400;
+  letter-spacing:0;
   margin-bottom:22px;
   max-width:820px;
   text-shadow:3px 3px 0 rgba(0,0,0,.65),0 2px 24px rgba(0,0,0,.4);
@@ -555,8 +569,9 @@ html[lang="zh-CN"] .announce-badge{
 
 .section-head{margin-bottom:46px;max-width:820px}
 .section-head h2{
+  font-family:var(--pixel-cjk);
   font-size:clamp(30px,4.6vw,50px);
-  font-weight:900;line-height:1.22;letter-spacing:-.015em;
+  font-weight:400;line-height:1.22;letter-spacing:0;
   text-shadow:2px 2px 0 rgba(0,0,0,.45);
 }
 .section-head p{margin-top:15px;color:var(--text-2);font-size:15.5px;line-height:1.9}
@@ -599,7 +614,8 @@ html[lang="zh-CN"] .announce-badge{
 .server-meta{min-width:0}
 .server-name{
   display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  font-size:18px;font-weight:900;letter-spacing:.2px;color:#fff;
+  font-family:var(--pixel-cjk);
+  font-size:18px;font-weight:400;letter-spacing:0;color:#fff;
 }
 .version-pill{
   font-family:var(--pixel);font-size:7px;line-height:1;
@@ -728,7 +744,7 @@ html[lang="zh-CN"] .announce-badge{
 .feature--wide{grid-column:span 4;display:flex;flex-direction:column;justify-content:center;padding:32px}
 .feature--sm{grid-column:span 2;display:flex;flex-direction:column}
 
-.feature h3{font-size:18px;font-weight:900;letter-spacing:-.01em;margin-bottom:9px}
+.feature h3{font-family:var(--pixel-cjk);font-size:18px;font-weight:400;letter-spacing:0;margin-bottom:9px}
 .feature p{font-size:13.5px;line-height:1.9;color:var(--muted)}
 .feature--wide h3{font-size:21px}
 .feature-meta{
@@ -829,7 +845,7 @@ html[lang="zh-CN"] .announce-badge{
   border:2px solid #3c8527;
   background:#171615;
 }
-.plugin h3{font-size:17px;font-weight:900;letter-spacing:-.01em;margin-bottom:8px}
+.plugin h3{font-family:var(--pixel-cjk);font-size:17px;font-weight:400;letter-spacing:0;margin-bottom:8px}
 .plugin p{font-size:13.5px;line-height:1.9;color:var(--muted);margin-bottom:16px}
 .plugin p code{
   padding:1px 6px;font-size:12px;color:var(--grass-2);
@@ -1019,7 +1035,7 @@ html[lang="zh-CN"] .announce-badge{
 
 .game-body{padding:24px;display:flex;flex-direction:column;flex:1;min-width:0}
 .game-title-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:9px}
-.game-body h3{font-size:21px;font-weight:900;letter-spacing:-.01em}
+.game-body h3{font-family:var(--pixel-cjk);font-size:21px;font-weight:400;letter-spacing:0}
 .game-sub{font-family:var(--pixel);font-size:7px;line-height:1;color:var(--muted);white-space:nowrap}
 .game-body p{font-size:13.5px;line-height:1.9;color:var(--muted);text-wrap:pretty}
 
@@ -1133,8 +1149,9 @@ html[lang="zh-CN"] .announce-badge{
 }
 .banner-inner .kicker{justify-content:center}
 .banner h2{
+  font-family:var(--pixel-cjk);
   font-size:clamp(30px,4.6vw,52px);
-  font-weight:900;line-height:1.2;letter-spacing:-.015em;
+  font-weight:400;line-height:1.2;letter-spacing:0;
   text-shadow:3px 3px 0 rgba(0,0,0,.6);
 }
 .banner p{margin-top:14px;font-size:15px;color:var(--text-2);text-shadow:1px 1px 0 rgba(0,0,0,.5)}
@@ -1192,7 +1209,7 @@ html[lang="zh-CN"] .announce-badge{
 }
 .step-line{flex:1;height:2px;background:repeating-linear-gradient(90deg,#3d3938 0 6px,transparent 6px 12px)}
 .step:last-child .step-line{opacity:0}
-.step h3{font-size:15.5px;font-weight:800;margin-bottom:7px}
+.step h3{font-family:var(--pixel-cjk);font-size:15.5px;font-weight:400;letter-spacing:0;margin-bottom:7px}
 .step p{font-size:13px;line-height:1.9;color:var(--muted)}
 .step code{
   padding:1px 6px;font-size:12px;color:var(--grass-2);
@@ -1221,7 +1238,7 @@ html[lang="zh-CN"] .announce-badge{
   content:'';position:absolute;left:0;top:0;bottom:0;width:4px;
   background:var(--grass-3);
 }
-.join-cta h3{font-size:21px;font-weight:900;letter-spacing:-.01em}
+.join-cta h3{font-family:var(--pixel-cjk);font-size:21px;font-weight:400;letter-spacing:0}
 .join-cta p{margin-top:6px;font-size:13px;color:var(--muted)}
 .join-cta-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:none}
 .join-cta-actions .btn{min-width:190px}
@@ -1339,7 +1356,7 @@ html[lang="zh-CN"] .announce-badge{
 }
 .community-ico .icon{width:19px;height:19px}
 .community-text{flex:1;min-width:0}
-.community-text h3{font-size:15px;font-weight:800;line-height:1.5}
+.community-text h3{font-family:var(--pixel-cjk);font-size:15px;font-weight:400;line-height:1.5;letter-spacing:0}
 .community-text p{margin-top:3px;font-size:13px;line-height:1.8;color:var(--muted)}
 .community-actions{display:flex;align-items:center;gap:10px;flex:none}
 .community-num{display:flex;flex-direction:column;gap:6px;margin-right:4px}
@@ -1478,7 +1495,8 @@ html[lang="zh-CN"] .announce-badge{
 .err-kicker .dot{background:var(--red);animation:none}
 .err-title{
   position:relative;z-index:1;
-  font-size:clamp(24px,4vw,36px);font-weight:900;letter-spacing:-.015em;
+  font-family:var(--pixel-cjk);
+  font-size:clamp(24px,4vw,36px);font-weight:400;letter-spacing:0;
   text-shadow:2px 2px 0 rgba(0,0,0,.45);
 }
 .err-desc{

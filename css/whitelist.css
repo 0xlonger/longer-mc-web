@@ -38,10 +38,11 @@
 }
 
 .wl-title {
+  font-family: var(--pixel-cjk);
   font-size: clamp(24px, 5vw, 34px);
   margin: 0 0 8px;
-  font-weight: 900;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  letter-spacing: 0;
   text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
 }
 
@@ -111,8 +112,10 @@
 
 .wl-entry h3 {
   margin: 0 0 6px;
+  font-family: var(--pixel-cjk);
   font-size: 16px;
-  font-weight: 900;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 .wl-entry p {
@@ -142,8 +145,10 @@
 
 .wl-card h2 {
   margin: 0 0 6px;
+  font-family: var(--pixel-cjk);
   font-size: 17px;
-  font-weight: 900;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 .wl-card .wl-hint {
@@ -636,8 +641,10 @@
 
 .wl-modal h3 {
   margin: 0 0 14px;
+  font-family: var(--pixel-cjk);
   font-size: 17px;
-  font-weight: 900;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 .wl-close {

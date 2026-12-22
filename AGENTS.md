@@ -115,7 +115,7 @@ npx wrangler d1 execute longer-mc-db --remote --command "SELECT ..."
 - API 调用统一 `fetch(path, { credentials: 'same-origin' })`，解析失败降级为 `{ ok:false, error:{ code:'bad_response', ... } }`。
 - 视觉语言固定为 **Minecraft OreUI**：只从 `css/style.css` 的 `:root` 取令牌（`--bg`、`--panel`、`--panel-2`、`--line-2`、`--grass*`、`--gold`、`--diamond`、`--red`、`--text*`、`--muted*`、`--ore-border`、`--ore-focus`、`--shadow-card*`）。
   - 硬约束：`border-radius` 恒为 0；描边 `2px solid #171615`；按钮斜面用 `inset 0 ±(3|6)px`（上下两段）；禁用态 = `#ede5e2` 底 + `#aba09c` 字；焦点 = `#1157be` 外环。
-  - 标题 / 编号 / 英文标签用 `--pixel`（`Press Start 2P`），正文与中文一律 `--sans`（像素字无 CJK 字形）。像素字比常规字宽约一倍，小标签字号保持 7–10px。
+  - 标题用 `--pixel-cjk`（中文优先 `Ark Pixel`，拉丁回落 `Press Start 2P`）；编号 / 英文标签用 `--pixel`（`Press Start 2P` 优先，中文回落 `Ark Pixel`）；正文与中文正文仍用 `--sans`。像素字只有 400 一档，像素字元素不用 `font-weight` 加粗、`letter-spacing` 归零。像素字比常规字宽约一倍，小标签字号保持 7–10px。
   - 新增组件先在 `css/style.css` 定义令牌与形状，再在 `css/whitelist.css` 复用；不要引入第二套配色或圆角。
 
 **多语言（i18n）**
@@ -190,7 +190,7 @@ npx wrangler d1 execute longer-mc-db --remote --command "SELECT ..."
 - **Node**：仅用于本机跑 wrangler；版本已实测 v24。
 - **数据库**：D1（SQLite 方言）。`ON CONFLICT ... DO UPDATE`、`datetime('now')` 均可用。
 - **外部依赖**：Resend HTTP API（`api.resend.com`，**不是** Cloudflare Email Routing）、Turnstile、Cloudflare Access、`api.mcsrvstat.us`（服务器状态）、`minotar.net`（头像）。
-- **字体**：自托管 `assets/fonts/press-start-2p.woff2`（SIL OFL，见同目录 `OFL.txt`）。
+- **字体**：自托管 `assets/fonts/press-start-2p.woff2`（拉丁像素字，SIL OFL，见同目录 `OFL.txt`）与 `assets/fonts/ark-pixel-12px-proportional-zh_hans.woff2`（中文像素字 Ark Pixel，SIL OFL，见同目录 `OFL-ark-pixel.txt`）。
 - 有 `_redirects` / `_headers`（早期文档写「无」已过时）：`_redirects` 只做目录 URL 规范化（去掉 `/index.html`、目录带尾斜杠），**只许追加、不许改写或删除已有 301**；`_headers` 管安全头与 `/embed*` 的 iframe 例外。域名级跳转（pages.dev → mc.longer.xin）与 CNAME 在 Cloudflare 后台，不在仓库里，勿在仓库内新增 CNAME 文件。
 
 ## Testing & QA

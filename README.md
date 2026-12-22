@@ -224,6 +224,7 @@ python3 -m http.server 8080
 
 - 站点 Logo：根目录 `icon.jpg`（导航、页脚、服务器图标与 favicon 共用）
 - 像素英文字体：`assets/fonts/press-start-2p.woff2`（SIL OFL，许可证见同目录 `OFL.txt`）
+- 像素中文字体：`assets/fonts/ark-pixel-12px-proportional-zh_hans.woff2`（Ark Pixel，SIL OFL，许可证见同目录 `OFL-ark-pixel.txt`）
 - 在线玩家头像：由 [minotar.net](https://minotar.net/) 根据玩家名实时获取，加载失败时回退为内置像素头像
 
 ## 开源协议
